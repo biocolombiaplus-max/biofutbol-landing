@@ -134,6 +134,15 @@ body{background:radial-gradient(900px 480px at 50% -10%,rgba(24,168,58,.16),tran
 <script src="js/audit.js"></script>
 <script src="js/pwa-icon.js"></script>
 <script>
+window.BIOAGENTE_FAQ = [
+  { q: "¿Cómo tomo asistencia?", a: "En \"Asistencia del entrenamiento\", elige tu categoría y dale a \"Activar entrenamiento\" — marca presentes/ausentes y finaliza cuando termines." },
+  { q: "¿Cómo veo mis alumnos?", a: "En \"Mis alumnos\" ves solo a los de las categorías que tienes asignadas." },
+  { q: "¿Cómo veo mi horario?", a: "En \"Mi horario\" aparecen tus entrenamientos programados por categoría y sede." },
+  { q: "¿Puedo ver los cobros de mis alumnos?", a: "No, los pagos y cobros los maneja el administrador del club desde su panel — tu panel es solo para lo deportivo." }
+];
+</script>
+<script src="js/bioagente.js"></script>
+<script>
 function esc(s) {
   return String(s || "").replace(/[&<>"']/g, function (m) {
     return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m];

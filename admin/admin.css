@@ -153,6 +153,30 @@ tbody tr:hover{background:rgba(24,168,58,.05);background:color-mix(in srgb,var(-
 .upload-overlay{position:absolute;inset:0;background:rgba(7,11,16,.75);color:#fff;font-size:.78rem;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;opacity:0;transition:.2s}
 .upload-box:hover .upload-overlay{opacity:1}
 
+/* ── BIOAGENTE: botón flotante de ayuda rápida ── */
+.bioagente-fab{position:fixed;bottom:24px;right:22px;z-index:9997;width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#c98a0f);display:flex;align-items:center;justify-content:center;color:#241800;font-size:1.5rem;border:none;cursor:pointer;box-shadow:0 10px 28px rgba(255,201,51,.45);animation:bioagentePulse 2.6s infinite;transition:transform .2s}
+.bioagente-fab:hover{transform:scale(1.06)}
+.bioagente-fab.on{background:linear-gradient(135deg,var(--card-b2),var(--card2));color:var(--white);animation:none}
+@keyframes bioagentePulse{0%,100%{box-shadow:0 10px 28px rgba(255,201,51,.45)}50%{box-shadow:0 10px 36px rgba(255,201,51,.75)}}
+.bioagente-spark{position:absolute;top:-4px;right:-4px;width:20px;height:20px;border-radius:50%;background:var(--green-l);display:flex;align-items:center;justify-content:center;font-size:.6rem;color:#04220c;box-shadow:0 0 0 2px var(--bg)}
+.bioagente-panel{position:fixed;bottom:96px;right:22px;z-index:9998;width:min(340px,calc(100vw - 32px));max-height:min(520px,calc(100vh - 140px));overflow-y:auto;background:var(--card);border:1px solid var(--card-b);border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.5);padding:18px;display:none;flex-direction:column;gap:12px}
+.bioagente-panel.on{display:flex}
+.bioagente-head{display:flex;align-items:center;gap:10px}
+.bioagente-head-ico{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--gold),#c98a0f);display:flex;align-items:center;justify-content:center;color:#241800;font-size:1rem;flex:none}
+.bioagente-title{font-weight:900;font-size:.92rem}
+.bioagente-sub{font-size:.7rem;color:var(--gray)}
+.bioagente-close{margin-left:auto;background:transparent;border:none;color:var(--gray);cursor:pointer;font-size:1rem;padding:4px}
+.bioagente-greet{font-size:.8rem;color:var(--gray);line-height:1.5}
+.bioagente-faq{display:flex;flex-direction:column;gap:8px}
+.bioagente-item{background:var(--card2);border:1px solid var(--card-b2);border-radius:10px;padding:10px 12px}
+.bioagente-item summary{cursor:pointer;font-size:.82rem;font-weight:700;list-style:none}
+.bioagente-item summary::-webkit-details-marker{display:none}
+.bioagente-item summary::after{content:"\f078";font-family:"Font Awesome 6 Free";font-weight:900;float:right;color:var(--green-l);font-size:.7rem}
+.bioagente-item[open] summary::after{content:"\f077"}
+.bioagente-item p{font-size:.78rem;color:var(--gray);margin-top:8px;line-height:1.5}
+.bioagente-wsp{display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#25d366,#128c3e);color:#fff;font-weight:800;font-size:.8rem;padding:11px;border-radius:999px;text-decoration:none;flex:none}
+@media(max-width:640px){.bioagente-fab{bottom:18px;right:16px;width:54px;height:54px;font-size:1.3rem}.bioagente-panel{bottom:82px;right:16px}}
+
 @media(max-width:860px){
   .stat-grid{grid-template-columns:repeat(2,1fr)}
   .detail-grid{grid-template-columns:1fr}
