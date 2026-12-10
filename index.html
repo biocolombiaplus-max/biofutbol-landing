@@ -229,6 +229,28 @@ nav.bg{background:rgba(7,11,16,.92);backdrop-filter:blur(12px);box-shadow:0 2px 
 .app-next-meta i{color:var(--green-l)}
 @keyframes float2{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 
+/* ── SELECTOR DE PAÍS (primera visita) ── */
+.cgate{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(5,9,14,.82);backdrop-filter:blur(10px);animation:cg-fade .3s ease}
+.cgate[hidden]{display:none}
+@keyframes cg-fade{from{opacity:0}}
+.cg-card{position:relative;width:min(480px,100%);border-radius:26px;padding:34px 28px 26px;text-align:center;color:#fff;
+  background:radial-gradient(480px 240px at 50% -10%,rgba(24,168,58,.3),transparent 70%),linear-gradient(180deg,var(--navy2),var(--navy));
+  border:1px solid var(--card-b2);box-shadow:0 40px 90px -20px rgba(0,0,0,.7);animation:cg-pop .4s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes cg-pop{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+.cg-card .emoji{font-size:2.2rem;margin-bottom:8px}
+.cg-card h2{font-size:clamp(1.25rem,4vw,1.5rem);margin-bottom:8px}
+.cg-card p{color:var(--gray);font-size:.92rem;margin-bottom:22px}
+.cg-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cg-opt{display:flex;align-items:center;gap:10px;text-align:left;padding:13px 14px;border-radius:14px;border:1.5px solid var(--card-b2);background:var(--card);color:#fff;font:inherit;cursor:pointer;transition:.2s}
+.cg-opt:hover{border-color:var(--green);background:rgba(24,168,58,.1);transform:translateY(-2px)}
+.cg-opt .flag{font-size:1.5rem;flex:none}
+.cg-opt b{display:block;font-size:.92rem}
+.cg-opt small{display:block;color:var(--gray-d);font-size:.72rem;font-weight:600;margin-top:1px}
+.cg-otro{margin-top:10px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 14px;border-radius:14px;border:1.5px dashed var(--card-b2);background:transparent;color:var(--gray);font:inherit;font-weight:700;font-size:.86rem;cursor:pointer;transition:.2s}
+.cg-otro:hover{border-color:var(--green-l);color:#fff}
+.cg-foot{margin-top:14px;color:var(--gray-d);font-size:.76rem}
+@media(max-width:480px){.cg-grid{gap:8px}.cg-opt{padding:11px 12px}.cg-card{padding:28px 20px 22px}}
+
 /* ── STAT STRIP ── */
 .stat-strip{background:var(--bg2);border-top:1px solid var(--card-b);border-bottom:1px solid var(--card-b);padding:44px 0}
 .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
@@ -640,18 +662,20 @@ footer{background:#050807;padding:48px 0 96px;border-top:1px solid var(--card-b)
 @media(max-width:560px){
   section{padding:70px 0}
   .pain-grid,.feat-grid,.steps,.showcase-grid,.pricing-grid,.pricing-grid-2,.pricing-grid-3,.testi-grid,.pricing-grid-5{grid-template-columns:1fr}
-  .hero{padding:92px 0 28px}
-  .hero .pro-badge,.urgency-badge{margin-bottom:8px}
-  .hero h1{font-size:clamp(1.55rem,7.4vw,2.1rem);margin:6px 0 12px}
-  .hero p.lead{font-size:.98rem;margin-bottom:16px}
-  .hero-actions{margin-bottom:14px;gap:10px}
-  .btn-mega{padding:16px 22px}
-  .hero-demo{padding:14px 20px}
-  .hero-badges{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start!important;gap:14px;margin-bottom:0;padding:2px 2px 6px}
+  .hero{padding:84px 0 24px}
+  .hero .pro-badge{display:none}
+  .urgency-badge{margin-bottom:10px}
+  .hero h1{font-size:clamp(1.4rem,7vw,1.9rem);margin:4px 0 10px;line-height:1.18}
+  .hero p.lead{font-size:.92rem;margin-bottom:14px;line-height:1.45}
+  .lead-extra{display:none}
+  .hero-actions{margin-bottom:12px;gap:8px}
+  .btn-mega{padding:14px 20px;font-size:.98rem}
+  .hero-demo{display:none}
+  .hero-badges{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start!important;gap:12px;margin-bottom:0;padding:2px 2px 4px}
   .hero-badges::-webkit-scrollbar{display:none}
-  .hero-badge{white-space:nowrap;font-size:.76rem;gap:6px}
-  .hero-visual{margin-top:14px}
-  .scroll-cue{margin-top:18px}
+  .hero-badge{white-space:nowrap;font-size:.72rem;gap:5px}
+  .hero-visual{margin-top:10px}
+  .scroll-cue{margin-top:14px}
   .container.nav-inner{padding:0 12px}
   .logo{font-size:1.1rem;gap:6px}
   .logo-icon{width:24px;height:30px}
@@ -661,7 +685,7 @@ footer{background:#050807;padding:48px 0 96px;border-top:1px solid var(--card-b)
   .btn-demo .play-dot{width:18px;height:18px;font-size:.5rem}
   .nav-cta{padding:9px 14px;font-size:.76rem;gap:5px}
   .footer-inner{flex-direction:column;text-align:center}
-  .btn-mega{width:100%;justify-content:center;padding:20px 24px;font-size:1.05rem}
+  .btn-mega{width:100%;justify-content:center}
   .ribbon{width:110px;height:110px}
   .sticky-bar{display:flex}
   .wa-float{display:none}
@@ -689,6 +713,45 @@ fbq('track', 'PageView');
 <!-- End Meta Pixel Code -->
 </head>
 <body>
+
+<!-- ── SELECTOR DE PAÍS (primera visita) ── -->
+<div class="cgate" id="cgate" hidden>
+  <div class="cg-card">
+    <div class="emoji">🌎</div>
+    <h2>¿Desde qué país nos visitas?</h2>
+    <p>Así te mostramos los planes y el precio exacto para tu país.</p>
+    <div class="cg-grid">
+      <button type="button" class="cg-opt" data-pais="CO"><span class="flag">🇨🇴</span><span><b>Colombia</b><small>Precios en pesos COP</small></span></button>
+      <button type="button" class="cg-opt" data-pais="VE"><span class="flag">🇻🇪</span><span><b>Venezuela</b><small>Precios en USD</small></span></button>
+      <button type="button" class="cg-opt" data-pais="EC"><span class="flag">🇪🇨</span><span><b>Ecuador</b><small>Precios en USD</small></span></button>
+      <button type="button" class="cg-opt" data-pais="MX"><span class="flag">🇲🇽</span><span><b>México</b><small>Precios en USD</small></span></button>
+    </div>
+    <button type="button" class="cg-otro" data-pais="OTRO"><i class="fa-solid fa-earth-americas"></i> Otro país <small style="display:inline">(precios en USD)</small></button>
+    <div class="cg-foot">Puedes cambiarlo cuando quieras, en la sección de planes y precios.</div>
+  </div>
+</div>
+<script>
+(function () {
+  var gate = document.getElementById('cgate');
+  if (!gate) return;
+  var KEY = 'bf_pais';
+  var guardado = null;
+  try { guardado = localStorage.getItem(KEY); } catch (e) {}
+  if (!guardado) {
+    gate.hidden = false;
+    document.documentElement.style.overflow = 'hidden';
+  }
+  gate.querySelectorAll('[data-pais]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var pais = btn.dataset.pais;
+      try { localStorage.setItem(KEY, pais); } catch (e) {}
+      gate.hidden = true;
+      document.documentElement.style.overflow = '';
+      window.dispatchEvent(new CustomEvent('biofutbol:pais', { detail: { pais: pais } }));
+    });
+  });
+})();
+</script>
 
 <!-- ── LOGO SPRITE ── -->
 <svg width="0" height="0" style="position:absolute">
@@ -738,7 +801,7 @@ fbq('track', 'PageView');
       <a href="#planes" class="urgency-badge"><i class="fa-solid fa-fire"></i> Plan anual con hasta 87% de ahorro — ¡Mira tu precio!</a>
       <span class="pro-badge"><i class="fa-solid fa-crown"></i> APP 100% PRO &amp; PREMIUM</span>
       <h1>Gestiona tu <span class="accent">club o escuela de fútbol</span> con Inteligencia Artificial y <span class="price">cobros 100% automáticos</span></h1>
-      <p class="lead">La app 100% personalizada a las características de tu club: socios, cobros, fixture con IA, resultados en vivo y reportes mensuales, todo desde el celular. <strong>Accede de inmediato</strong> al confirmar tu pago.</p>
+      <p class="lead">La app 100% personalizada a las características de tu club<span class="lead-extra">: socios, cobros, fixture con IA, resultados en vivo y reportes mensuales, todo desde el celular</span>. <strong>Accede de inmediato</strong> al confirmar tu pago.</p>
       <div class="hero-actions">
         <a href="https://wa.me/573505457420?text=Hola%2C%20quiero%20cotizar%20BioFutbol%20para%20mi%20club" class="btn-mega" target="_blank" rel="noopener">
           <span class="icon-wrap"><i class="fa-brands fa-whatsapp"></i></span>
@@ -1435,6 +1498,7 @@ fbq('track', 'PageView');
         <button type="button" class="price-pill" data-pais="VE">🇻🇪 Venezuela</button>
         <button type="button" class="price-pill" data-pais="EC">🇪🇨 Ecuador</button>
         <button type="button" class="price-pill" data-pais="MX">🇲🇽 México</button>
+        <button type="button" class="price-pill" data-pais="OTRO">🌎 Otro país</button>
       </div>
       <div class="price-billing-toggle" id="priceBillingToggle">
         <button type="button" class="price-pill billing-opt" data-billing="mensual">Mensual</button>
@@ -1470,9 +1534,10 @@ fbq('track', 'PageView');
     },
     VE: { nombre: 'Venezuela', moneda: 'USD', simbolo: '$' },
     EC: { nombre: 'Ecuador', moneda: 'USD', simbolo: '$' },
-    MX: { nombre: 'México', moneda: 'USD', simbolo: '$' }
+    MX: { nombre: 'México', moneda: 'USD', simbolo: '$' },
+    OTRO: { nombre: 'tu país', moneda: 'USD', simbolo: '$' }
   };
-  // Venezuela, Ecuador y México comparten la misma estructura de precios en dólares.
+  // Venezuela, Ecuador, México y el resto de países comparten la misma estructura de precios en dólares.
   var INTL_MENSUAL = {
     implementacion: 20,
     tiers: [
@@ -1489,7 +1554,7 @@ fbq('track', 'PageView');
       { nombre: 'Superior', rango: 'Más de 501 deportistas', precio: 380, ahorro: 68 }
     ]
   };
-  ['VE', 'EC', 'MX'].forEach(function (c) { PRECIOS[c].mensual = INTL_MENSUAL; PRECIOS[c].anual = INTL_ANUAL; });
+  ['VE', 'EC', 'MX', 'OTRO'].forEach(function (c) { PRECIOS[c].mensual = INTL_MENSUAL; PRECIOS[c].anual = INTL_ANUAL; });
 
   function formatCOP(n) { return '$' + n.toLocaleString('es-CO'); }
   function formatUSD(n) { return '$' + n.toLocaleString('en-US') + ' USD'; }
@@ -1566,7 +1631,21 @@ fbq('track', 'PageView');
     });
   });
 
-  pintarPrecios();
+  function aplicarPais(pais) {
+    if (!PRECIOS[pais]) return;
+    paisActual = pais;
+    document.querySelectorAll('#priceCountryPills .price-pill').forEach(function (b) { b.classList.toggle('on', b.dataset.pais === pais); });
+    pintarPrecios();
+  }
+
+  var paisGuardado = null;
+  try { paisGuardado = localStorage.getItem('bf_pais'); } catch (e) {}
+  if (paisGuardado && PRECIOS[paisGuardado]) aplicarPais(paisGuardado);
+  else pintarPrecios();
+
+  window.addEventListener('biofutbol:pais', function (e) {
+    if (e.detail && e.detail.pais) aplicarPais(e.detail.pais);
+  });
 })();
 </script>
 
