@@ -118,7 +118,7 @@ nav.bg{background:rgba(7,11,16,.92);backdrop-filter:blur(12px);box-shadow:0 2px 
 .hero.has-photo::before{opacity:1}
 .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
 .hero .pro-badge{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--gold),#ff9d1f);color:#241800;font-weight:900;font-size:.72rem;letter-spacing:.08em;padding:6px 14px;border-radius:999px;margin-bottom:16px;box-shadow:0 8px 20px rgba(255,180,0,.35)}
-.urgency-badge{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#ff3b1f,#ff8a00);color:#fff;font-weight:900;font-size:.72rem;letter-spacing:.03em;padding:7px 16px;border-radius:999px;margin-bottom:14px;box-shadow:0 8px 22px rgba(255,59,31,.45);animation:pulse-urgency 2s infinite}
+.urgency-badge{display:inline-flex;align-items:center;flex-wrap:wrap;justify-content:center;max-width:100%;gap:8px;background:linear-gradient(135deg,#ff3b1f,#ff8a00);color:#fff;font-weight:900;font-size:.72rem;letter-spacing:.03em;padding:7px 16px;border-radius:999px;margin-bottom:14px;box-shadow:0 8px 22px rgba(255,59,31,.45);animation:pulse-urgency 2s infinite}
 @keyframes pulse-urgency{0%,100%{box-shadow:0 8px 22px rgba(255,59,31,.45)}50%{box-shadow:0 10px 30px rgba(255,59,31,.8)}}
 .hero h1{font-size:clamp(2.2rem,4.6vw,3.7rem);margin:12px 0 20px;letter-spacing:-.01em}
 .hero h1 .accent{color:var(--green-l);position:relative}
@@ -614,13 +614,13 @@ footer{background:#050807;padding:48px 0 96px;border-top:1px solid var(--card-b)
 .wa-float{position:fixed;bottom:24px;right:22px;z-index:998;width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--green-l),var(--green-d));display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.75rem;box-shadow:var(--cta-shadow-lg);animation:pulse 2.4s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(24,168,58,.55)}70%{box-shadow:0 0 0 18px rgba(24,168,58,0)}100%{box-shadow:0 0 0 0 rgba(24,168,58,0)}}
 .sticky-bar{position:fixed;left:0;right:0;bottom:0;z-index:997;display:none;background:rgba(7,11,16,.95);backdrop-filter:blur(10px);border-top:1px solid var(--card-b);padding:12px 16px;gap:10px}
-.sticky-bar-row{display:flex;gap:10px}
+.sticky-bar-row{gap:10px}
 .sticky-bar a{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px;border-radius:14px;font-weight:800;font-size:.9rem}
 .sticky-bar a.wa{flex:1.3;background:linear-gradient(135deg,var(--green-l),var(--green-d));color:#fff;box-shadow:var(--cta-shadow)}
 .sticky-bar a.demo{flex:1;background:rgba(255,201,51,.14);color:#fff;border:1.5px solid var(--gold)}
 
 @media(max-width:960px){
-  .hero-grid{grid-template-columns:1fr}
+  .hero-grid{grid-template-columns:minmax(0,1fr)}
   .hero-grid>div:first-child{text-align:center}
   .hero p.lead{margin-left:auto;margin-right:auto}
   .hero-actions,.hero-badges{justify-content:center}
@@ -640,7 +640,18 @@ footer{background:#050807;padding:48px 0 96px;border-top:1px solid var(--card-b)
 @media(max-width:560px){
   section{padding:70px 0}
   .pain-grid,.feat-grid,.steps,.showcase-grid,.pricing-grid,.pricing-grid-2,.pricing-grid-3,.testi-grid,.pricing-grid-5{grid-template-columns:1fr}
-  .hero{padding-top:130px}
+  .hero{padding:92px 0 28px}
+  .hero .pro-badge,.urgency-badge{margin-bottom:8px}
+  .hero h1{font-size:clamp(1.55rem,7.4vw,2.1rem);margin:6px 0 12px}
+  .hero p.lead{font-size:.98rem;margin-bottom:16px}
+  .hero-actions{margin-bottom:14px;gap:10px}
+  .btn-mega{padding:16px 22px}
+  .hero-demo{padding:14px 20px}
+  .hero-badges{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start!important;gap:14px;margin-bottom:0;padding:2px 2px 6px}
+  .hero-badges::-webkit-scrollbar{display:none}
+  .hero-badge{white-space:nowrap;font-size:.76rem;gap:6px}
+  .hero-visual{margin-top:14px}
+  .scroll-cue{margin-top:18px}
   .container.nav-inner{padding:0 12px}
   .logo{font-size:1.1rem;gap:6px}
   .logo-icon{width:24px;height:30px}
@@ -652,7 +663,7 @@ footer{background:#050807;padding:48px 0 96px;border-top:1px solid var(--card-b)
   .footer-inner{flex-direction:column;text-align:center}
   .btn-mega{width:100%;justify-content:center;padding:20px 24px;font-size:1.05rem}
   .ribbon{width:110px;height:110px}
-  .sticky-bar{display:block}
+  .sticky-bar{display:flex}
   .wa-float{display:none}
   .hero-visual{padding:0 26px}
   .device{width:min(250px,64vw)}
