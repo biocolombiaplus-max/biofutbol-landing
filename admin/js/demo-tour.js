@@ -148,6 +148,7 @@ function tourMostrarBienvenida() {
   div.id = "tourWelcome";
   div.innerHTML =
     '<div class="tour-welcome-card">' +
+    '<button type="button" class="tour-welcome-close" id="tourBtnCerrar" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>' +
     '<div style="font-size:2.2rem;margin-bottom:10px">⚽</div>' +
     '<h3 style="font-size:1.2rem;font-weight:900;margin-bottom:10px">¡Bienvenido a la demo de BioFutbol!</h3>' +
     '<p style="font-size:.9rem;color:var(--gray);line-height:1.6;margin-bottom:18px">Te mostramos, en menos de 2 minutos, cómo se ve y funciona la app completa — con datos de ejemplo de <b id="tourClubNombre">' + esc(DEMO_CLUB.clubNombre) + '</b>. Al final, activa BioFutbol en tu propio club.</p>' +
@@ -170,4 +171,5 @@ function tourMostrarBienvenida() {
     tourIniciar();
   });
   document.getElementById("tourBtnExplorar").addEventListener("click", function () { div.remove(); });
+  document.getElementById("tourBtnCerrar").addEventListener("click", function () { div.remove(); });
 }
