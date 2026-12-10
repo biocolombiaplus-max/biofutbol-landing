@@ -469,6 +469,17 @@ nav.bg{background:rgba(7,11,16,.92);backdrop-filter:blur(12px);box-shadow:0 2px 
 /* ── PRICING ── */
 .pricing-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
 .pricing-grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;max-width:760px;margin:0 auto}
+.pricing-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.price-switch-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px;margin-bottom:36px}
+.price-country-pills,.price-billing-toggle{display:inline-flex;gap:6px;background:var(--card2);border:1px solid var(--card-b2);border-radius:999px;padding:5px;flex-wrap:wrap;justify-content:center}
+.price-pill{background:transparent;border:none;color:var(--gray);font-weight:800;font-size:.84rem;padding:9px 16px;border-radius:999px;cursor:pointer;transition:.2s;white-space:nowrap}
+.price-pill:hover{color:var(--white)}
+.price-pill.on{background:linear-gradient(135deg,var(--green-l),var(--green-d));color:#fff;box-shadow:var(--cta-shadow)}
+.billing-opt.on{background:linear-gradient(135deg,var(--gold),#c98a0f)!important;color:#241800!important;box-shadow:0 10px 26px rgba(255,201,51,.35)!important}
+.plan .ahorro-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,201,51,.14);border:1px solid rgba(255,201,51,.4);color:var(--gold);font-weight:800;font-size:.76rem;padding:6px 12px;border-radius:999px;margin:4px 0 8px}
+.plan .ejemplo-calc{background:var(--card2);border:1px solid var(--card-b2);border-radius:10px;padding:10px 12px;font-size:.78rem;color:var(--gray);margin:4px 0 10px;line-height:1.5}
+.plan .impl-note{font-size:.76rem;color:var(--gray-d);margin-top:2px}
+.pricing-footnote{text-align:center;color:var(--gray-d);font-size:.78rem;margin-top:22px;max-width:640px;margin-left:auto;margin-right:auto;line-height:1.5}
 .plan{background:var(--card);border:1px solid var(--card-b);border-radius:var(--radius);padding:30px 24px;display:flex;flex-direction:column;transition:.25s;position:relative}
 .plan:hover{transform:translateY(-7px);border-color:var(--green);box-shadow:var(--shadow)}
 .plan.featured{border-color:var(--green);box-shadow:var(--cta-shadow);background:linear-gradient(180deg,rgba(24,168,58,.1),var(--card))}
@@ -491,30 +502,6 @@ nav.bg{background:rgba(7,11,16,.92);backdrop-filter:blur(12px);box-shadow:0 2px 
 .launch-banner strong{display:block;color:var(--gold);font-size:.96rem;font-weight:900}
 .launch-banner span{color:var(--gray);font-size:.86rem}
 
-/* ── Promo de fin de año: $120 USD todo 2027, sin importar el N° de socios.
-   Pensada para destacar por encima de los planes normales, con urgencia
-   real de "solo hoy" — se puede quitar quitando esta sección cuando la
-   promoción termine. ── */
-.promo-annual{position:relative;overflow:hidden;background:linear-gradient(145deg,#0B1626,#0f2a18 55%,#123322);border:1px solid rgba(255,201,51,.45);border-radius:28px;padding:46px 36px;margin-bottom:56px;box-shadow:0 20px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.06);animation:promoGlow 3s ease-in-out infinite;text-align:center}
-@keyframes promoGlow{0%,100%{box-shadow:0 20px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.06),0 0 0 rgba(255,201,51,0)}50%{box-shadow:0 20px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.06),0 0 50px rgba(255,201,51,.35)}}
-.promo-annual::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background-image:radial-gradient(circle at 10% 15%,rgba(255,201,51,.18),transparent 45%),radial-gradient(circle at 90% 100%,rgba(24,168,58,.3),transparent 50%)}
-.promo-annual::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;z-index:0;pointer-events:none;background:linear-gradient(120deg,transparent,rgba(255,255,255,.1),transparent);animation:promoShine 4s ease-in-out infinite}
-@keyframes promoShine{0%{left:-60%}55%{left:130%}100%{left:130%}}
-.promo-annual>*{position:relative;z-index:1}
-.promo-annual-badge{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#ff3b1f,#ff8a00);color:#fff;font-weight:900;font-size:.76rem;letter-spacing:.05em;text-transform:uppercase;padding:8px 18px;border-radius:999px;margin-bottom:20px;box-shadow:0 8px 22px rgba(255,59,31,.45);animation:pulse-urgency 2s infinite}
-.promo-annual h2{font-size:clamp(1.5rem,3.4vw,2.3rem);font-weight:900;color:var(--white);margin-bottom:10px}
-.promo-annual h2 b{color:var(--gold)}
-.promo-annual-sub{color:var(--gray);font-size:1rem;max-width:620px;margin:0 auto 28px}
-.promo-annual-price-row{display:flex;align-items:baseline;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:10px}
-.promo-annual-old{font-size:1.4rem;color:var(--gray-d);text-decoration:line-through;font-weight:700}
-.promo-annual-new{font-size:clamp(2.6rem,7vw,4.2rem);font-weight:900;color:var(--gold);line-height:1;text-shadow:0 0 40px rgba(255,201,51,.4)}
-.promo-annual-new small{font-size:1.1rem;color:var(--white);font-weight:800;display:block;margin-top:4px}
-.promo-annual-permonth{display:inline-block;background:rgba(24,168,58,.14);border:1px solid rgba(24,168,58,.4);color:var(--green-l);font-weight:800;font-size:.9rem;padding:8px 18px;border-radius:999px;margin-bottom:30px}
-.promo-annual-cta{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,#25d366,#128c3e);color:#fff;font-weight:900;font-size:1.02rem;padding:18px 34px;border-radius:999px;text-decoration:none;box-shadow:0 14px 32px rgba(37,211,102,.4),0 0 0 1px rgba(255,255,255,.1);transition:transform .15s}
-.promo-annual-cta:hover{transform:scale(1.03)}
-.promo-annual-note{margin-top:18px;color:var(--gray);font-size:.8rem}
-.promo-annual-note b{color:var(--gold)}
-@media(max-width:600px){.promo-annual{padding:34px 20px;border-radius:22px}}
 .pricing-grid-5{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
 .intl-plan .price{margin-bottom:2px}
 .intl-plan-note{color:var(--gray);font-size:.76rem;line-height:1.5;flex:1;margin:14px 0 20px}
@@ -588,7 +575,7 @@ footer{background:#050807;padding:48px 0 96px;border-top:1px solid var(--card-b)
   .hero p.lead{margin-left:auto;margin-right:auto}
   .hero-actions,.hero-badges{justify-content:center}
   .hero-visual{margin-top:36px}
-  .pain-grid,.feat-grid,.steps,.showcase-grid,.pricing-grid,.testi-grid,.pricing-grid-5{grid-template-columns:repeat(2,1fr)}
+  .pain-grid,.feat-grid,.steps,.showcase-grid,.pricing-grid,.pricing-grid-3,.testi-grid,.pricing-grid-5{grid-template-columns:repeat(2,1fr)}
   .step::after{display:none}
   .stat-grid{grid-template-columns:repeat(2,1fr)}
   .launch-banner{text-align:center;flex-direction:column}
@@ -602,7 +589,7 @@ footer{background:#050807;padding:48px 0 96px;border-top:1px solid var(--card-b)
 }
 @media(max-width:560px){
   section{padding:70px 0}
-  .pain-grid,.feat-grid,.steps,.showcase-grid,.pricing-grid,.pricing-grid-2,.testi-grid,.pricing-grid-5{grid-template-columns:1fr}
+  .pain-grid,.feat-grid,.steps,.showcase-grid,.pricing-grid,.pricing-grid-2,.pricing-grid-3,.testi-grid,.pricing-grid-5{grid-template-columns:1fr}
   .hero{padding-top:130px}
   .container.nav-inner{padding:0 12px}
   .logo{font-size:1.1rem;gap:6px}
@@ -687,7 +674,7 @@ fbq('track', 'PageView');
   <div class="ribbon br"><i><span></span><span></span><span></span></i></div>
   <div class="container hero-grid">
     <div>
-      <a href="#promo-anual" class="urgency-badge"><i class="fa-solid fa-fire"></i> Promo de fin de año: todo 2027 por $120 USD — ¡Solo hoy!</a>
+      <a href="#planes" class="urgency-badge"><i class="fa-solid fa-fire"></i> Plan anual con hasta 87% de ahorro — ¡Mira tu precio!</a>
       <span class="pro-badge"><i class="fa-solid fa-crown"></i> APP 100% PRO &amp; PREMIUM</span>
       <h1>Gestiona tu <span class="accent">club o escuela de fútbol</span> con Inteligencia Artificial y <span class="price">cobros 100% automáticos</span></h1>
       <p class="lead">La app 100% personalizada a las características de tu club: socios, cobros, fixture con IA, resultados en vivo y reportes mensuales, todo desde el celular. <strong>Accede de inmediato</strong> al confirmar tu pago.</p>
@@ -771,7 +758,7 @@ fbq('track', 'PageView');
   <div class="container stat-grid">
     <div><div class="num">Inmediato</div><div class="lbl">Accedes apenas confirmas tu pago</div></div>
     <div><div class="num">100%</div><div class="lbl">Personalizada para tu club</div></div>
-    <div><div class="num">$10</div><div class="lbl">USD al mes, pagando el plan anual</div></div>
+    <div><div class="num">87%</div><div class="lbl">Ahorro máximo con el plan anual</div></div>
     <div><div class="num">24/7</div><div class="lbl">Disponible desde el celular</div></div>
   </div>
 </div>
@@ -1334,71 +1321,155 @@ fbq('track', 'PageView');
   </div>
 </section>
 
-<!-- ── PROMO DE FIN DE AÑO: $120 USD todo 2027, sin importar el N° de socios ── -->
-<section id="promo-anual">
-  <div class="container">
-    <div class="promo-annual reveal">
-      <span class="promo-annual-badge"><i class="fa-solid fa-fire"></i> Promoción de fin de año · solo por hoy</span>
-      <h2>Empieza el <b>2027</b> con todo resuelto</h2>
-      <p class="promo-annual-sub">Matrículas, cobros automáticos y la gestión completa de tu club o escuela — sin importar cuántos socios o deportistas tengas.</p>
-      <div class="promo-annual-price-row">
-        <span class="promo-annual-old">desde $30 USD/mes</span>
-        <div class="promo-annual-new">$120 USD<small>Todo el año 2027 · un solo pago</small></div>
-      </div>
-      <div><span class="promo-annual-permonth"><i class="fa-solid fa-calculator"></i> Equivale a solo $10 USD al mes</span></div>
-      <div style="margin-top:14px">
-        <a href="https://wa.me/573505457420?text=Hola%2C%20quiero%20aprovechar%20la%20promoci%C3%B3n%20de%20fin%20de%20a%C3%B1o%20de%20BioFutbol%3A%20%24120%20USD%20por%20todo%20el%20a%C3%B1o%202027%2C%20sin%20importar%20el%20n%C3%BAmero%20de%20socios." class="promo-annual-cta" target="_blank" rel="noopener">
-          <i class="fa-brands fa-whatsapp"></i> Quiero esta promoción de fin de año
-        </a>
-      </div>
-      <p class="promo-annual-note">Oferta válida <b>solo hoy, <span id="promoFechaHoy">hoy</span></b> — sin importar el tamaño de tu club. Mañana vuelve el precio normal.</p>
-    </div>
-  </div>
-</section>
-<script>
-  (function () {
-    var el = document.getElementById('promoFechaHoy');
-    if (el) el.textContent = new Date().toLocaleDateString('es-CO', { day: '2-digit', month: 'long', year: 'numeric' });
-  })();
-</script>
-
-<!-- ── PRICING ── -->
+<!-- ── PRICING (dinámico por país y tipo de facturación) ── -->
 <section id="planes">
   <div class="container">
     <div class="sec-head reveal">
       <span class="eyebrow"><i class="fa-solid fa-tags"></i> Inversión clara, sin sorpresas</span>
-      <h2>Un solo plan, simple y sin complicaciones</h2>
-      <p>Sin importar cuántos socios o deportistas tenga tu club — todas las funciones incluidas, sin letra pequeña.</p>
+      <h2>Un plan para cada tamaño de club</h2>
+      <p>Elige tu país y cómo prefieres pagar — el precio se ajusta solo.</p>
     </div>
-    <div class="pricing-grid pricing-grid-2">
-      <div class="plan featured reveal">
-        <span class="members"><i class="fa-solid fa-star"></i> Plan anual · Recomendado</span>
-        <div class="setup">Sin importar el número de socios o deportistas</div>
-        <div class="price">$120 USD <small>/año</small></div>
-        <p class="intl-plan-note">Equivale a solo $10 USD al mes, pagando una sola vez al año.</p>
-        <ul>
-          <li><i class="fa-solid fa-check"></i> App 100% personalizada</li>
-          <li><i class="fa-solid fa-check"></i> Matrículas y cobros 100% automáticos</li>
-          <li><i class="fa-solid fa-check"></i> Comunicación por WhatsApp</li>
-          <li><i class="fa-solid fa-check"></i> Acceso inmediato al pagar</li>
-        </ul>
-        <a href="https://wa.me/573505457420?text=Hola%2C%20quiero%20el%20plan%20anual%20de%20BioFutbol%3A%20%24120%20USD%20por%20todo%20el%20a%C3%B1o." class="btn-primary" target="_blank" rel="noopener">Elegir plan anual</a>
+
+    <div class="price-switch-row reveal">
+      <div class="price-country-pills" id="priceCountryPills">
+        <button type="button" class="price-pill on" data-pais="CO">🇨🇴 Colombia</button>
+        <button type="button" class="price-pill" data-pais="VE">🇻🇪 Venezuela</button>
+        <button type="button" class="price-pill" data-pais="EC">🇪🇨 Ecuador</button>
+        <button type="button" class="price-pill" data-pais="MX">🇲🇽 México</button>
       </div>
-      <div class="plan reveal">
-        <span class="members">Plan mensual</span>
-        <div class="setup">Para clubes que prefieren pagar mes a mes</div>
-        <div class="price">Cotización <small>por WhatsApp</small></div>
-        <p class="intl-plan-note">Te cotizamos el valor mensual por WhatsApp, según el tamaño de tu club.</p>
-        <ul>
-          <li><i class="fa-solid fa-check"></i> Mismas funciones que el plan anual</li>
-          <li><i class="fa-solid fa-check"></i> Sin permanencia — cancelas cuando quieras</li>
-          <li><i class="fa-solid fa-check"></i> Acceso inmediato al pagar</li>
-        </ul>
-        <a href="https://wa.me/573505457420?text=Hola%2C%20quiero%20el%20plan%20mensual%20de%20BioFutbol." class="btn-ghost" target="_blank" rel="noopener">Elegir plan mensual</a>
+      <div class="price-billing-toggle" id="priceBillingToggle">
+        <button type="button" class="price-pill billing-opt" data-billing="mensual">Mensual</button>
+        <button type="button" class="price-pill billing-opt on" data-billing="anual"><i class="fa-solid fa-star"></i> Anual · Ahorra más</button>
       </div>
     </div>
+
+    <div class="pricing-grid pricing-grid-3" id="priceCardsWrap"></div>
+    <p class="pricing-footnote" id="priceFootnote"></p>
   </div>
 </section>
+<script>
+(function () {
+  var PRECIOS = {
+    CO: {
+      nombre: 'Colombia', moneda: 'COP', simbolo: '$',
+      mensual: {
+        implementacion: null,
+        tiers: [
+          { nombre: 'Básico', rango: '1 a 200 deportistas', porDeportista: 2000, ejemploN: 100 },
+          { nombre: 'Intermedio', rango: '201 a 500 deportistas', porDeportista: 1500, ejemploN: 350 },
+          { nombre: 'Superior', rango: 'Más de 501 deportistas', porDeportista: 1000, ejemploN: 700 }
+        ]
+      },
+      anual: {
+        implementacion: null,
+        tiers: [
+          { nombre: 'Básico', rango: '1 a 200 deportistas', precio: 800000, ahorro: 83, ahorroNota: 'para clubes con cerca de 200 deportistas' },
+          { nombre: 'Intermedio', rango: '201 a 500 deportistas', precio: 1200000, ahorro: 86, ahorroNota: 'para clubes con cerca de 500 deportistas' },
+          { nombre: 'Superior', rango: 'Más de 501 deportistas', precio: 1500000, ahorro: 87, ahorroNota: 'para clubes con 1.000 deportistas o más' }
+        ]
+      }
+    },
+    VE: { nombre: 'Venezuela', moneda: 'USD', simbolo: '$' },
+    EC: { nombre: 'Ecuador', moneda: 'USD', simbolo: '$' },
+    MX: { nombre: 'México', moneda: 'USD', simbolo: '$' }
+  };
+  // Venezuela, Ecuador y México comparten la misma estructura de precios en dólares.
+  var INTL_MENSUAL = {
+    implementacion: 20,
+    tiers: [
+      { nombre: 'Básico', rango: '1 a 200 deportistas', precio: 45 },
+      { nombre: 'Intermedio', rango: '201 a 500 deportistas', precio: 70 },
+      { nombre: 'Superior', rango: 'Más de 501 deportistas', precio: 99 }
+    ]
+  };
+  var INTL_ANUAL = {
+    implementacion: 20,
+    tiers: [
+      { nombre: 'Básico', rango: '1 a 200 deportistas', precio: 180, ahorro: 67 },
+      { nombre: 'Intermedio', rango: '201 a 500 deportistas', precio: 290, ahorro: 65 },
+      { nombre: 'Superior', rango: 'Más de 501 deportistas', precio: 380, ahorro: 68 }
+    ]
+  };
+  ['VE', 'EC', 'MX'].forEach(function (c) { PRECIOS[c].mensual = INTL_MENSUAL; PRECIOS[c].anual = INTL_ANUAL; });
+
+  function formatCOP(n) { return '$' + n.toLocaleString('es-CO'); }
+  function formatUSD(n) { return '$' + n.toLocaleString('en-US') + ' USD'; }
+
+  var paisActual = 'CO';
+  var billingActual = 'anual';
+
+  function waLink(texto) { return 'https://wa.me/573505457420?text=' + encodeURIComponent(texto); }
+
+  function pintarPrecios() {
+    var datos = PRECIOS[paisActual];
+    var plan = datos[billingActual];
+    var esCO = paisActual === 'CO';
+    var wrap = document.getElementById('priceCardsWrap');
+
+    wrap.innerHTML = plan.tiers.map(function (t, i) {
+      var cuerpoPrecio, ejemplo = '', ahorroHtml = '', implHtml = '';
+      if (esCO && billingActual === 'mensual') {
+        cuerpoPrecio = formatCOP(t.porDeportista) + ' <small>COP/deportista/mes</small>';
+        var totalEj = t.porDeportista * t.ejemploN;
+        ejemplo = '<div class="ejemplo-calc"><i class="fa-solid fa-calculator"></i> Ejemplo con ' + t.ejemploN + ' deportistas: <b>' + formatCOP(totalEj) + ' COP/mes</b></div>';
+      } else if (esCO && billingActual === 'anual') {
+        cuerpoPrecio = formatCOP(t.precio) + ' <small>COP/año</small>';
+        var mesEq = Math.round(t.precio / 12 / 1000) * 1000;
+        ejemplo = '<div class="ejemplo-calc"><i class="fa-solid fa-calculator"></i> Equivale a ' + formatCOP(mesEq) + ' COP/mes</div>';
+        ahorroHtml = '<div class="ahorro-badge"><i class="fa-solid fa-fire"></i> Ahorra hasta ' + t.ahorro + '% ' + (t.ahorroNota ? '(' + t.ahorroNota + ')' : '') + '</div>';
+      } else if (!esCO && billingActual === 'mensual') {
+        cuerpoPrecio = formatUSD(t.precio) + ' <small>/mes</small>';
+        implHtml = '<div class="impl-note"><i class="fa-solid fa-circle-info"></i> + $20 USD de implementación (pago único, primer mes)</div>';
+      } else {
+        cuerpoPrecio = formatUSD(t.precio) + ' <small>/año</small>';
+        var mesEqUsd = Math.round(t.precio / 12);
+        ejemplo = '<div class="ejemplo-calc"><i class="fa-solid fa-calculator"></i> Equivale a ~$' + mesEqUsd + ' USD/mes</div>';
+        ahorroHtml = '<div class="ahorro-badge"><i class="fa-solid fa-fire"></i> Ahorra ' + t.ahorro + '%</div>';
+        implHtml = '<div class="impl-note"><i class="fa-solid fa-circle-info"></i> + $20 USD de implementación (pago único)</div>';
+      }
+
+      var mensajeWsp = 'Hola, quiero el plan ' + t.nombre + ' (' + (billingActual === 'anual' ? 'anual' : 'mensual') + ') de BioFutbol para mi club en ' + datos.nombre + ' — ' + t.rango + '.';
+
+      return '<div class="plan' + (i === 1 ? ' featured' : '') + '">' +
+        '<span class="members"><i class="fa-solid fa-layer-group"></i> ' + t.nombre + '</span>' +
+        '<div class="setup">' + t.rango + '</div>' +
+        '<div class="price">' + cuerpoPrecio + '</div>' +
+        ahorroHtml + ejemplo + implHtml +
+        '<ul>' +
+          '<li><i class="fa-solid fa-check"></i> App 100% personalizada</li>' +
+          '<li><i class="fa-solid fa-check"></i> Matrículas y cobros 100% automáticos</li>' +
+          '<li><i class="fa-solid fa-check"></i> Comunicación por WhatsApp</li>' +
+          '<li><i class="fa-solid fa-check"></i> Acceso inmediato al pagar</li>' +
+        '</ul>' +
+        '<a href="' + waLink(mensajeWsp) + '" class="' + (i === 1 ? 'btn-primary' : 'btn-ghost') + '" target="_blank" rel="noopener">Elegir plan ' + t.nombre.toLowerCase() + '</a>' +
+      '</div>';
+    }).join('');
+
+    document.getElementById('priceFootnote').textContent = esCO
+      ? 'Los ahorros del plan anual se calculan comparando contra el plan mensual en el tope de cada rango — mientras más deportistas tengas dentro del rango, mayor el ahorro.'
+      : 'Los precios en dólares son un valor fijo por rango, sin importar el número exacto de deportistas dentro de ese rango.';
+  }
+
+  document.querySelectorAll('#priceCountryPills .price-pill').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('#priceCountryPills .price-pill').forEach(function (b) { b.classList.remove('on'); });
+      btn.classList.add('on');
+      paisActual = btn.dataset.pais;
+      pintarPrecios();
+    });
+  });
+  document.querySelectorAll('#priceBillingToggle .price-pill').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('#priceBillingToggle .price-pill').forEach(function (b) { b.classList.remove('on'); });
+      btn.classList.add('on');
+      billingActual = btn.dataset.billing;
+      pintarPrecios();
+    });
+  });
+
+  pintarPrecios();
+})();
+</script>
 
 <!-- ── COMPARISON ── -->
 <section class="compare">
@@ -1468,7 +1539,7 @@ fbq('track', 'PageView');
       </details>
       <details>
         <summary>¿Por qué el plan anual sale más barato que el mensual?</summary>
-        <p>Porque pagas una sola vez todo el año en vez de hacer un pago cada mes — por eso el anual equivale a solo $10 USD al mes. Si prefieres pagar mes a mes, también puedes elegir el plan mensual.</p>
+        <p>Porque pagas una sola vez todo el año en vez de hacer un pago cada mes — por eso el plan anual siempre equivale a un valor mensual más bajo que pagando mes a mes. Elige tu país arriba para ver el ahorro exacto de tu plan.</p>
       </details>
       <details>
         <summary>¿En cuánto tiempo tengo mi app lista?</summary>
@@ -1480,7 +1551,7 @@ fbq('track', 'PageView');
       </details>
       <details>
         <summary>¿Qué pasa si mi club crece?</summary>
-        <p>Nada cambia en el precio: no importa cuántos socios o deportistas tengas, el plan es el mismo sin importar el tamaño de tu club.</p>
+        <p>Pasas al siguiente rango cuando corresponda, de forma simple y sin sorpresas — mientras tanto, pagas el mismo plan sin importar cuántos deportistas tengas dentro de tu rango actual.</p>
       </details>
       <details>
         <summary>¿Hay contrato de permanencia?</summary>
