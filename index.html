@@ -189,6 +189,35 @@ nav.bg{background:rgba(7,11,16,.92);backdrop-filter:blur(12px);box-shadow:0 2px 
 .app-navbar div{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.5rem;font-weight:700;color:var(--gray-d)}
 .app-navbar div.on{color:var(--green-l)}
 .app-navbar i{font-size:.78rem}
+.wa-screen{background:#0b141a}
+.wa-head{background:#202c33;display:flex;align-items:center;gap:8px;padding:8px 10px;flex:none}
+.wa-head .back{color:#aebac1;font-size:.82rem}
+.wa-av{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--green-l),var(--green-d));display:flex;align-items:center;justify-content:center;font-size:.8rem;flex:none}
+.wa-id{flex:1;min-width:0}
+.wa-nm{font-size:.72rem;font-weight:800;color:#fff;display:flex;align-items:center;gap:4px;white-space:nowrap}
+.wa-verif{color:#53bdeb;font-size:.6rem}
+.wa-st{font-size:.58rem;color:#8696a0}
+.wa-ic{display:flex;gap:9px;color:#aebac1;font-size:.7rem}
+.wa-chat{flex:1;overflow-y:auto;background:#0b141a;padding:10px 8px;display:flex;flex-direction:column;gap:5px}
+.wa-chat::-webkit-scrollbar{width:0}
+.wa-msg{max-width:84%;padding:6px 8px 14px;border-radius:8px;font-size:.64rem;line-height:1.42;position:relative;color:#e9edef;animation:wa-pop .25s ease}
+.wa-msg.in{align-self:flex-start;background:#1f2c34;border-top-left-radius:0}
+.wa-msg.out{align-self:flex-end;background:#005c4b;border-top-right-radius:0}
+.wa-meta{position:absolute;right:8px;bottom:4px;font-size:.5rem;color:#8696a0;display:flex;align-items:center;gap:3px}
+.wa-msg.out .wa-meta i{color:#53bdeb}
+.wa-typing{display:flex;gap:4px;padding:10px 12px}
+.wa-typing i{width:5px;height:5px;border-radius:50%;background:#8696a0;animation:wa-blink 1.2s infinite}
+.wa-typing i:nth-child(2){animation-delay:.2s}
+.wa-typing i:nth-child(3){animation-delay:.4s}
+.wa-card{margin-top:6px;border-radius:6px;overflow:hidden;background:rgba(255,255,255,.07)}
+.wa-card-h{background:linear-gradient(135deg,var(--green-l),var(--green-d));color:#fff;font-weight:800;font-size:.62rem;padding:5px 8px}
+.wa-card-b{padding:5px 8px;font-size:.58rem}
+.wa-card-b div{padding:1px 0;color:#cfe9df}
+.wa-inputbar{display:flex;align-items:center;gap:8px;padding:7px 9px;background:#1f2c34;flex:none}
+.wa-inputbar i{color:#8696a0;font-size:.78rem}
+.wa-inputbar .box{flex:1;background:#2a3942;border-radius:14px;padding:5px 10px;font-size:.58rem;color:#8696a0}
+@keyframes wa-pop{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@keyframes wa-blink{0%,80%,100%{opacity:.3}40%{opacity:1}}
 .float-chip{position:absolute;background:var(--card);border:1px solid var(--card-b);border-radius:14px;padding:10px 14px;box-shadow:var(--shadow);font-size:.78rem;font-weight:700;display:flex;align-items:center;gap:8px;animation:float2 4.5s ease-in-out infinite;white-space:nowrap;z-index:6}
 .float-chip i{color:var(--green-l);font-size:1rem}
 .float-chip.c1{top:-3%;right:-14px;animation-delay:.2s}
@@ -711,68 +740,106 @@ fbq('track', 'PageView');
       </div>
       <div class="hero-badges">
         <div class="hero-badge"><i class="fa-solid fa-bolt"></i> Acceso inmediato</div>
-        <div class="hero-badge"><i class="fa-solid fa-brain"></i> Con Inteligencia Artificial</div>
+        <div class="hero-badge"><i class="fa-solid fa-robot"></i> Bioagente: cobra solo por WhatsApp</div>
         <div class="hero-badge"><i class="fa-solid fa-shirt"></i> 100% a tu medida</div>
       </div>
     </div>
     <div class="hero-visual">
       <div class="device-wrap">
       <div class="device">
-        <div class="device-screen">
+        <div class="device-screen wa-screen">
           <div class="app-statusbar">
             <span>9:41</span>
             <span class="icons"><i class="fa-solid fa-signal"></i><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-battery-full"></i></span>
           </div>
-          <div class="app-body">
-            <div class="app-header">
-              <div class="app-crest"><i class="fa-solid fa-shield-halved"></i></div>
-              <div class="txt">
-                <div class="lg">Liga interna · 2026</div>
-                <h5>Halcones FC</h5>
-                <small>Sistema de gestión del club</small>
-              </div>
-              <span class="app-panel-btn"><i class="fa-solid fa-user"></i> Panel</span>
+          <div class="wa-head">
+            <i class="fa-solid fa-chevron-left back"></i>
+            <div class="wa-av">🤖</div>
+            <div class="wa-id">
+              <div class="wa-nm">Bioagente <i class="fa-solid fa-circle-check wa-verif"></i></div>
+              <div class="wa-st" id="heroWaStatus">en línea</div>
             </div>
-            <div class="app-chips">
-              <span><i class="fa-solid fa-futbol"></i> 10 equipos</span>
-              <span><i class="fa-solid fa-calendar-days"></i> 135 partidos</span>
-              <span class="live">En curso</span>
-            </div>
-            <div class="app-nums">
-              <div><b class="blue">5</b><span>Jugados</span></div>
-              <div><b class="orange">130</b><span>Restantes</span></div>
-              <div><b>1</b><span>Semana</span></div>
-            </div>
-            <div class="app-progress"><i></i></div>
-            <div class="app-section-lbl">Acceso rápido</div>
-            <div class="app-quick">
-              <div class="qc blue"><i class="fa-solid fa-calendar-days"></i><b>Fixture</b><span>135 partidos</span></div>
-              <div class="qc green"><i class="fa-solid fa-chart-simple"></i><b>Tabla</b><span>Posiciones</span></div>
-              <div class="qc gold"><i class="fa-solid fa-futbol"></i><b>Goles</b><span>Goleadores</span></div>
-              <div class="qc purple"><i class="fa-solid fa-trophy"></i><b>Llave</b><span>Playoffs</span></div>
-            </div>
-            <div class="app-section-lbl">Próximo partido</div>
-            <div class="app-next">
-              <div class="app-next-teams"><span>Halcones FC</span><span class="vs">VS</span><span>Águilas United</span></div>
-              <div class="app-next-meta"><i class="fa-solid fa-calendar-days"></i> Sáb · 4:00 PM · Cancha 2</div>
-            </div>
+            <div class="wa-ic"><i class="fa-solid fa-video"></i><i class="fa-solid fa-phone"></i></div>
           </div>
-          <div class="app-navbar">
-            <div class="on"><i class="fa-solid fa-house"></i>Inicio</div>
-            <div><i class="fa-solid fa-calendar-days"></i>Fixture</div>
-            <div><i class="fa-solid fa-chart-simple"></i>Tabla</div>
-            <div><i class="fa-solid fa-futbol"></i>Goles</div>
-            <div><i class="fa-solid fa-trophy"></i>Llave</div>
-          </div>
+          <div class="wa-chat" id="heroWaChat"></div>
+          <div class="wa-inputbar"><i class="fa-regular fa-face-smile"></i><span class="box">Escribe un mensaje</span><i class="fa-solid fa-microphone"></i></div>
         </div>
       </div>
-      <div class="float-chip c1"><i class="fa-solid fa-bolt"></i> Resultados en vivo</div>
-      <div class="float-chip c2"><i class="fa-solid fa-money-bill-wave"></i> Cobros al día</div>
+      <div class="float-chip c1"><i class="fa-solid fa-robot"></i> Bioagente activo 24/7</div>
+      <div class="float-chip c2"><i class="fa-solid fa-money-bill-wave"></i> Cobra solo, por WhatsApp</div>
       </div>
     </div>
   </div>
   <div class="scroll-cue"><span>Descubre más</span><i class="fa-solid fa-chevron-down"></i></div>
 </header>
+
+<script>
+(function () {
+  var chatEl = document.getElementById('heroWaChat');
+  var statusEl = document.getElementById('heroWaStatus');
+  if (!chatEl) return;
+  var guion = [
+    { from: 'bot', text: '¡Hola María! 👋 Te recordamos que la mensualidad de enero de <b>Juan</b> (Sub-15) vence mañana.' },
+    { from: 'bot', text: 'Puedes pagar por Nequi, Daviplata o transferencia. En cuanto confirmes, queda registrado al instante ✅' },
+    { from: 'user', text: 'Listo, ya hice la transferencia 💸' },
+    { from: 'bot', text: '¡Gracias María! Pago verificado y registrado automáticamente 🙌', card: { titulo: 'Mensualidad · Enero', lineas: ['Juan Pérez · Sub-15', 'Valor: $150.000 COP', 'Estado: Pagado ✅'] } },
+    { from: 'bot', text: '📅 Recordatorio: mañana sábado 4:00 PM entrenamiento en Cancha 2. ¡No falten!' }
+  ];
+  function hora() { return new Date().toLocaleTimeString('es-CO', { hour: 'numeric', minute: '2-digit' }); }
+  function burbuja(m) {
+    var el = document.createElement('div');
+    el.className = 'wa-msg ' + (m.from === 'user' ? 'out' : 'in');
+    var html = m.text;
+    if (m.card) {
+      html += '<div class="wa-card"><div class="wa-card-h">' + m.card.titulo + '</div><div class="wa-card-b">' +
+        m.card.lineas.map(function (l) { return '<div>' + l + '</div>'; }).join('') + '</div></div>';
+    }
+    html += '<span class="wa-meta">' + hora() + (m.from === 'user' ? ' <i class="fa-solid fa-check-double"></i>' : '') + '</span>';
+    el.innerHTML = html;
+    chatEl.appendChild(el);
+    chatEl.scrollTop = chatEl.scrollHeight;
+  }
+  function escribiendo(on) {
+    var old = chatEl.querySelector('.wa-typing');
+    if (old) old.remove();
+    if (statusEl) statusEl.textContent = on ? 'escribiendo…' : 'en línea';
+    if (on) {
+      var t = document.createElement('div');
+      t.className = 'wa-msg in wa-typing';
+      t.innerHTML = '<i></i><i></i><i></i>';
+      chatEl.appendChild(t);
+      chatEl.scrollTop = chatEl.scrollHeight;
+    }
+  }
+  function esperar(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  var ejecucionActual = 0;
+  function reproducir() {
+    var miEjecucion = ++ejecucionActual;
+    chatEl.innerHTML = '';
+    (async function () {
+      await esperar(500);
+      for (var i = 0; i < guion.length; i++) {
+        if (miEjecucion !== ejecucionActual) return;
+        var m = guion[i];
+        if (m.from === 'user') {
+          await esperar(900);
+        } else {
+          escribiendo(true);
+          await esperar(1100);
+          if (miEjecucion !== ejecucionActual) return;
+          escribiendo(false);
+        }
+        if (miEjecucion !== ejecucionActual) return;
+        burbuja(m);
+        await esperar(600);
+      }
+      await esperar(4000);
+      if (miEjecucion === ejecucionActual) reproducir();
+    })();
+  }
+  reproducir();
+})();
+</script>
 
 <!-- ── STAT STRIP ── -->
 <div class="stat-strip">
