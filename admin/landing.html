@@ -21,7 +21,7 @@
 .trust-logo-item img{max-width:100%;max-height:100%;object-fit:contain}
 .trust-logo-item .rm{position:absolute;top:-7px;right:-7px;width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;border:2px solid var(--card);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:.62rem}
 .trust-logo-add{flex:none;width:104px;height:72px;border:1.5px dashed var(--card-b2);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;color:var(--gray-d);font-size:.62rem;font-weight:700;text-align:center;transition:.2s}
-.trust-logo-add:hover{border-color:var(--green);color:var(--green-l)}
+.trust-logo-add:hover{border-color:var(--green);color:var(--green-d)}
 .trust-logo-add i{font-size:1.1rem}
 </style>
 </head>
@@ -81,7 +81,7 @@
       <div class="trust-logo-add" onclick="document.getElementById('trustLogoInput').click()"><i class="fa-solid fa-plus"></i><span>Agregar logo</span></div>
     </div>
     <input type="file" id="trustLogoInput" accept="image/*" style="display:none">
-    <div id="trustLogoStatus" style="font-size:.78rem;color:var(--green-l);display:none;margin-top:4px"><span class="spinner"></span> Subiendo logo...</div>
+    <div id="trustLogoStatus" style="font-size:.78rem;color:var(--green-d);display:none;margin-top:4px"><span class="spinner"></span> Subiendo logo...</div>
   </div>
 
   <div class="card" style="margin-bottom:20px">
@@ -93,7 +93,7 @@
       <div class="upload-overlay"><i class="fa-solid fa-camera"></i> Cambiar</div>
     </div>
     <input type="file" id="heroInput" accept="image/*" style="display:none">
-    <div id="heroStatus" style="font-size:.78rem;color:var(--green-l);display:none;margin-top:4px"><span class="spinner"></span> Subiendo imagen...</div>
+    <div id="heroStatus" style="font-size:.78rem;color:var(--green-d);display:none;margin-top:4px"><span class="spinner"></span> Subiendo imagen...</div>
     <button class="btn btn-danger btn-sm" style="margin-top:10px" onclick="quitarImagen('hero')"><i class="fa-solid fa-trash"></i> Quitar imagen</button>
   </div>
 
@@ -106,7 +106,7 @@
       <div class="upload-overlay"><i class="fa-solid fa-camera"></i> Cambiar</div>
     </div>
     <input type="file" id="painInput" accept="image/*" style="display:none">
-    <div id="painStatus" style="font-size:.78rem;color:var(--green-l);display:none;margin-top:4px"><span class="spinner"></span> Subiendo imagen...</div>
+    <div id="painStatus" style="font-size:.78rem;color:var(--green-d);display:none;margin-top:4px"><span class="spinner"></span> Subiendo imagen...</div>
     <button class="btn btn-danger btn-sm" style="margin-top:10px" onclick="quitarImagen('pain')"><i class="fa-solid fa-trash"></i> Quitar imagen</button>
   </div>
 
@@ -119,7 +119,7 @@
       <div class="upload-overlay"><i class="fa-solid fa-camera"></i> Cambiar</div>
     </div>
     <input type="file" id="featuresInput" accept="image/*" style="display:none">
-    <div id="featuresStatus" style="font-size:.78rem;color:var(--green-l);display:none;margin-top:4px"><span class="spinner"></span> Subiendo imagen...</div>
+    <div id="featuresStatus" style="font-size:.78rem;color:var(--green-d);display:none;margin-top:4px"><span class="spinner"></span> Subiendo imagen...</div>
     <button class="btn btn-danger btn-sm" style="margin-top:10px" onclick="quitarImagen('features')"><i class="fa-solid fa-trash"></i> Quitar imagen</button>
   </div>
 
@@ -132,7 +132,7 @@
       <div class="upload-overlay"><i class="fa-solid fa-camera"></i> Cambiar</div>
     </div>
     <input type="file" id="matchdayInput" accept="image/*" style="display:none">
-    <div id="matchdayStatus" style="font-size:.78rem;color:var(--green-l);display:none;margin-top:4px"><span class="spinner"></span> Subiendo imagen...</div>
+    <div id="matchdayStatus" style="font-size:.78rem;color:var(--green-d);display:none;margin-top:4px"><span class="spinner"></span> Subiendo imagen...</div>
     <button class="btn btn-danger btn-sm" style="margin-top:10px" onclick="quitarImagen('matchday')"><i class="fa-solid fa-trash"></i> Quitar imagen (volver al ejemplo)</button>
   </div>
 
@@ -145,7 +145,7 @@
       <div class="upload-overlay"><i class="fa-solid fa-camera"></i> Cambiar</div>
     </div>
     <input type="file" id="tablaInput" accept="image/*" style="display:none">
-    <div id="tablaStatus" style="font-size:.78rem;color:var(--green-l);display:none;margin-top:4px"><span class="spinner"></span> Subiendo imagen...</div>
+    <div id="tablaStatus" style="font-size:.78rem;color:var(--green-d);display:none;margin-top:4px"><span class="spinner"></span> Subiendo imagen...</div>
     <button class="btn btn-danger btn-sm" style="margin-top:10px" onclick="quitarImagen('tabla')"><i class="fa-solid fa-trash"></i> Quitar imagen</button>
   </div>
 
@@ -158,7 +158,7 @@
       <div class="upload-overlay"><i class="fa-solid fa-camera"></i> Cambiar</div>
     </div>
     <input type="file" id="goleadoresInput" accept="image/*" style="display:none">
-    <div id="goleadoresStatus" style="font-size:.78rem;color:var(--green-l);display:none;margin-top:4px"><span class="spinner"></span> Subiendo imagen...</div>
+    <div id="goleadoresStatus" style="font-size:.78rem;color:var(--green-d);display:none;margin-top:4px"><span class="spinner"></span> Subiendo imagen...</div>
     <button class="btn btn-danger btn-sm" style="margin-top:10px" onclick="quitarImagen('goleadores')"><i class="fa-solid fa-trash"></i> Quitar imagen</button>
   </div>
 
@@ -171,7 +171,7 @@
       <div class="upload-overlay"><i class="fa-solid fa-camera"></i> Cambiar</div>
     </div>
     <input type="file" id="vallaInput" accept="image/*" style="display:none">
-    <div id="vallaStatus" style="font-size:.78rem;color:var(--green-l);display:none;margin-top:4px"><span class="spinner"></span> Subiendo imagen...</div>
+    <div id="vallaStatus" style="font-size:.78rem;color:var(--green-d);display:none;margin-top:4px"><span class="spinner"></span> Subiendo imagen...</div>
     <button class="btn btn-danger btn-sm" style="margin-top:10px" onclick="quitarImagen('valla')"><i class="fa-solid fa-trash"></i> Quitar imagen</button>
   </div>
 
@@ -184,7 +184,7 @@
       <div class="upload-overlay"><i class="fa-solid fa-camera"></i> Cambiar</div>
     </div>
     <input type="file" id="liveInput" accept="image/*" style="display:none">
-    <div id="liveStatus" style="font-size:.78rem;color:var(--green-l);display:none;margin-top:4px"><span class="spinner"></span> Subiendo imagen...</div>
+    <div id="liveStatus" style="font-size:.78rem;color:var(--green-d);display:none;margin-top:4px"><span class="spinner"></span> Subiendo imagen...</div>
     <button class="btn btn-danger btn-sm" style="margin-top:10px" onclick="quitarImagen('live')"><i class="fa-solid fa-trash"></i> Quitar imagen (volver al ejemplo)</button>
   </div>
 
@@ -197,7 +197,7 @@
       <div class="upload-overlay"><i class="fa-solid fa-camera"></i> Cambiar</div>
     </div>
     <input type="file" id="carnetInput" accept="image/*" style="display:none">
-    <div id="carnetStatus" style="font-size:.78rem;color:var(--green-l);display:none;margin-top:4px"><span class="spinner"></span> Subiendo imagen...</div>
+    <div id="carnetStatus" style="font-size:.78rem;color:var(--green-d);display:none;margin-top:4px"><span class="spinner"></span> Subiendo imagen...</div>
     <button class="btn btn-danger btn-sm" style="margin-top:10px" onclick="quitarImagen('carnet')"><i class="fa-solid fa-trash"></i> Quitar imagen (volver al ejemplo)</button>
   </div>
 
@@ -210,7 +210,7 @@
       <div class="upload-overlay"><i class="fa-solid fa-camera"></i> Cambiar</div>
     </div>
     <input type="file" id="sponsorsInput" accept="image/*" style="display:none">
-    <div id="sponsorsStatus" style="font-size:.78rem;color:var(--green-l);display:none;margin-top:4px"><span class="spinner"></span> Subiendo imagen...</div>
+    <div id="sponsorsStatus" style="font-size:.78rem;color:var(--green-d);display:none;margin-top:4px"><span class="spinner"></span> Subiendo imagen...</div>
     <button class="btn btn-danger btn-sm" style="margin-top:10px" onclick="quitarImagen('sponsors')"><i class="fa-solid fa-trash"></i> Quitar imagen (volver al ejemplo)</button>
   </div>
 
@@ -223,7 +223,7 @@
       <div class="upload-overlay"><i class="fa-solid fa-camera"></i> Cambiar</div>
     </div>
     <input type="file" id="ctaInput" accept="image/*" style="display:none">
-    <div id="ctaStatus" style="font-size:.78rem;color:var(--green-l);display:none;margin-top:4px"><span class="spinner"></span> Subiendo imagen...</div>
+    <div id="ctaStatus" style="font-size:.78rem;color:var(--green-d);display:none;margin-top:4px"><span class="spinner"></span> Subiendo imagen...</div>
     <button class="btn btn-danger btn-sm" style="margin-top:10px" onclick="quitarImagen('cta')"><i class="fa-solid fa-trash"></i> Quitar imagen</button>
   </div>
 

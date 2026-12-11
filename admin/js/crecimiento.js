@@ -36,7 +36,7 @@ function crecDibujarLinea(canvas, puntos, opts) {
   const plotH = alto - padT - padB;
 
   if (!puntos.length) {
-    ctx.fillStyle = "rgba(255,255,255,.35)";
+    ctx.fillStyle = "rgba(11,22,38,.4)";
     ctx.font = "600 12px Poppins, sans-serif";
     ctx.textAlign = "center";
     ctx.fillText("Todavía no hay registros", cssW / 2, alto / 2);
@@ -53,10 +53,10 @@ function crecDibujarLinea(canvas, puntos, opts) {
   function yAt(v) { return padT + plotH - ((v - minV) / (maxV - minV)) * plotH; }
 
   // Líneas guía horizontales con su valor
-  ctx.strokeStyle = "rgba(255,255,255,.08)";
+  ctx.strokeStyle = "rgba(11,22,38,.1)";
   ctx.lineWidth = 1;
   ctx.font = "600 10px Poppins, sans-serif";
-  ctx.fillStyle = "rgba(255,255,255,.4)";
+  ctx.fillStyle = "rgba(11,22,38,.4)";
   ctx.textAlign = "right";
   const pasos = 3;
   for (let i = 0; i <= pasos; i++) {
@@ -96,20 +96,20 @@ function crecDibujarLinea(canvas, puntos, opts) {
     const esUltimo = i === puntos.length - 1;
     ctx.beginPath();
     ctx.arc(x, y, esUltimo ? 5 : 3, 0, Math.PI * 2);
-    ctx.fillStyle = esUltimo ? color : "rgba(255,255,255,.7)";
+    ctx.fillStyle = esUltimo ? color : "rgba(11,22,38,.25)";
     ctx.fill();
     if (esUltimo) {
       ctx.lineWidth = 2;
       ctx.strokeStyle = "#fff";
       ctx.stroke();
-      ctx.fillStyle = "#fff";
+      ctx.fillStyle = "#1b2420";
       ctx.font = "800 12px Poppins, sans-serif";
       ctx.textAlign = "center";
       ctx.fillText(p.y.toFixed(1) + unidad, x, Math.max(y - 12, 12));
     }
   });
 
-  ctx.fillStyle = "rgba(255,255,255,.4)";
+  ctx.fillStyle = "rgba(11,22,38,.4)";
   ctx.font = "600 10px Poppins, sans-serif";
   ctx.textAlign = "center";
   const idxLabels = puntos.length <= 4 ? puntos.map(function (_, i) { return i; }) : [0, Math.floor((puntos.length - 1) / 2), puntos.length - 1];
@@ -135,8 +135,8 @@ function crecDibujarDonut(canvas, segmentos) {
 
   if (!total) {
     ctx.beginPath(); ctx.arc(cx, cy, rOut, 0, Math.PI * 2); ctx.arc(cx, cy, rIn, 0, Math.PI * 2, true);
-    ctx.closePath(); ctx.fillStyle = "rgba(255,255,255,.06)"; ctx.fill();
-    ctx.fillStyle = "rgba(255,255,255,.35)"; ctx.font = "600 12px Poppins, sans-serif"; ctx.textAlign = "center";
+    ctx.closePath(); ctx.fillStyle = "rgba(11,22,38,.06)"; ctx.fill();
+    ctx.fillStyle = "rgba(11,22,38,.4)"; ctx.font = "600 12px Poppins, sans-serif"; ctx.textAlign = "center";
     ctx.fillText("Sin datos", cx, cy + 4);
     return;
   }
@@ -154,9 +154,9 @@ function crecDibujarDonut(canvas, segmentos) {
     ang += slice;
   });
 
-  ctx.fillStyle = "#fff"; ctx.font = "900 22px Poppins, sans-serif"; ctx.textAlign = "center";
+  ctx.fillStyle = "#1b2420"; ctx.font = "900 22px Poppins, sans-serif"; ctx.textAlign = "center";
   ctx.fillText(String(total), cx, cy + 2);
-  ctx.font = "700 9px Poppins, sans-serif"; ctx.fillStyle = "rgba(255,255,255,.5)";
+  ctx.font = "700 9px Poppins, sans-serif"; ctx.fillStyle = "rgba(11,22,38,.55)";
   ctx.fillText(total === 1 ? "jugador" : "jugadores", cx, cy + 16);
 }
 

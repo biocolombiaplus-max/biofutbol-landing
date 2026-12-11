@@ -9,13 +9,13 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <link rel="stylesheet" href="admin.css?v=20260916">
 <style>
-.group-row td{background:rgba(255,255,255,.03);color:var(--gray-d);font-size:.72rem;font-weight:800;letter-spacing:.04em;padding:9px 16px;cursor:default}
-.group-row:hover td{background:rgba(255,255,255,.03)}
+.group-row td{background:rgba(11,22,38,.025);color:var(--gray-d);font-size:.72rem;font-weight:800;letter-spacing:.04em;padding:9px 16px;cursor:default}
+.group-row:hover td{background:rgba(11,22,38,.045)}
 .modal-overlay{display:none;position:fixed;inset:0;background:rgba(4,8,6,.72);backdrop-filter:blur(3px);z-index:9998;align-items:center;justify-content:center;padding:20px}
-.modal-card{background:var(--card);border:1px solid var(--card-b);border-radius:var(--radius);padding:28px;width:100%;max-width:420px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.modal-card{background:var(--card);border:1px solid var(--card-b);border-radius:var(--radius);padding:28px;width:100%;max-width:420px;box-shadow:0 24px 60px rgba(11,22,38,.25)}
 .modal-card h3{font-size:1.05rem;font-weight:800;display:flex;align-items:center;gap:10px;margin-bottom:6px}
 .modal-pago-info{background:rgba(24,168,58,.08);border:1px solid rgba(24,168,58,.3);border-radius:10px;padding:10px 14px;font-size:.8rem;color:var(--gray);margin-bottom:18px;line-height:1.5}
-.modal-pago-info b{color:var(--green-l)}
+.modal-pago-info b{color:var(--green-d)}
 </style>
 </head>
 <body>
@@ -199,14 +199,14 @@ function filaCliente(c) {
       : "";
     const confirmar = '<button type="button" class="btn btn-primary btn-sm" style="padding:6px 10px;font-size:.72rem" onclick="event.stopPropagation(); abrirModalPago(\'' + c.id + '\')"><i class="fa-solid fa-circle-check"></i> Confirmar pago</button>';
     const suspension = suspendido
-      ? '<button type="button" class="btn btn-sm" style="padding:6px 10px;font-size:.72rem;background:rgba(24,168,58,.15);border:1px solid rgba(24,168,58,.4);color:var(--green-l)" onclick="event.stopPropagation(); reactivarAcceso(\'' + c.id + '\')"><i class="fa-solid fa-lock-open"></i> Reactivar acceso</button>'
+      ? '<button type="button" class="btn btn-sm" style="padding:6px 10px;font-size:.72rem;background:rgba(24,168,58,.15);border:1px solid rgba(24,168,58,.4);color:var(--green-d)" onclick="event.stopPropagation(); reactivarAcceso(\'' + c.id + '\')"><i class="fa-solid fa-lock-open"></i> Reactivar acceso</button>'
       : ((dias !== null && dias < 0)
         ? '<button type="button" class="btn btn-sm" style="padding:6px 10px;font-size:.72rem;background:rgba(255,92,92,.1);border:1px solid rgba(255,92,92,.4);color:var(--red)" onclick="event.stopPropagation(); suspenderAcceso(\'' + c.id + '\')"><i class="fa-solid fa-ban"></i> Suspender acceso</button>'
         : "");
     accion = '<div style="display:flex;gap:6px;flex-wrap:wrap">' + confirmar + recordar + suspension + '</div>';
   }
   const referido = c.referidoPorNombre ?
-    '<div style="font-size:.68rem;color:var(--gold);font-weight:700;margin-top:2px"><i class="fa-solid fa-gift"></i> Referido por ' + esc(c.referidoPorNombre) + '</div>' : "";
+    '<div style="font-size:.68rem;color:var(--gold-text);font-weight:700;margin-top:2px"><i class="fa-solid fa-gift"></i> Referido por ' + esc(c.referidoPorNombre) + '</div>' : "";
   const suspendidoTag = suspendido ?
     '<div style="font-size:.68rem;color:var(--red);font-weight:800;margin-top:2px"><i class="fa-solid fa-ban"></i> ACCESO SUSPENDIDO</div>' : "";
   return '<tr onclick="location.href=\'cliente.html?id=' + c.id + '\'">' +

@@ -76,7 +76,7 @@ function escuchar() {
       const nombre = TODOS.length ? TODOS[0].clienteNombre : "este cliente";
       const nota = document.getElementById("filtroNota");
       nota.style.display = "block";
-      nota.innerHTML = 'Mostrando solo actividad de <strong style="color:var(--white)">' + esc(nombre) + '</strong> — <a href="auditoria.html" style="color:var(--green-l)">ver todo</a>';
+      nota.innerHTML = 'Mostrando solo actividad de <strong style="color:var(--white)">' + esc(nombre) + '</strong> — <a href="auditoria.html" style="color:var(--green-d)">ver todo</a>';
     }
     pintar(TODOS);
   }, function (err) {

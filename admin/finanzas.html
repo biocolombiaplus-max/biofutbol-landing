@@ -17,7 +17,7 @@
 .fin-legend-row i{width:9px;height:9px;border-radius:50%;flex-shrink:0}
 .fin-legend-row span.v{margin-left:auto;font-weight:800;color:var(--white)}
 .pat-card{display:flex;gap:14px;align-items:center;background:var(--card2);border:1px solid var(--card-b2);border-radius:14px;padding:14px;margin-bottom:10px}
-.pat-logo-empty{width:56px;height:56px;border-radius:12px;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;color:var(--gray);font-size:1.2rem;flex-shrink:0}
+.pat-logo-empty{width:56px;height:56px;border-radius:12px;background:rgba(11,22,38,.05);display:flex;align-items:center;justify-content:center;color:var(--gray);font-size:1.2rem;flex-shrink:0}
 .pat-info{flex:1;min-width:0}
 .pat-name{font-weight:800;font-size:.94rem}
 .pat-meta{font-size:.76rem;color:var(--gray);margin-top:2px}
@@ -191,13 +191,13 @@ function gastosEnRango(desde, hasta) {
 }
 
 const CATEGORIAS_GASTO_BIO = [
-  { value: "Publicidad y marketing", icon: "fa-bullhorn", color: "#FFC933" },
+  { value: "Publicidad y marketing", icon: "fa-bullhorn", color: "#FFC933", textColor: "#92650a" },
   { value: "Servidores y hosting", icon: "fa-server", color: "#2563eb" },
   { value: "Herramientas y software", icon: "fa-toolbox", color: "#7c3aed" },
   { value: "Nómina y freelancers", icon: "fa-user-tie", color: "#0ea5a0" },
   { value: "Comisiones de pasarela de pago", icon: "fa-credit-card", color: "#ea580c" },
   { value: "Impuestos y legal", icon: "fa-scale-balanced", color: "#dc2626" },
-  { value: "Otros", icon: "fa-ellipsis", color: "#9fb0a7" }
+  { value: "Otros", icon: "fa-ellipsis", color: "#5c6b64" }
 ];
 
 function catGastoBio(categoria) {
@@ -214,7 +214,7 @@ function pintarGastos() {
   box.innerHTML = GASTOS.map(function (g) {
     const cat = catGastoBio(g.categoria);
     return '<div class="pat-card">' +
-      '<div class="pat-logo-empty" style="background:' + cat.color + '26;color:' + cat.color + '"><i class="fa-solid ' + cat.icon + '"></i></div>' +
+      '<div class="pat-logo-empty" style="background:' + cat.color + '26;color:' + (cat.textColor || cat.color) + '"><i class="fa-solid ' + cat.icon + '"></i></div>' +
       '<div class="pat-info"><div class="pat-name">' + esc(g.concepto || "Sin concepto") + '</div>' +
       '<div class="pat-meta">' + esc(g.categoria || "Otros") + ' · ' + formatFechaCorta(g.fecha) + (g.notas ? " · " + esc(g.notas) : "") + '</div></div>' +
       '<div style="text-align:right;flex-shrink:0;font-weight:800;color:var(--red)">' + formatCOP(g.valor) + '</div>' +
@@ -332,19 +332,18 @@ function dibujarBarrasMeses() {
     ctx.roundRect(cx + 3, padT + plotH - hGas, barW, hGas || 1, 3);
     ctx.fill();
 
-    ctx.fillStyle = "rgba(255,255,255,.45)";
+    ctx.fillStyle = "rgba(11,22,38,.5)";
     ctx.font = "600 10px Poppins, sans-serif";
     ctx.textAlign = "center";
     ctx.fillText(m.label, cx, alto - 8);
   });
 
-  ctx.fillStyle = "rgba(255,255,255,.85)";
   ctx.font = "700 9px Poppins, sans-serif";
   ctx.textAlign = "left";
   ctx.fillStyle = "#18A83A"; ctx.fillRect(padL, 0, 8, 8);
-  ctx.fillStyle = "rgba(255,255,255,.7)"; ctx.fillText("Ingresos", padL + 12, 8);
+  ctx.fillStyle = "rgba(11,22,38,.65)"; ctx.fillText("Ingresos", padL + 12, 8);
   ctx.fillStyle = "#ff5c5c"; ctx.fillRect(padL + 78, 0, 8, 8);
-  ctx.fillStyle = "rgba(255,255,255,.7)"; ctx.fillText("Gastos", padL + 90, 8);
+  ctx.fillStyle = "rgba(11,22,38,.65)"; ctx.fillText("Gastos", padL + 90, 8);
 }
 
 function dibujarDonutCategorias(gastosDelMes) {
@@ -370,8 +369,8 @@ function dibujarDonutCategorias(gastosDelMes) {
   const cx = size / 2, cy = size / 2, rOut = size / 2 - 6, rIn = rOut * 0.62;
   if (!total) {
     ctx.beginPath(); ctx.arc(cx, cy, rOut, 0, Math.PI * 2); ctx.arc(cx, cy, rIn, 0, Math.PI * 2, true);
-    ctx.closePath(); ctx.fillStyle = "rgba(255,255,255,.06)"; ctx.fill();
-    ctx.fillStyle = "rgba(255,255,255,.35)"; ctx.font = "600 11px Poppins, sans-serif"; ctx.textAlign = "center";
+    ctx.closePath(); ctx.fillStyle = "rgba(11,22,38,.06)"; ctx.fill();
+    ctx.fillStyle = "rgba(11,22,38,.4)"; ctx.font = "600 11px Poppins, sans-serif"; ctx.textAlign = "center";
     ctx.fillText("Sin gastos", cx, cy);
     ctx.fillText("este mes", cx, cy + 14);
   } else {
@@ -387,9 +386,9 @@ function dibujarDonutCategorias(gastosDelMes) {
       ctx.fill();
       ang += slice;
     });
-    ctx.fillStyle = "#fff"; ctx.font = "800 13px Poppins, sans-serif"; ctx.textAlign = "center";
+    ctx.fillStyle = "#1b2420"; ctx.font = "800 13px Poppins, sans-serif"; ctx.textAlign = "center";
     ctx.fillText(abreviarCOP(total), cx, cy + 2);
-    ctx.font = "700 9px Poppins, sans-serif"; ctx.fillStyle = "rgba(255,255,255,.5)";
+    ctx.font = "700 9px Poppins, sans-serif"; ctx.fillStyle = "rgba(11,22,38,.55)";
     ctx.fillText("gastos", cx, cy + 16);
   }
 

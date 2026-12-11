@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <link rel="stylesheet" href="admin.css?v=20260916">
 <style>
-.auto-banner{display:none;align-items:center;gap:10px;background:rgba(24,168,58,.1);border:1px solid rgba(24,168,58,.35);color:var(--green-l);border-radius:12px;padding:12px 18px;margin:18px 0;font-size:.86rem;font-weight:700}
+.auto-banner{display:none;align-items:center;gap:10px;background:rgba(24,168,58,.1);border:1px solid rgba(24,168,58,.35);color:var(--green-d);border-radius:12px;padding:12px 18px;margin:18px 0;font-size:.86rem;font-weight:700}
 .pipeline{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:8px}
 @media (max-width:900px){.pipeline{grid-template-columns:1fr}}
 .pipe-col{background:var(--card2);border:1px solid var(--card-b2);border-radius:var(--radius);padding:16px;min-width:0}
@@ -17,9 +17,9 @@
 .pipe-head h3{font-size:.86rem;font-weight:800;display:flex;align-items:center;gap:8px}
 .pipe-head h3 i{font-size:.74rem}
 .pipe-col.bad .pipe-head h3{color:var(--red)}
-.pipe-col.warn .pipe-head h3{color:var(--gold)}
-.pipe-col.ok .pipe-head h3{color:var(--green-l)}
-.pipe-count{background:rgba(255,255,255,.08);color:var(--white);font-size:.72rem;font-weight:800;padding:2px 9px;border-radius:999px}
+.pipe-col.warn .pipe-head h3{color:var(--gold-text)}
+.pipe-col.ok .pipe-head h3{color:var(--green-d)}
+.pipe-count{background:rgba(11,22,38,.08);color:var(--white);font-size:.72rem;font-weight:800;padding:2px 9px;border-radius:999px}
 .pipe-cards{display:flex;flex-direction:column;gap:12px;max-height:640px;overflow-y:auto;padding-right:2px}
 .cobro-card{background:var(--card);border:1px solid var(--card-b);border-radius:13px;padding:14px 16px}
 .cobro-card .cc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:6px}
@@ -30,8 +30,8 @@
 .cobro-card .cc-btns{display:flex;gap:8px;flex-wrap:wrap}
 .cobro-card .cc-btns .btn{flex:1;padding:8px 10px;font-size:.72rem;white-space:nowrap}
 .cc-empty{text-align:center;color:var(--gray-d);font-size:.8rem;padding:20px 6px}
-.setup-warn{background:rgba(255,201,51,.1);border:1px solid rgba(255,201,51,.35);color:var(--gold);border-radius:12px;padding:14px 18px;margin:18px 0;font-size:.82rem;line-height:1.6}
-.setup-warn code{background:rgba(0,0,0,.25);padding:2px 6px;border-radius:5px;font-size:.78rem}
+.setup-warn{background:rgba(255,201,51,.1);border:1px solid rgba(255,201,51,.35);color:var(--gold-text);border-radius:12px;padding:14px 18px;margin:18px 0;font-size:.82rem;line-height:1.6}
+.setup-warn code{background:rgba(11,22,38,.08);padding:2px 6px;border-radius:5px;font-size:.78rem}
 </style>
 </head>
 <body>
@@ -170,7 +170,7 @@ function tarjetaCobro(c) {
   const hoy = hoyStr();
   const correoHoy = c.ultimoRecordatorioFecha === hoy;
   const metaCorreo = c.repEmail
-    ? (correoHoy ? '<span><i class="fa-solid fa-envelope-circle-check" style="color:var(--green-l)"></i> Correo enviado hoy</span>' : '<span><i class="fa-regular fa-envelope"></i> Sin correo hoy</span>')
+    ? (correoHoy ? '<span><i class="fa-solid fa-envelope-circle-check" style="color:var(--green-d)"></i> Correo enviado hoy</span>' : '<span><i class="fa-regular fa-envelope"></i> Sin correo hoy</span>')
     : '<span><i class="fa-solid fa-triangle-exclamation"></i> Sin correo registrado</span>';
   return '<div class="cobro-card">' +
     '<div class="cc-top"><b>' + esc(c.clubNombre || "Sin nombre") + '</b></div>' +

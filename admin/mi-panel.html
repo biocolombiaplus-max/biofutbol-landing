@@ -39,7 +39,7 @@ body{background:radial-gradient(900px 480px at 50% -10%,rgba(24,168,58,.16),tran
 #pagoCard::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(120deg,transparent,rgba(255,255,255,.18),transparent);animation:pagoShine 3.2s ease-in-out infinite}
 @keyframes pagoGlow{0%,100%{box-shadow:0 0 0 rgba(255,201,51,0)}50%{box-shadow:0 0 26px rgba(255,201,51,.35)}}
 @keyframes pagoShine{0%{left:-60%}55%{left:120%}100%{left:120%}}
-#pagoCard h3{color:var(--gold)}
+#pagoCard h3{color:var(--gold-text)}
 #pagoCard h3 i{background:linear-gradient(135deg,var(--gold),#c98a0f);color:#241800}
 #pagoCard .btn-primary{background:linear-gradient(135deg,var(--gold),#c98a0f);box-shadow:0 8px 20px rgba(255,201,51,.3)}
 .profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;font-size:.86rem}
@@ -54,13 +54,13 @@ body{background:radial-gradient(900px 480px at 50% -10%,rgba(24,168,58,.16),tran
 .imc-badge{display:inline-flex;align-items:center;gap:8px;font-size:1.8rem;font-weight:900;color:var(--green-l)}
 .recipe-row{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--card-b2);font-size:.86rem}
 .recipe-row:last-child{border-bottom:none}
-.recipe-row b{color:var(--gold);flex:none;width:80px}
+.recipe-row b{color:var(--gold-text);flex:none;width:80px}
 .mora-card{border-radius:var(--radius);padding:20px 22px;margin-bottom:18px;border:1px solid}
 .mora-card.venc{background:rgba(255,92,92,.08);border-color:rgba(255,92,92,.35)}
 .mora-card.prox{background:rgba(255,201,51,.08);border-color:rgba(255,201,51,.35)}
 .mora-card h3{font-size:.96rem;font-weight:800;margin-bottom:6px;display:flex;align-items:center;gap:8px}
 .mora-card.venc h3{color:var(--red)}
-.mora-card.prox h3{color:var(--gold)}
+.mora-card.prox h3{color:var(--gold-text)}
 .mora-card p{font-size:.86rem;color:var(--gray);margin-bottom:12px;line-height:1.5}
 .creco-chart-box{margin-bottom:16px}
 .creco-chart-label{font-size:.72rem;font-weight:800;color:var(--gray);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
@@ -71,18 +71,18 @@ body{background:radial-gradient(900px 480px at 50% -10%,rgba(24,168,58,.16),tran
 .creco-item p{font-size:.82rem;color:var(--gray);line-height:1.5;margin:0}
 .creco-item ul{margin:8px 0 0;padding-left:18px;font-size:.8rem;color:var(--gray);line-height:1.6}
 .creco-doc>i{background:rgba(24,168,58,.14);color:var(--green-l)}
-.creco-warn>i{background:rgba(255,201,51,.16);color:var(--gold)}
-.creco-warn b{color:var(--gold)}
+.creco-warn>i{background:rgba(255,201,51,.16);color:var(--gold-text)}
+.creco-warn b{color:var(--gold-text)}
 .creco-ok>i{background:rgba(24,168,58,.14);color:var(--green-l)}
-.creco-info>i{background:rgba(255,255,255,.08);color:var(--gray)}
+.creco-info>i{background:rgba(11,22,38,.05);color:var(--gray)}
 details.creco-detalle{margin-top:14px}
 details.creco-detalle summary{cursor:pointer;font-size:.78rem;font-weight:700;color:var(--gray);padding:6px 0}
 .motiv-card{display:flex;gap:12px;align-items:flex-start;background:linear-gradient(135deg,rgba(24,168,58,.12),rgba(255,201,51,.06));border:1px solid rgba(24,168,58,.3);border-radius:var(--radius);padding:16px 18px;margin-bottom:18px}
-.motiv-card i{font-size:1.1rem;color:var(--gold);margin-top:2px}
+.motiv-card i{font-size:1.1rem;color:var(--gold-text);margin-top:2px}
 .motiv-card p{font-size:.88rem;font-weight:700;line-height:1.5;font-style:italic}
 .next-training-card{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;animation:ntGlow 2.6s ease-in-out infinite}
 @keyframes ntGlow{0%,100%{box-shadow:0 0 0 rgba(24,168,58,0)}50%{box-shadow:0 0 26px rgba(24,168,58,.4)}}
-.next-training-card::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(120deg,transparent,rgba(255,255,255,.14),transparent);animation:ntShine 3.4s ease-in-out infinite}
+.next-training-card::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(120deg,transparent,rgba(11,22,38,.06),transparent);animation:ntShine 3.4s ease-in-out infinite}
 @keyframes ntShine{0%{left:-60%}55%{left:120%}100%{left:120%}}
 .next-training-card .nt-ico{animation:ntPulse 2.6s ease-in-out infinite}
 @keyframes ntPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
@@ -236,7 +236,7 @@ details.creco-detalle summary{cursor:pointer;font-size:.78rem;font-weight:700;co
 
     <div class="pcard" id="nutricionCard">
       <h3><i class="fa-solid fa-apple-whole"></i> Recomendación de alimentación</h3>
-      <p style="font-size:.82rem;color:var(--gold);font-weight:700;margin-bottom:6px" id="nutricionBanda"></p>
+      <p style="font-size:.82rem;color:var(--gold-text);font-weight:700;margin-bottom:6px" id="nutricionBanda"></p>
       <p style="font-size:.84rem;color:var(--gray);margin-bottom:12px" id="nutricionEnfoque"></p>
       <ul class="tips-list" id="nutricionTips"></ul>
       <div class="disclaimer"><i class="fa-solid fa-circle-info"></i> Guía general con productos fáciles de conseguir en Colombia. No reemplaza un plan hecho por un nutricionista.</div>

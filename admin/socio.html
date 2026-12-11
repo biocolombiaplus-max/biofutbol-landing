@@ -15,7 +15,7 @@
 .pago-row-valor{font-weight:800;color:var(--white);font-size:.86rem}
 .pago-row-fecha{color:var(--gray-d);font-size:.72rem;margin-top:2px}
 .pago-row-btn{flex:none;width:32px;height:32px;border-radius:8px;border:1px solid var(--card-b2);background:var(--card);color:var(--gray);display:flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none;font-size:.8rem}
-.pago-row-btn:hover{border-color:var(--green-l);color:var(--green-l)}
+.pago-row-btn:hover{border-color:var(--green-d);color:var(--green-d)}
 .pago-row-del:hover{border-color:var(--red);color:var(--red)}
 .pago-row-eliminado{opacity:.7;background:rgba(255,92,92,.06);border-color:rgba(255,92,92,.25)}
 .pago-row-eliminado .pago-row-valor{text-decoration:line-through;color:var(--gray)}
@@ -27,10 +27,10 @@
 .tips-list{margin:0;padding-left:18px;color:var(--gray);font-size:.86rem;line-height:1.7}
 .tips-list li{margin-bottom:4px}
 .disclaimer{font-size:.76rem;color:var(--gray-d);background:var(--card2);border:1px solid var(--card-b2);border-radius:10px;padding:10px 12px;margin-top:12px;line-height:1.5}
-.imc-badge{display:inline-flex;align-items:center;gap:8px;font-size:1.6rem;font-weight:900;color:var(--green-l)}
+.imc-badge{display:inline-flex;align-items:center;gap:8px;font-size:1.6rem;font-weight:900;color:var(--green-d)}
 .recipe-row{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--card-b2);font-size:.86rem}
 .recipe-row:last-child{border-bottom:none}
-.recipe-row b{color:var(--gold);flex:none;width:80px}
+.recipe-row b{color:var(--gold-text);flex:none;width:80px}
 .creco-chart-box{margin-bottom:16px}
 .creco-chart-label{font-size:.72rem;font-weight:800;color:var(--gray);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
 .creco-item{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--card-b2)}
@@ -39,11 +39,11 @@
 .creco-item b{display:block;font-size:.88rem;margin-bottom:4px}
 .creco-item p{font-size:.82rem;color:var(--gray);line-height:1.5;margin:0}
 .creco-item ul{margin:8px 0 0;padding-left:18px;font-size:.8rem;color:var(--gray);line-height:1.6}
-.creco-doc>i{background:rgba(24,168,58,.14);color:var(--green-l)}
-.creco-warn>i{background:rgba(255,201,51,.16);color:var(--gold)}
-.creco-warn b{color:var(--gold)}
-.creco-ok>i{background:rgba(24,168,58,.14);color:var(--green-l)}
-.creco-info>i{background:rgba(255,255,255,.08);color:var(--gray)}
+.creco-doc>i{background:rgba(24,168,58,.14);color:var(--green-d)}
+.creco-warn>i{background:rgba(255,201,51,.16);color:var(--gold-text)}
+.creco-warn b{color:var(--gold-text)}
+.creco-ok>i{background:rgba(24,168,58,.14);color:var(--green-d)}
+.creco-info>i{background:rgba(11,22,38,.06);color:var(--gray)}
 details.creco-detalle{margin-top:14px}
 details.creco-detalle summary{cursor:pointer;font-size:.78rem;font-weight:700;color:var(--gray);padding:6px 0}
 
@@ -97,7 +97,7 @@ details.creco-detalle summary{cursor:pointer;font-size:.78rem;font-weight:700;co
           </div>
           <input type="file" id="fotoInput" accept="image/*" style="display:none">
         </div>
-        <div id="fotoStatus" style="display:none;text-align:center;font-size:.78rem;color:var(--green-l);margin-bottom:12px"><span class="spinner"></span> Subiendo foto...</div>
+        <div id="fotoStatus" style="display:none;text-align:center;font-size:.78rem;color:var(--green-d);margin-bottom:12px"><span class="spinner"></span> Subiendo foto...</div>
         <div class="field"><label>Nombre completo</label><input type="text" id="nombre"></div>
         <div class="field-row">
           <div class="field"><label>Tipo de documento</label>
@@ -219,7 +219,7 @@ details.creco-detalle summary{cursor:pointer;font-size:.78rem;font-weight:700;co
 
       <div class="card" id="nutricionCard">
         <h3><i class="fa-solid fa-apple-whole"></i> Recomendación nutricional</h3>
-        <p style="font-size:.82rem;color:var(--gold);font-weight:700;margin-bottom:6px" id="nutricionBanda"></p>
+        <p style="font-size:.82rem;color:var(--gold-text);font-weight:700;margin-bottom:6px" id="nutricionBanda"></p>
         <p style="font-size:.84rem;color:var(--gray);margin-bottom:12px" id="nutricionEnfoque"></p>
         <ul class="tips-list" id="nutricionTips"></ul>
         <div class="disclaimer"><i class="fa-solid fa-circle-info"></i> Guía general de alimentación deportiva con productos fáciles de conseguir en Colombia. No reemplaza un plan hecho por un nutricionista, sobre todo si hay alguna condición de salud particular.</div>
@@ -237,7 +237,7 @@ details.creco-detalle summary{cursor:pointer;font-size:.78rem;font-weight:700;co
 
         <label style="display:flex;align-items:center;gap:10px;cursor:pointer;margin:14px 0;background:var(--card2);border:1px solid var(--card-b2);border-radius:10px;padding:12px 14px">
           <input type="checkbox" id="becado" style="width:19px;height:19px;accent-color:var(--gold);flex-shrink:0">
-          <span style="font-weight:700;font-size:.86rem"><i class="fa-solid fa-award" style="color:var(--gold)"></i> Deportista becado (no genera cobros)</span>
+          <span style="font-weight:700;font-size:.86rem"><i class="fa-solid fa-award" style="color:var(--gold-text)"></i> Deportista becado (no genera cobros)</span>
         </label>
 
         <div id="hermanosBox" style="display:none;margin-bottom:14px"></div>
@@ -663,10 +663,10 @@ function pintarHermanos() {
   if (!hermanos.length) { box.style.display = "none"; return; }
   box.style.display = "block";
   box.innerHTML = '<div style="background:rgba(255,201,51,.08);border:1px solid rgba(255,201,51,.3);border-radius:10px;padding:12px 14px">' +
-    '<div style="font-weight:800;font-size:.78rem;color:var(--gold);margin-bottom:8px"><i class="fa-solid fa-people-roof"></i> Hermanos detectados en el club</div>' +
+    '<div style="font-weight:800;font-size:.78rem;color:var(--gold-text);margin-bottom:8px"><i class="fa-solid fa-people-roof"></i> Hermanos detectados en el club</div>' +
     hermanos.map(function (h) {
       const val = h.becado ? "Becado" : formatMoneda(valorCobroSocio(h, clubActual), clubActual.moneda);
-      return '<a href="socio.html?cliente=' + clienteId + '&id=' + h.id + '" style="display:flex;justify-content:space-between;gap:10px;padding:7px 0;font-size:.82rem;color:var(--white);border-top:1px solid rgba(255,255,255,.08)">' +
+      return '<a href="socio.html?cliente=' + clienteId + '&id=' + h.id + '" style="display:flex;justify-content:space-between;gap:10px;padding:7px 0;font-size:.82rem;color:var(--white);border-top:1px solid rgba(11,22,38,.08)">' +
         '<span>' + esc(h.nombre || "Sin nombre") + '</span><span style="color:var(--gray)">' + val + '</span></a>';
     }).join("") +
     '<small style="color:var(--gray-d);font-size:.7rem;display:block;margin-top:8px">Detectado por mismo teléfono o acudiente. Ajusta la mensualidad de cada hermano si aplica descuento.</small>' +
