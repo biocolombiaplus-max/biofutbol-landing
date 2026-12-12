@@ -252,7 +252,7 @@ nav.bg{background:rgba(255,255,255,.92);backdrop-filter:blur(12px);box-shadow:0 
 .cg-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .cg-opt{display:flex;align-items:center;gap:10px;text-align:left;padding:13px 14px;border-radius:14px;border:1.5px solid var(--card-b2);background:var(--card);color:var(--white);font:inherit;cursor:pointer;transition:.2s}
 .cg-opt:hover{border-color:var(--green);background:rgba(24,168,58,.1);transform:translateY(-2px)}
-.cg-opt .flag{font-size:1.5rem;flex:none}
+.cg-opt .flag{font-size:1.5rem;flex:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.12))}
 .cg-opt b{display:block;font-size:.92rem}
 .cg-opt small{display:block;color:var(--gray-d);font-size:.72rem;font-weight:600;margin-top:1px}
 .cg-otro{margin-top:10px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 14px;border-radius:14px;border:1.5px dashed var(--card-b2);background:transparent;color:var(--gray);font:inherit;font-weight:700;font-size:.86rem;cursor:pointer;transition:.2s}
@@ -372,15 +372,22 @@ nav.bg{background:rgba(255,255,255,.92);backdrop-filter:blur(12px);box-shadow:0 
 .match-row{display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--card-b);border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:.8rem;position:relative}
 .match-row .eq{display:flex;align-items:center;gap:5px;color:var(--green-d);font-weight:800;font-size:.68rem}
 /* social image generator panel */
-.matchday{position:relative;overflow:hidden;text-align:center;margin-bottom:14px;padding:26px 18px 20px;border-radius:20px;border:1px solid rgba(124,245,160,.28);
+.matchday{position:relative;overflow:hidden;isolation:isolate;text-align:center;margin-bottom:14px;padding:26px 18px 20px;border-radius:20px;border:1px solid rgba(124,245,160,.28);
+  /* Fondo de "estadio de noche": dos reflectores (floodlights) en las
+     esquinas superiores, césped sugerido abajo y la textura diagonal de
+     siempre, en vez de un degradado plano. */
   background:
+    radial-gradient(60% 50% at 8% 0%,rgba(255,255,255,.22),transparent 60%),
+    radial-gradient(60% 50% at 92% 0%,rgba(255,255,255,.16),transparent 60%),
     radial-gradient(150% 90% at 15% -10%,rgba(24,168,58,.42),transparent 55%),
     radial-gradient(130% 90% at 92% 112%,rgba(255,201,51,.16),transparent 50%),
+    radial-gradient(90% 40% at 50% 115%,rgba(24,168,58,.3),transparent 60%),
     repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 26px),
     linear-gradient(165deg,#0d1f14,#070a08 55%,#08111c);
   box-shadow:inset 0 0 60px rgba(0,0,0,.5)}
-.matchday::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,transparent,var(--gold),var(--green-l),var(--gold),transparent)}
-.matchday::after{content:"";position:absolute;width:220%;height:70px;top:-18px;left:-60%;background:linear-gradient(180deg,rgba(255,255,255,.06),transparent);transform:rotate(-6deg);pointer-events:none}
+.matchday::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,transparent,var(--gold),var(--green-l),var(--gold),transparent);z-index:2}
+.matchday::after{content:"";position:absolute;width:220%;height:70px;top:-18px;left:-60%;background:linear-gradient(180deg,rgba(255,255,255,.06),transparent);transform:rotate(-6deg);pointer-events:none;z-index:1}
+.md-ghost-ball{position:absolute;z-index:-1;bottom:-6%;right:-6%;font-size:9rem;color:rgba(255,255,255,.1);transform:rotate(-18deg);pointer-events:none;line-height:1}
 .matchday .tag{position:absolute;top:14px;right:14px;background:linear-gradient(135deg,var(--gold),#ff9d1f);color:#241800;font-size:.6rem;font-weight:900;padding:5px 12px;border-radius:999px;z-index:2;box-shadow:0 4px 12px rgba(255,201,51,.4)}
 .md-crest{width:64px;height:74px;margin:0 auto 10px;clip-path:polygon(0 0,100% 0,100% 58%,50% 100%,0 58%);
   background:linear-gradient(160deg,rgba(255,255,255,.35),transparent 45%),linear-gradient(160deg,var(--green-l),var(--green-d));
@@ -585,6 +592,7 @@ nav.bg{background:rgba(255,255,255,.92);backdrop-filter:blur(12px);box-shadow:0 
 .pricing-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .price-switch-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px;margin-bottom:36px}
 .price-country-pills,.price-billing-toggle{display:inline-flex;gap:6px;background:var(--card2);border:1px solid var(--card-b2);border-radius:999px;padding:5px;flex-wrap:wrap;justify-content:center}
+.flag-ic{font-size:1.15em;margin-right:2px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.12))}
 .price-pill{background:transparent;border:none;color:var(--gray);font-weight:800;font-size:.84rem;padding:9px 16px;border-radius:999px;cursor:pointer;transition:.2s;white-space:nowrap}
 .price-pill:hover{color:var(--white)}
 .price-pill.on{background:linear-gradient(135deg,var(--green-l),var(--green-d));color:#fff;box-shadow:var(--cta-shadow)}
@@ -1205,6 +1213,7 @@ fbq('track', 'PageView');
         <div class="spot-panel">
           <img id="matchdayImg" class="mock-real-img" style="display:none" alt="Imagen de partido real generada por un club con BioFutbol">
           <div class="matchday" id="matchdayMock">
+            <i class="fa-solid fa-futbol md-ghost-ball" aria-hidden="true"></i>
             <span class="tag"><i class="fa-solid fa-bolt"></i> 1 CLIC</span>
             <div class="md-crest">H</div>
             <div class="md-club">Halcones FC</div>
@@ -1593,15 +1602,15 @@ fbq('track', 'PageView');
 
     <div class="price-switch-row reveal">
       <div class="price-country-pills" id="priceCountryPills">
-        <button type="button" class="price-pill on" data-pais="CO">🇨🇴 Colombia</button>
-        <button type="button" class="price-pill" data-pais="VE">🇻🇪 Venezuela</button>
-        <button type="button" class="price-pill" data-pais="EC">🇪🇨 Ecuador</button>
-        <button type="button" class="price-pill" data-pais="MX">🇲🇽 México</button>
-        <button type="button" class="price-pill" data-pais="OTRO">🌎 Otro país</button>
+        <button type="button" class="price-pill on" data-pais="CO"><span class="flag-ic">🇨🇴</span> Colombia</button>
+        <button type="button" class="price-pill" data-pais="VE"><span class="flag-ic">🇻🇪</span> Venezuela</button>
+        <button type="button" class="price-pill" data-pais="EC"><span class="flag-ic">🇪🇨</span> Ecuador</button>
+        <button type="button" class="price-pill" data-pais="MX"><span class="flag-ic">🇲🇽</span> México</button>
+        <button type="button" class="price-pill" data-pais="OTRO"><span class="flag-ic">🌎</span> Otro país</button>
       </div>
       <div class="price-billing-toggle" id="priceBillingToggle">
-        <button type="button" class="price-pill billing-opt" data-billing="mensual">Mensual</button>
-        <button type="button" class="price-pill billing-opt on" data-billing="anual"><i class="fa-solid fa-star"></i> Anual · Ahorra más</button>
+        <button type="button" class="price-pill billing-opt on" data-billing="mensual">Mensual</button>
+        <button type="button" class="price-pill billing-opt" data-billing="anual"><i class="fa-solid fa-star"></i> Anual · Ahorra más</button>
       </div>
     </div>
 
@@ -1659,7 +1668,7 @@ fbq('track', 'PageView');
   function formatUSD(n) { return '$' + n.toLocaleString('en-US') + ' USD'; }
 
   var paisActual = 'CO';
-  var billingActual = 'anual';
+  var billingActual = 'mensual';
 
   function waLink(texto) { return 'https://wa.me/573505457420?text=' + encodeURIComponent(texto); }
 
@@ -1676,17 +1685,17 @@ fbq('track', 'PageView');
         var totalEj = t.porDeportista * t.ejemploN;
         ejemplo = '<div class="ejemplo-calc"><i class="fa-solid fa-calculator"></i> Ejemplo con ' + t.ejemploN + ' deportistas: <b>' + formatCOP(totalEj) + ' COP/mes</b></div>';
       } else if (esCO && billingActual === 'anual') {
-        cuerpoPrecio = formatCOP(t.precio) + ' <small>COP/año</small>';
         var mesEq = Math.round(t.precio / 12 / 1000) * 1000;
-        ejemplo = '<div class="ejemplo-calc"><i class="fa-solid fa-calculator"></i> Equivale a ' + formatCOP(mesEq) + ' COP/mes</div>';
+        cuerpoPrecio = formatCOP(mesEq) + ' <small>COP/mes</small>';
+        ejemplo = '<div class="ejemplo-calc"><i class="fa-solid fa-calendar-check"></i> Pagas ' + formatCOP(t.precio) + ' COP una vez al año</div>';
         ahorroHtml = '<div class="ahorro-badge"><i class="fa-solid fa-fire"></i> Ahorra hasta ' + t.ahorro + '% ' + (t.ahorroNota ? '(' + t.ahorroNota + ')' : '') + '</div>';
       } else if (!esCO && billingActual === 'mensual') {
         cuerpoPrecio = formatUSD(t.precio) + ' <small>/mes</small>';
         implHtml = '<div class="impl-note"><i class="fa-solid fa-circle-info"></i> + $20 USD de implementación (pago único, primer mes)</div>';
       } else {
-        cuerpoPrecio = formatUSD(t.precio) + ' <small>/año</small>';
         var mesEqUsd = Math.round(t.precio / 12);
-        ejemplo = '<div class="ejemplo-calc"><i class="fa-solid fa-calculator"></i> Equivale a ~$' + mesEqUsd + ' USD/mes</div>';
+        cuerpoPrecio = formatUSD(mesEqUsd) + ' <small>/mes</small>';
+        ejemplo = '<div class="ejemplo-calc"><i class="fa-solid fa-calendar-check"></i> Pagas ' + formatUSD(t.precio) + ' una vez al año</div>';
         ahorroHtml = '<div class="ahorro-badge"><i class="fa-solid fa-fire"></i> Ahorra ' + t.ahorro + '%</div>';
         implHtml = '<div class="impl-note"><i class="fa-solid fa-circle-info"></i> + $20 USD de implementación (pago único)</div>';
       }
