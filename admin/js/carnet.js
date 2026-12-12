@@ -83,9 +83,19 @@ function carnetHtml(socio, club, verUrl, idSuffix) {
   var photoHtml = fotoSrc
     ? '<img class="carnet-photo" src="' + fotoSrc + '" alt="foto">'
     : '<div class="carnet-photo"><svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="22" r="12" fill="#9aa5b4"/><ellipse cx="32" cy="52" rx="20" ry="12" fill="#9aa5b4"/></svg></div>';
+  // Sin logo propio todavía: en vez de una letra plana, se dibuja un
+  // blasón deportivo (mismo estilo que usa el generador de imágenes para
+  // redes) para que el carnet se vea profesional desde el primer día,
+  // antes de que el club suba su escudo real.
   var crestHtml = (club && club.logoUrl)
     ? '<img class="carnet-crest" src="' + club.logoUrl + '" alt="escudo">'
-    : '<div class="carnet-crest">' + carnetEscHtml((club && club.clubNombre) ? club.clubNombre.charAt(0) : "B") + '</div>';
+    : '<svg class="carnet-crest" viewBox="0 0 100 120">'
+      + '<defs><linearGradient id="crestGrad_' + sufijo + '" x1="0" y1="0" x2="0" y2="1">'
+      + '<stop offset="0" stop-color="' + c1 + '"/><stop offset="1" stop-color="' + c2 + '"/></linearGradient></defs>'
+      + '<path d="M0,9.6 Q0,0 25,0 L75,0 Q100,0 100,9.6 L100,67.2 Q100,110.4 69,117.6 Q50,124.8 31,117.6 Q0,110.4 0,67.2 Z" fill="url(#crestGrad_' + sufijo + ')" stroke="rgba(255,255,255,.85)" stroke-width="3"/>'
+      + '<polygon points="50,25 52.23,30.93 58.56,31.22 53.61,35.17 55.29,41.28 50,37.8 44.71,41.28 46.39,35.17 41.44,31.22 47.77,30.93" fill="rgba(255,255,255,.92)"/>'
+      + '<text x="50" y="86" text-anchor="middle" font-family="Poppins, system-ui, sans-serif" font-weight="900" font-size="46" fill="#fff">' + carnetEscHtml((club && club.clubNombre) ? club.clubNombre.charAt(0).toUpperCase() : "B") + '</text>'
+      + '</svg>';
   var nombreClub = (club && club.clubNombre) || "BioFutbol";
 
   return '<div class="carnet-card" style="--c1:' + c1 + ';--c2:' + c2 + ';--c3:' + c3 + '" id="carnetCard_' + sufijo + '">'
@@ -103,7 +113,7 @@ function carnetHtml(socio, club, verUrl, idSuffix) {
     + '<div class="carnet-field"><div class="carnet-ficon">' + carnetIco("pos") + '</div><div class="carnet-ftxt"><div class="carnet-flabel">Posición</div><div class="carnet-fval">' + carnetEscHtml(socio.posicion || "—") + '</div></div></div>'
     + '<div class="carnet-field"><div class="carnet-ficon">' + carnetIco("cat") + '</div><div class="carnet-ftxt"><div class="carnet-flabel">Categoría</div><div class="carnet-fval">' + carnetEscHtml(socio.categoria || "—") + '</div></div></div>'
     + '</div>'
-    + '<div class="carnet-qr"><canvas id="carnetQR_' + sufijo + '" width="70" height="70"></canvas><div class="carnet-qr-hint">Escanea para verificar</div></div>'
+    + '<div class="carnet-qr"><canvas id="carnetQR_' + sufijo + '" width="80" height="80"></canvas><div class="carnet-qr-hint">Escanea para verificar</div></div>'
     + '</div>'
     + '<div class="carnet-status">' + carnetStatusIco(activo)
     + '<div class="carnet-status-txt"><div class="l1">' + (activo ? "Socio Activo" : "Inactivo") + '</div><div class="l2" style="color:' + (activo ? "#22c55e" : "#ef4444") + '">' + (activo ? "Al día con el club" : "Consultar con el club") + '</div></div>'
@@ -119,6 +129,6 @@ function carnetRender(containerEl, socio, club, verUrl, idSuffix) {
   var c1 = (club && club.colorPrimario) || "#18A83A";
   setTimeout(function () {
     var canvas = document.getElementById("carnetQR_" + sufijo);
-    if (canvas) carnetDrawQR(canvas, carnetSeed(socio.documento || socio.id || socio.nombre), 70, c1);
+    if (canvas) carnetDrawQR(canvas, carnetSeed(socio.documento || socio.id || socio.nombre), 80, c1);
   }, 30);
 }

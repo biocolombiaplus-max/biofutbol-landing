@@ -189,6 +189,41 @@ tbody tr:hover{background:rgba(24,168,58,.05);background:color-mix(in srgb,var(-
   .auth-card{padding:26px 20px}
 }
 
+/* ── Cobros automáticos: mini WhatsApp animado dentro del Centro de
+   cobros — es el módulo que más engancha, así que debe sentirse vivo y
+   real, no solo números. ── */
+.ch-grid{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;position:relative;z-index:1}
+.ch-info{min-width:0}
+.ch-phone-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;flex:none}
+.ch-phone{width:210px;height:336px;background:#0b0b0b;border-radius:30px;padding:9px;box-shadow:0 18px 44px rgba(11,22,38,.4);flex:none;position:relative}
+.ch-phone::before{content:"";position:absolute;top:13px;left:50%;transform:translateX(-50%);width:62px;height:16px;background:#000;border-radius:10px;z-index:5}
+.ch-phone-screen{width:100%;height:100%;border-radius:22px;overflow:hidden;background:#0b141a;display:flex;flex-direction:column}
+.ch-wa-head{background:#202c33;display:flex;align-items:center;gap:7px;padding:16px 10px 7px;flex:none}
+.ch-wa-av{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,var(--green-l),var(--green-d));display:flex;align-items:center;justify-content:center;font-size:.66rem;flex:none}
+.ch-wa-nm{font-size:.64rem;font-weight:800;color:#fff;line-height:1.2}
+.ch-wa-st{font-size:.52rem;color:#8696a0}
+.ch-wa-chat{flex:1;overflow:hidden;background:#0b141a;padding:8px 7px;display:flex;flex-direction:column;gap:4px}
+.ch-wa-msg{max-width:88%;padding:5px 7px 11px;border-radius:7px;font-size:.58rem;line-height:1.35;position:relative;color:#e9edef;animation:chWaPop .25s ease}
+.ch-wa-msg.in{align-self:flex-start;background:#1f2c34;border-top-left-radius:0}
+.ch-wa-msg.out{align-self:flex-end;background:#005c4b;border-top-right-radius:0}
+.ch-wa-msg .meta{display:block;text-align:right;margin-top:2px;font-size:.46rem;color:#8696a0}
+.ch-wa-typing{align-self:flex-start;display:flex;gap:3px;background:#1f2c34;border-radius:7px;padding:7px 9px}
+.ch-wa-typing i{width:4px;height:4px;border-radius:50%;background:#8696a0;animation:chWaBlink 1.2s infinite}
+.ch-wa-typing i:nth-child(2){animation-delay:.2s}
+.ch-wa-typing i:nth-child(3){animation-delay:.4s}
+.ch-wa-card{margin-top:4px;border-radius:5px;overflow:hidden;background:rgba(255,255,255,.07)}
+.ch-wa-card-h{background:linear-gradient(135deg,var(--green-l),var(--green-d));color:#fff;font-weight:800;font-size:.54rem;padding:3px 6px}
+.ch-wa-card-b{padding:4px 6px;font-size:.5rem;color:#cfe9df}
+.ch-wa-card-b div{padding:.5px 0}
+.ch-phone-badge{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--card-b2);color:var(--white);font-weight:800;font-size:.68rem;padding:6px 13px;border-radius:999px;box-shadow:var(--shadow);white-space:nowrap}
+.ch-phone-badge i{color:var(--green-d)}
+@keyframes chWaPop{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+@keyframes chWaBlink{0%,80%,100%{opacity:.3}40%{opacity:1}}
+@media(max-width:760px){
+  .ch-grid{grid-template-columns:1fr;justify-items:center;text-align:center}
+  .ch-info{width:100%}
+}
+
 @media(max-width:640px){
   .container{padding:0 16px}
   .topbar{flex-wrap:wrap;row-gap:10px;padding:14px 0}

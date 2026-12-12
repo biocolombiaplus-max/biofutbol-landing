@@ -75,6 +75,13 @@ function tourIniciar() {
   tourCrearElementos();
   document.getElementById("tourSpotlight").style.display = "block";
   document.getElementById("tourCard").style.display = "block";
+  // El botón flotante de Bioagente vive en la misma esquina donde cae la
+  // tarjeta del tour en celular y la tapaba (bloqueaba el clic en
+  // "Siguiente") — se oculta mientras dura el recorrido.
+  var fab = document.getElementById("bioagenteBtn");
+  var panel = document.getElementById("bioagentePanel");
+  if (fab) fab.style.display = "none";
+  if (panel) panel.classList.remove("on");
   tourResizeHandler = function () { if (tourPasoActual >= 0) tourPosicionar(TOUR_PASOS[tourPasoActual]); };
   window.addEventListener("resize", tourResizeHandler);
   tourMostrarPaso(0);
@@ -85,6 +92,8 @@ function tourFinalizar() {
   const card = document.getElementById("tourCard");
   if (spot) spot.style.display = "none";
   if (card) card.style.display = "none";
+  var fab = document.getElementById("bioagenteBtn");
+  if (fab) fab.style.display = "";
   if (tourResizeHandler) { window.removeEventListener("resize", tourResizeHandler); tourResizeHandler = null; }
   tourPasoActual = -1;
 }
@@ -99,29 +108,46 @@ function tourAnterior() {
   tourMostrarPaso(tourPasoActual - 1);
 }
 
+let tourCambioToken = 0;
+
 function tourMostrarPaso(i) {
+  const miToken = ++tourCambioToken;
   tourPasoActual = i;
   const paso = TOUR_PASOS[i];
+
+  // Evita que un clic repetido en "Siguiente"/"Anterior" dispare varias
+  // transiciones encimadas (eso era parte de la sensación de que el tour
+  // "giraba" sin dejar ver nada): mientras se cambia de paso, se bloquean
+  // los botones un instante.
+  const btnAnt = document.getElementById("tourAnterior");
+  const btnSig = document.getElementById("tourSiguiente");
+  btnAnt.disabled = true;
+  btnSig.disabled = true;
+
   const btnTab = document.querySelector('.tab-btn[data-tab="' + paso.tab + '"]');
   if (btnTab && !btnTab.classList.contains("on")) btnTab.click();
 
   document.getElementById("tourStepTxt").textContent = "Paso " + (i + 1) + " de " + TOUR_PASOS.length;
   document.getElementById("tourTitulo").textContent = paso.titulo;
   document.getElementById("tourTexto").textContent = paso.texto;
-  document.getElementById("tourAnterior").style.visibility = i === 0 ? "hidden" : "visible";
-  document.getElementById("tourSiguiente").textContent = i === TOUR_PASOS.length - 1 ? "Terminar" : "Siguiente";
+  btnAnt.style.visibility = i === 0 ? "hidden" : "visible";
+  btnSig.textContent = i === TOUR_PASOS.length - 1 ? "Terminar" : "Siguiente";
   document.querySelectorAll("#tourDots .tc-dot").forEach(function (d, di) { d.classList.toggle("on", di === i); });
 
   if (typeof paso.accion === "function") paso.accion();
 
-  setTimeout(function () { tourPosicionar(paso); }, paso.accion ? 650 : 260);
+  setTimeout(function () {
+    if (miToken !== tourCambioToken) return; // el usuario ya avanzó a otro paso
+    tourPosicionar(paso);
+    btnAnt.disabled = false;
+    btnSig.disabled = false;
+  }, paso.accion ? 650 : 400);
 }
 
 function tourPosicionar(paso) {
   const el = document.querySelector(paso.selector);
   const spot = document.getElementById("tourSpotlight");
-  const card = document.getElementById("tourCard");
-  if (!el || !spot || !card) return;
+  if (!el || !spot) return;
 
   el.scrollIntoView({ behavior: "smooth", block: "center" });
   setTimeout(function () {
@@ -131,15 +157,7 @@ function tourPosicionar(paso) {
     spot.style.top = (r.top - pad) + "px";
     spot.style.width = (r.width + pad * 2) + "px";
     spot.style.height = (r.height + pad * 2) + "px";
-
-    const cardW = Math.min(320, window.innerWidth - 32);
-    card.style.width = cardW + "px";
-    let top = r.bottom + 18;
-    if (top + 220 > window.innerHeight) top = Math.max(16, r.top - 236);
-    let left = Math.min(Math.max(16, r.left), window.innerWidth - cardW - 16);
-    card.style.top = top + "px";
-    card.style.left = left + "px";
-  }, 320);
+  }, 380);
 }
 
 function tourMostrarBienvenida() {

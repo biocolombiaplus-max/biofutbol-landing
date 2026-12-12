@@ -412,15 +412,31 @@
       </div>
 
       <div class="cobros-hero-card" id="cobrosHeroCard">
-        <div class="ch-top">
-          <div class="ch-ico"><i class="fa-solid fa-sack-dollar"></i></div>
-          <div style="flex:1;min-width:0">
-            <div class="ch-title">Centro de cobros</div>
-            <div class="ch-sub" id="chSub">Cargando...</div>
+        <div class="ch-grid">
+          <div class="ch-info">
+            <div class="ch-top">
+              <div class="ch-ico"><i class="fa-solid fa-sack-dollar"></i></div>
+              <div style="flex:1;min-width:0">
+                <div class="ch-title">Cobros automáticos por WhatsApp</div>
+                <div class="ch-sub" id="chSub">Cargando...</div>
+              </div>
+            </div>
+            <div class="ch-stats" id="chStats"></div>
+            <button type="button" class="ch-cta" data-goto="cobros"><i class="fa-brands fa-whatsapp"></i> Gestionar cobros ahora</button>
+          </div>
+          <div class="ch-phone-wrap">
+            <div class="ch-phone">
+              <div class="ch-phone-screen">
+                <div class="ch-wa-head">
+                  <div class="ch-wa-av">🤖</div>
+                  <div><div class="ch-wa-nm">Bioagente</div><div class="ch-wa-st" id="chWaStatus">en línea</div></div>
+                </div>
+                <div class="ch-wa-chat" id="chWaChat"></div>
+              </div>
+            </div>
+            <div class="ch-phone-badge"><i class="fa-solid fa-robot"></i> Cobrando en vivo</div>
           </div>
         </div>
-        <div class="ch-stats" id="chStats"></div>
-        <button type="button" class="ch-cta" data-goto="cobros"><i class="fa-brands fa-whatsapp"></i> Gestionar cobros ahora</button>
       </div>
 
       <div class="refer-banner" id="referBanner">
@@ -1489,6 +1505,7 @@
 <script src="js/avatar.js"></script>
 <script src="js/audit.js"></script>
 <script src="js/pwa-icon.js"></script>
+<script src="js/cobros-demo-wa.js"></script>
 <script>
 window.BIOAGENTE_FAQ = [
   { q: "¿Cómo matriculo un nuevo socio?", a: "Ve a Socios → sección Matrículas y envía el link de matrícula por WhatsApp. El padre lo completa desde su celular y aparece directo en tu lista, sin que tengas que digitar nada." },

@@ -325,16 +325,26 @@
 .demo-banner .db-cta{flex:none;display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,var(--gold),#e6ac00);color:#241a00;font-weight:900;font-size:.8rem;padding:9px 18px;border-radius:999px;text-decoration:none;white-space:nowrap;box-shadow:0 4px 14px rgba(255,201,51,.35)}
 .demo-banner .db-tour{flex:none;display:inline-flex;align-items:center;gap:6px;background:transparent;border:1.5px solid var(--green-l);color:var(--green-l);font-weight:800;font-size:.78rem;padding:8px 16px;border-radius:999px;cursor:pointer}
 .demo-banner .db-pais{flex:none;display:inline-flex;align-items:center;gap:6px;background:rgba(255,201,51,.12);border:1.5px solid var(--gold);color:var(--gold);font-weight:800;font-size:.78rem;padding:8px 16px;border-radius:999px;cursor:pointer}
-.tour-spotlight{position:fixed;z-index:9991;border-radius:14px;box-shadow:0 0 0 9999px rgba(3,6,10,.72);pointer-events:none;transition:left .32s ease,top .32s ease,width .32s ease,height .32s ease;display:none;border:2px solid var(--green-l)}
-.tour-card{position:fixed;z-index:9992;background:var(--card);border:1.5px solid var(--green-l);border-radius:16px;padding:18px 20px;box-shadow:0 10px 32px rgba(11,22,38,.22);display:none;transition:left .32s ease,top .32s ease}
+.tour-spotlight{position:fixed;z-index:9994;border-radius:14px;box-shadow:0 0 0 9999px rgba(3,6,10,.72);pointer-events:none;transition:left .32s ease,top .32s ease,width .32s ease,height .32s ease;display:none;border:2px solid var(--green-l)}
+/* La tarjeta del tour queda anclada abajo en vez de "perseguir" cada
+   elemento: antes se reposicionaba junto al elemento resaltado y en
+   pantallas angostas (o con elementos muy altos) terminaba montándose
+   encima del propio contenido que debía explicar — confuso y se sentía
+   como si "girara" sin dejar ver nada. Fija abajo, nunca tapa el
+   elemento con spotlight y la transición entre pasos se siente calmada. */
+.tour-card{position:fixed;z-index:9999;left:50%;bottom:22px;transform:translateX(-50%);width:min(400px,calc(100vw - 32px));background:var(--card);border:1.5px solid var(--green-l);border-radius:16px;padding:18px 20px;box-shadow:0 16px 44px rgba(11,22,38,.3);display:none}
 .tour-card .tc-step{font-size:.66rem;font-weight:800;color:var(--green-l);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
-.tour-card h4{font-size:1rem;font-weight:900;margin-bottom:6px;line-height:1.3}
-.tour-card p{font-size:.83rem;color:var(--gray);line-height:1.5;margin-bottom:14px}
+.tour-card h4{font-size:1rem;font-weight:900;margin-bottom:6px;line-height:1.3;animation:tourFade .25s ease}
+.tour-card p{font-size:.83rem;color:var(--gray);line-height:1.5;margin-bottom:14px;animation:tourFade .25s ease}
+@keyframes tourFade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 .tour-card .tc-actions{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .tour-card .tc-dots{display:flex;gap:4px;flex-wrap:wrap;max-width:70px}
 .tour-card .tc-dot{width:6px;height:6px;border-radius:50%;background:var(--card-b2);flex:none}
 .tour-card .tc-dot.on{background:var(--green-l);width:14px;border-radius:3px}
 .tour-card #tourSaltar{display:block;text-align:center;font-size:.74rem;color:var(--gray-d);margin-top:12px}
+@media(max-width:560px){
+  .tour-card{bottom:0;left:0;transform:none;width:100%;border-radius:18px 18px 0 0;padding:18px 18px calc(16px + env(safe-area-inset-bottom))}
+}
 .tour-welcome{position:fixed;inset:0;z-index:9995;background:rgba(3,6,10,.85);display:flex;align-items:center;justify-content:center;padding:20px}
 .tour-welcome-card{position:relative;max-width:420px;background:var(--card);border:1.5px solid var(--green-l);border-radius:20px;padding:32px 28px;text-align:center}
 .tour-welcome-close{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:50%;background:var(--card2);border:1px solid var(--card-b2);color:var(--gray);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.95rem;transition:background .15s,color .15s}
@@ -445,15 +455,31 @@
       </div>
 
       <div class="cobros-hero-card" id="cobrosHeroCard">
-        <div class="ch-top">
-          <div class="ch-ico"><i class="fa-solid fa-sack-dollar"></i></div>
-          <div style="flex:1;min-width:0">
-            <div class="ch-title">Centro de cobros</div>
-            <div class="ch-sub" id="chSub">Cargando...</div>
+        <div class="ch-grid">
+          <div class="ch-info">
+            <div class="ch-top">
+              <div class="ch-ico"><i class="fa-solid fa-sack-dollar"></i></div>
+              <div style="flex:1;min-width:0">
+                <div class="ch-title">Cobros automáticos por WhatsApp</div>
+                <div class="ch-sub" id="chSub">Cargando...</div>
+              </div>
+            </div>
+            <div class="ch-stats" id="chStats"></div>
+            <button type="button" class="ch-cta" data-goto="cobros"><i class="fa-brands fa-whatsapp"></i> Gestionar cobros ahora</button>
+          </div>
+          <div class="ch-phone-wrap">
+            <div class="ch-phone">
+              <div class="ch-phone-screen">
+                <div class="ch-wa-head">
+                  <div class="ch-wa-av">🤖</div>
+                  <div><div class="ch-wa-nm">Bioagente</div><div class="ch-wa-st" id="chWaStatus">en línea</div></div>
+                </div>
+                <div class="ch-wa-chat" id="chWaChat"></div>
+              </div>
+            </div>
+            <div class="ch-phone-badge"><i class="fa-solid fa-robot"></i> Cobrando en vivo</div>
           </div>
         </div>
-        <div class="ch-stats" id="chStats"></div>
-        <button type="button" class="ch-cta" data-goto="cobros"><i class="fa-brands fa-whatsapp"></i> Gestionar cobros ahora</button>
       </div>
 
       <div class="refer-banner" id="referBanner">
@@ -1498,6 +1524,7 @@
 <script src="js/avatar.js"></script>
 <script src="js/audit.js"></script>
 <script src="js/pwa-icon.js"></script>
+<script src="js/cobros-demo-wa.js"></script>
 <script>
 window.BIOAGENTE_FAQ = [
   { q: "¿Cómo matriculo un nuevo socio?", a: "Ve a Socios → sección Matrículas y envía el link de matrícula por WhatsApp. El padre lo completa desde su celular y aparece directo en tu lista, sin que tengas que digitar nada." },

@@ -123,7 +123,26 @@ function imgBarraInferior(ctx, club) {
   ctx.fillText("Gestionado con BioFutbol", IMG_W / 2, y0 + 130);
 }
 
-function imgEscudo(ctx, img, cx, cy, r) {
+// Dibuja un escudo en forma de blasón (no un círculo plano ni el emoji de
+// balón de antes) cuando el club todavía no subió su logo real — se ve como
+// un escudo deportivo de verdad, con el color e inicial del club, en vez de
+// un placeholder genérico.
+function imgDibujarBlason(ctx, cx, cy, w, h) {
+  const hw = w / 2, top = cy - h / 2, bottom = cy + h / 2;
+  const shoulderY = top + h * 0.08, waistY = top + h * 0.56;
+  ctx.beginPath();
+  ctx.moveTo(cx - hw, shoulderY);
+  ctx.quadraticCurveTo(cx - hw, top, cx - hw * 0.5, top);
+  ctx.lineTo(cx + hw * 0.5, top);
+  ctx.quadraticCurveTo(cx + hw, top, cx + hw, shoulderY);
+  ctx.lineTo(cx + hw, waistY);
+  ctx.quadraticCurveTo(cx + hw, bottom - h * 0.08, cx + hw * 0.38, bottom - h * 0.02);
+  ctx.quadraticCurveTo(cx, bottom + h * 0.04, cx - hw * 0.38, bottom - h * 0.02);
+  ctx.quadraticCurveTo(cx - hw, bottom - h * 0.08, cx - hw, waistY);
+  ctx.closePath();
+}
+
+function imgEscudo(ctx, img, cx, cy, r, club) {
   ctx.save();
   ctx.beginPath(); ctx.arc(cx, cy, r + 8, 0, Math.PI * 2);
   ctx.fillStyle = "rgba(255,255,255,.08)"; ctx.fill();
@@ -136,9 +155,29 @@ function imgEscudo(ctx, img, cx, cy, r) {
     const w = img.width * scale, h = img.height * scale;
     ctx.drawImage(img, cx - w / 2, cy - h / 2, w, h);
   } else {
-    ctx.fillStyle = "#fff"; ctx.font = "900 " + Math.floor(r) + "px Poppins, sans-serif";
+    const c1 = (club && club.colorPrimario) || "#18A83A";
+    const c2 = (club && club.colorSecundario) || "#0e7d29";
+    const letra = ((club && club.clubNombre) || "B").trim().charAt(0).toUpperCase();
+    const bw = r * 1.5, bh = r * 1.8;
+    const grad = ctx.createLinearGradient(cx, cy - bh / 2, cx, cy + bh / 2);
+    grad.addColorStop(0, c1); grad.addColorStop(1, c2);
+    imgDibujarBlason(ctx, cx, cy, bw, bh);
+    ctx.fillStyle = grad; ctx.fill();
+    ctx.lineWidth = Math.max(2, r * 0.045); ctx.strokeStyle = "rgba(255,255,255,.85)"; ctx.stroke();
+    // Estrella pequeña encima de la inicial, motivo clásico de escudo deportivo.
+    ctx.fillStyle = "rgba(255,255,255,.9)";
+    const sy = cy - bh * 0.22, sSize = r * 0.16;
+    ctx.save(); ctx.translate(cx, sy); ctx.beginPath();
+    for (let i = 0; i < 10; i++) {
+      const ang = (Math.PI / 5) * i - Math.PI / 2;
+      const rad = i % 2 === 0 ? sSize : sSize * 0.42;
+      const px = Math.cos(ang) * rad, py = Math.sin(ang) * rad;
+      i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+    }
+    ctx.closePath(); ctx.fill(); ctx.restore();
+    ctx.fillStyle = "#fff"; ctx.font = "900 " + Math.floor(r * 0.95) + "px Poppins, sans-serif";
     ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    ctx.fillText("⚽", cx, cy + 4);
+    ctx.fillText(letra, cx, cy + bh * 0.14);
   }
   ctx.restore();
 }
@@ -239,7 +278,7 @@ async function generarImagenPartido(canvas, d) {
   const logo = await imgLoadImage(d.club && d.club.logoUrl);
   const escudoR = W * 0.055;
   const escudoY = H * 0.08;
-  imgEscudo(ctx, logo, W / 2, escudoY, escudoR);
+  imgEscudo(ctx, logo, W / 2, escudoY, escudoR, d.club);
 
   // Etiqueta "PRÓXIMO PARTIDO" en pastilla, más vistosa que texto plano.
   const labelY = escudoY + escudoR + H * 0.055;
@@ -331,7 +370,7 @@ async function generarImagenResultado(canvas, d) {
   const logo = await imgLoadImage(d.club && d.club.logoUrl);
   const escudoR = W * 0.09;
   const escudoY = H * 0.1;
-  imgEscudo(ctx, logo, W / 2, escudoY, escudoR);
+  imgEscudo(ctx, logo, W / 2, escudoY, escudoR, d.club);
 
   const tScale = d.escalaTexto || 1;
   ctx.textAlign = "center";
@@ -382,7 +421,7 @@ async function generarImagenJornada(canvas, d) {
   const barraH = H * 0.11;
   const logo = await imgLoadImage(d.club && d.club.logoUrl);
   const escudoR = W * 0.066;
-  imgEscudo(ctx, logo, W / 2, H * 0.081, escudoR);
+  imgEscudo(ctx, logo, W / 2, H * 0.081, escudoR, d.club);
 
   const tScale = d.escalaTexto || 1;
   ctx.textAlign = "center";
@@ -457,7 +496,7 @@ async function generarImagenGoleadores(canvas, d) {
   const barraH = H * 0.11;
   const logo = await imgLoadImage(d.club && d.club.logoUrl);
   const escudoR = W * 0.08;
-  imgEscudo(ctx, logo, W / 2, H * 0.091, escudoR);
+  imgEscudo(ctx, logo, W / 2, H * 0.091, escudoR, d.club);
 
   const tScale = d.escalaTexto || 1;
   ctx.textAlign = "center";
@@ -523,7 +562,7 @@ async function generarImagenTabla(canvas, d) {
   const barraH = H * 0.11;
   const logo = await imgLoadImage(d.club && d.club.logoUrl);
   const escudoR = W * 0.08;
-  imgEscudo(ctx, logo, W / 2, H * 0.091, escudoR);
+  imgEscudo(ctx, logo, W / 2, H * 0.091, escudoR, d.club);
 
   const tScale = d.escalaTexto || 1;
   ctx.textAlign = "center";
@@ -584,7 +623,7 @@ async function generarImagenAliado(canvas, d) {
   if (d.mostrarEscudo) {
     const logo = await imgLoadImage(d.club && d.club.logoUrl);
     const escudoR = W * 0.07;
-    imgEscudo(ctx, logo, W / 2, topY, escudoR);
+    imgEscudo(ctx, logo, W / 2, topY, escudoR, d.club);
     topY += escudoR + H * 0.07;
   } else {
     topY += H * 0.03;
@@ -730,7 +769,7 @@ async function generarImagenEntrenamiento(canvas, d) {
   const logo = await imgLoadImage(d.club && d.club.logoUrl);
   const escudoR = W * 0.11;
   const escudoY = H * 0.115;
-  imgEscudo(ctx, logo, W / 2, escudoY, escudoR);
+  imgEscudo(ctx, logo, W / 2, escudoY, escudoR, d.club);
 
   const tScale = d.escalaTexto || 1;
   ctx.textAlign = "center";
