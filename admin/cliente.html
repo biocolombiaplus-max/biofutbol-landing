@@ -1316,7 +1316,10 @@ document.getElementById("btnRegistrarPago").addEventListener("click", function (
     btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-check-double"></i> Registrar pago y generar recibo (+30 días)';
     cargarCliente();
     if (recibo.fallo) {
-      mostrarExito("Pago registrado. No se pudo generar el link del recibo para WhatsApp — puedes reintentarlo más tarde.");
+      // El PDF ya está generado aunque no se haya podido subir — se
+      // descarga igual para no dejar al admin sin nada que enviar.
+      descargarBlobLocal(pdf, "recibo-" + (clienteActual.clubNombre || "club").replace(/\s+/g, "-").toLowerCase() + ".pdf");
+      mostrarExito("Pago registrado. No se pudo subir el recibo para compartir el link — se descargó el PDF a tu dispositivo, puedes enviarlo manualmente por WhatsApp.");
     } else {
       mostrarExito("Pago registrado. Abriendo WhatsApp para enviar el recibo...");
       mostrarPagoGuardado("Pago de " + formatMoneda(valor, moneda) + " guardado y recibo generado.");
@@ -1377,7 +1380,10 @@ document.getElementById("btnGenerarPdf").addEventListener("click", function () {
   const btn = this;
   btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Generando...';
 
+  let contratoBlob = null;
+  const nombreArchivoContrato = "contrato-" + (clienteActual.clubNombre || "club").replace(/\s+/g, "-").toLowerCase() + ".pdf";
   generarContratoPDF(clienteActual).then(function (blob) {
+    contratoBlob = blob;
     return subirACloudinary(blob, "contratos", clienteId + ".pdf");
   }).then(function (url) {
     return db.collection("clientes").doc(clienteId).update({
@@ -1392,9 +1398,17 @@ document.getElementById("btnGenerarPdf").addEventListener("click", function () {
     document.getElementById("btnEmail").disabled = false;
     registrarAuditoria("Contrato generado", clienteId, clienteActual.clubNombre);
     mostrarExito("Contrato generado correctamente.");
-    btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-file-pdf"></i> Generar contrato PDF';
   }).catch(function (err) {
-    mostrarError("No se pudo generar/subir el contrato: " + err.message);
+    // El PDF se alcanzó a generar aunque falle la subida (ej. Cloudinary
+    // deshabilitado) — en vez de perderlo, se descarga directo al
+    // dispositivo para que se pueda enviar a mano mientras se resuelve.
+    if (contratoBlob) {
+      descargarBlobLocal(contratoBlob, nombreArchivoContrato);
+      mostrarExito("No se pudo subir el contrato para compartir el link (" + err.message + "). Se descargó el PDF a tu dispositivo — puedes enviarlo manualmente por WhatsApp o correo.");
+    } else {
+      mostrarError("No se pudo generar el contrato: " + err.message);
+    }
+  }).finally(function () {
     btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-file-pdf"></i> Generar contrato PDF';
   });
 });

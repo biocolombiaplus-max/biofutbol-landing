@@ -167,3 +167,20 @@ function subirReciboPDF(doc, nombreArchivo) {
     return subirACloudinary(blob, "recibos", nombreArchivo, "image");
   });
 }
+
+// ── Red de seguridad cuando Cloudinary no está disponible (cuenta
+// deshabilitada, sin internet, etc.) ── el PDF ya está generado en el
+// dispositivo; en vez de perderlo, se descarga directo al celular/PC para
+// que se pueda enviar a mano por WhatsApp o correo mientras se resuelve lo
+// de Cloudinary. Acepta tanto un objeto jsPDF (tiene .save) como un Blob
+// ya generado (ej. el de un contrato).
+function descargarBlobLocal(doc, nombreArchivo) {
+  if (doc && typeof doc.save === "function") { doc.save(nombreArchivo); return; }
+  const url = URL.createObjectURL(doc);
+  const a = document.createElement("a");
+  a.href = url; a.download = nombreArchivo;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+}

@@ -473,7 +473,10 @@ document.getElementById("btnConfirmarPago").addEventListener("click", function (
     if (estabaSuspendido) registrarAuditoria("Acceso reactivado automáticamente al confirmar el pago", c.id, c.clubNombre);
     cerrarModalPago();
     if (recibo.fallo) {
-      mostrarExito("Pago confirmado" + (estabaSuspendido ? " y acceso reactivado" : "") + ". No se pudo generar el link del recibo para WhatsApp — puedes intentarlo de nuevo desde la ficha del cliente.");
+      // El PDF ya está generado aunque no se haya podido subir — se
+      // descarga igual para no dejar al admin sin nada que enviar.
+      descargarBlobLocal(pdf, "recibo-" + (c.clubNombre || "club").replace(/\s+/g, "-").toLowerCase() + ".pdf");
+      mostrarExito("Pago confirmado" + (estabaSuspendido ? " y acceso reactivado" : "") + ". No se pudo subir el recibo para compartir el link — se descargó el PDF a tu dispositivo, puedes enviarlo manualmente por WhatsApp.");
     } else {
       mostrarExito("Pago confirmado" + (estabaSuspendido ? " y acceso reactivado" : "") + ". Abriendo WhatsApp para enviar el recibo...");
       enviarReciboWhatsapp(c, recibo.url);

@@ -3776,9 +3776,16 @@ function generarSoporteSocio(s) {
   const detalleAuditoria = partesDividido
     ? partesDividido.map(function (p) { return formatMoneda(p.valor, p.moneda); }).join(" + ")
     : formatMoneda(valor, moneda);
+  const nombreArchivo = "recibo-" + (s.nombre || "socio").replace(/\s+/g, "-").toLowerCase() + ".pdf";
+  // Nunca rechaza: si Cloudinary falla (cuenta deshabilitada, etc.), igual
+  // se resuelve con el PDF ya generado para que quien llamó pueda ofrecer
+  // descargarlo en vez de quedarse sin nada que enviar.
   return subirReciboPDF(pdf, "recibo-" + s.id + "-" + Date.now() + ".pdf").then(function (url) {
     registrarAuditoria("Recibo de socio generado", clubActual.id, s.nombre, detalleAuditoria);
-    return url;
+    return { url: url, pdf: pdf, nombreArchivo: nombreArchivo, fallo: false };
+  }).catch(function (err) {
+    console.error("No se pudo subir el recibo del socio:", err);
+    return { url: null, pdf: pdf, nombreArchivo: nombreArchivo, fallo: true, error: err };
   });
 }
 
@@ -3790,12 +3797,17 @@ function enviarSoporteWhatsapp(id, btn) {
   if (!tel) return;
   const original = btn ? btn.innerHTML : "";
   if (btn) { btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Generando...'; }
-  generarSoporteSocio(s).then(function (url) {
-    const mensaje = "¡Hola! Aquí tienes el comprobante de pago de " + (s.nombre || "tu deportista") + ": " + url;
+  generarSoporteSocio(s).then(function (recibo) {
+    if (recibo.fallo) {
+      descargarBlobLocal(recibo.pdf, recibo.nombreArchivo);
+      mostrarExito("No se pudo subir el comprobante para compartir el link (" + (recibo.error ? recibo.error.message : "problema con el almacenamiento") + "). Se descargó el PDF a tu dispositivo — puedes enviarlo manualmente adjuntándolo en WhatsApp.");
+      return;
+    }
+    const mensaje = "¡Hola! Aquí tienes el comprobante de pago de " + (s.nombre || "tu deportista") + ": " + recibo.url;
     window.open("https://wa.me/" + tel + "?text=" + encodeURIComponent(mensaje), "_blank");
-    return registrarComunicacion(s.id, "whatsapp", "Comprobante de pago enviado por WhatsApp");
-  }).then(function () {
-    mostrarExito("Comprobante enviado por WhatsApp.");
+    return registrarComunicacion(s.id, "whatsapp", "Comprobante de pago enviado por WhatsApp").then(function () {
+      mostrarExito("Comprobante enviado por WhatsApp.");
+    });
   }).catch(function (err) {
     mostrarError("No se pudo generar/enviar el comprobante: " + err.message);
   }).finally(function () {
@@ -3810,7 +3822,12 @@ function enviarSoporteCorreo(id, btn) {
   if (EMAILJS_PUBLIC_KEY === "TU_PUBLIC_KEY") { mostrarError("Falta configurar el correo (EmailJS) en BioFutbol. Avísale a BioFutbol para activarlo."); return; }
   const original = btn ? btn.innerHTML : "";
   if (btn) { btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Enviando...'; }
-  generarSoporteSocio(s).then(function (url) {
+  generarSoporteSocio(s).then(function (recibo) {
+    if (recibo.fallo) {
+      descargarBlobLocal(recibo.pdf, recibo.nombreArchivo);
+      mostrarExito("No se pudo subir el comprobante para enviarlo por correo (" + (recibo.error ? recibo.error.message : "problema con el almacenamiento") + "). Se descargó el PDF a tu dispositivo — puedes adjuntarlo a mano en un correo o enviarlo por WhatsApp.");
+      return;
+    }
     emailjs.init(EMAILJS_PUBLIC_KEY);
     return emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
       to_email: s.correo,
@@ -3819,13 +3836,13 @@ function enviarSoporteCorreo(id, btn) {
       asunto: "Comprobante de pago — " + (clubActual.clubNombre || "BioFutbol"),
       mensaje: "Aquí tienes el comprobante de pago de " + (s.nombre || "tu deportista") + ".",
       boton_texto: "Ver comprobante",
-      boton_url: url,
-      contrato_url: url
+      boton_url: recibo.url,
+      contrato_url: recibo.url
     }).then(function () {
       return registrarComunicacion(s.id, "correo", "Comprobante de pago enviado por correo");
+    }).then(function () {
+      mostrarExito("Comprobante enviado a " + s.correo);
     });
-  }).then(function () {
-    mostrarExito("Comprobante enviado a " + s.correo);
   }).catch(function (err) {
     mostrarError("No se pudo enviar el comprobante: " + (err.text || err.message));
   }).finally(function () {
