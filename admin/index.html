@@ -440,7 +440,8 @@ document.getElementById("btnConfirmarPago").addEventListener("click", function (
     moneda: moneda,
     fecha: fechaPago,
     numSocios: c.numSocios || SOCIOS_COUNT[c.id] || 0,
-    proximoPago: proximo
+    proximoPago: proximo,
+    emisorLegal: { razonSocial: "Bio Colombia Plus", nit: "88.262.856-1", pais: "Colombia" }
   });
 
   const estabaSuspendido = !!c.accesoSuspendido;

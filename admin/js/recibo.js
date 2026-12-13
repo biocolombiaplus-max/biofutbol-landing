@@ -12,8 +12,29 @@ function reciboNumero() {
   return "BF-" + n;
 }
 
+// Dibuja el ícono de BioFutbol (el mismo "celular con balón" del logo del
+// panel) directo con primitivas de jsPDF — así el recibo lleva el logo real
+// sin depender de cargar una imagen externa (que volvería async la función).
+function dibujarLogoBioFutbol(doc, x, y, w) {
+  const e = w / 100; // escala: el ícono original está dibujado en un viewBox de 100x140
+  doc.setFillColor(11, 22, 38);
+  doc.setDrawColor(24, 168, 58);
+  doc.setLineWidth(5 * e);
+  doc.roundedRect(x + 4 * e, y + 4 * e, 92 * e, 132 * e, 24 * e, 24 * e, "FD");
+  doc.setFillColor(24, 168, 58);
+  doc.roundedRect(x + 16 * e, y + 26 * e, 68 * e, 90 * e, 6 * e, 6 * e, "F");
+  doc.setDrawColor(255, 255, 255);
+  doc.setLineWidth(2.4 * e);
+  doc.line(x + 16 * e, y + 71 * e, x + 84 * e, y + 71 * e);
+  doc.circle(x + 50 * e, y + 71 * e, 15 * e, "D");
+}
+
 // opts = {
 //   emisorNombre, emisorLogoUrl, colorPrimario,
+//   emisorLegal (opcional — {razonSocial, nit, pais}: datos legales de
+//   quien EMITE el recibo, ej. la empresa dueña de BioFutbol cobrándole la
+//   suscripción al club. NO se usa en el recibo que un club le da a su
+//   propio socio — ahí quien emite es el club, no BioFutbol),
 //   pagadorNombre, pagadorDoc (NIT/documento, opcional),
 //   concepto, valor, moneda (opcional — código ISO, ej. "ARS"; sin
 //   moneda se factura en COP, que es el caso del pago del club a
@@ -42,26 +63,29 @@ function generarReciboPDF(opts) {
   // Un pago dividido en varias monedas necesita más alto (una línea extra
   // por cada parte adicional, y la caja de próximo pago ya no cabe al lado
   // sino debajo) — se calcula antes de crear el PDF para no cortar nada.
-  const altoExtra = partes ? (18 * Math.max(0, partes.length - 1)) + (proximoPago ? 70 : 0) : 0;
-  const doc = new jsPDF({ unit: "pt", format: [340, (opts.numSocios ? 520 : 490) + altoExtra] });
+  const altoExtra = (partes ? (18 * Math.max(0, partes.length - 1)) + (proximoPago ? 70 : 0) : 0) + (opts.emisorLegal ? 66 : 0);
+  const doc = new jsPDF({ unit: "pt", format: [340, (opts.numSocios ? 526 : 496) + altoExtra] });
   const W = 340;
   const rgb = reciboHexToRgb(opts.colorPrimario);
   const numero = reciboNumero();
   const fecha = opts.fecha || new Date();
 
-  // Encabezado
+  // Encabezado — logo a la izquierda, datos del recibo a la derecha (en vez
+  // de todo centrado): se ve más a una factura real y deja espacio para el
+  // ícono sin apretar el texto.
   doc.setFillColor(rgb.r, rgb.g, rgb.b);
-  doc.rect(0, 0, W, 86, "F");
+  doc.rect(0, 0, W, 92, "F");
   doc.setFillColor(Math.max(rgb.r - 25, 0), Math.max(rgb.g - 25, 0), Math.max(rgb.b - 25, 0));
-  doc.rect(0, 82, W, 4, "F");
+  doc.rect(0, 88, W, 4, "F");
+  dibujarLogoBioFutbol(doc, 24, 20, 24);
   doc.setFont("helvetica", "bold"); doc.setFontSize(15); doc.setTextColor(255, 255, 255);
-  doc.text(opts.emisorNombre || "BioFutbol", W / 2, 40, { align: "center" });
+  doc.text(opts.emisorNombre || "BioFutbol", 62, 38);
   doc.setFont("helvetica", "normal"); doc.setFontSize(9);
-  doc.text("RECIBO DE PAGO", W / 2, 58, { align: "center" });
-  doc.setFontSize(8); doc.setTextColor(255, 255, 255);
-  doc.text("N.° " + numero, W / 2, 72, { align: "center" });
+  doc.text("RECIBO DE PAGO", 62, 55);
+  doc.setFontSize(8);
+  doc.text("N.° " + numero, 62, 69);
 
-  let y = 116;
+  let y = 122;
   doc.setTextColor(30, 30, 30);
 
   function row(label, value) {
@@ -145,6 +169,24 @@ function generarReciboPDF(opts) {
     doc.setFontSize(19);
     doc.text(formatMoneda(opts.valor, opts.moneda), 40, y + 42);
     y += 54 + 24;
+  }
+
+  if (opts.emisorLegal) {
+    // Identidad legal de quien emite el recibo (razón social + NIT) — le da
+    // al PDF el respaldo de un documento real, no solo un comprobante
+    // genérico. Caja clara con una franja de color a la izquierda, al
+    // estilo de las tarjetas del panel.
+    const legal = opts.emisorLegal;
+    doc.setFillColor(248, 248, 248);
+    doc.roundedRect(28, y, W - 56, 48, 7, 7, "F");
+    doc.setFillColor(rgb.r, rgb.g, rgb.b);
+    doc.rect(28, y, 4, 48, "F");
+    doc.setFont("helvetica", "bold"); doc.setFontSize(9.5); doc.setTextColor(25, 25, 25);
+    doc.text(legal.razonSocial || "—", 40, y + 20);
+    doc.setFont("helvetica", "normal"); doc.setFontSize(8); doc.setTextColor(120, 120, 120);
+    const linea2 = [legal.nit ? "NIT " + legal.nit : null, legal.pais].filter(Boolean).join(" · ");
+    doc.text(linea2, 40, y + 35);
+    y += 48 + 18;
   }
 
   doc.setDrawColor(225, 225, 225); doc.line(28, y, W - 28, y); y += 18;
