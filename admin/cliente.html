@@ -308,6 +308,8 @@
         <div class="status-row"><span class="k">Estado actual</span><span id="pagoEstadoPill">—</span></div>
         <button type="button" class="btn btn-ghost btn-block btn-sm" id="btnEnviarBienvenida" style="margin-top:12px"><i class="fa-brands fa-whatsapp"></i> Enviar bienvenida y próximos pasos</button>
         <p style="font-size:.74rem;color:var(--gray-d);margin-top:6px">Le confirma que ya está registrado, le explica que la capacitación virtual se programa una vez pague, y le envía el manual de una vez.</p>
+        <button type="button" class="btn btn-ghost btn-block btn-sm" id="btnEnviarGuiaApp" style="margin-top:8px"><i class="fa-brands fa-whatsapp"></i> Enviar guía: subir logo e instalar la app</button>
+        <p style="font-size:.74rem;color:var(--gray-d);margin-top:6px">3 pasos cortos por WhatsApp para que suba el escudo de su club y deje la app instalada en el celular como una app real (ya con acceso activo).</p>
         <div class="field-row" style="margin-top:14px">
           <div class="field">
             <label>Valor recibido</label>
@@ -1178,6 +1180,28 @@ document.getElementById("btnEnviarBienvenida").addEventListener("click", functio
     "Cualquier duda, quedamos atentos por este mismo chat.";
   window.open("https://wa.me/" + tel + "?text=" + encodeURIComponent(mensaje), "_blank");
   registrarAuditoria("Bienvenida y manual enviados por WhatsApp", clienteId, nombreClub, tel);
+});
+
+// Guía corta para cuando el club ya tiene acceso activo: primero su propio
+// escudo (para que la app no se vea genérica desde el primer momento), y
+// luego instalarla como una app real en el celular — sin entrar en todo el
+// detalle del manual completo, solo lo mínimo para arrancar.
+document.getElementById("btnEnviarGuiaApp").addEventListener("click", function () {
+  if (!clienteActual) return;
+  let tel = (clienteActual.repTelefono || leerTelefonoDeInput(document.getElementById("repTelWrap")) || "").replace(/[^0-9]/g, "");
+  if (!tel) tel = (prompt("¿A qué número de WhatsApp se lo enviamos?") || "").replace(/[^0-9]/g, "");
+  if (!tel) return;
+  const nombreClub = clienteActual.clubNombre || document.getElementById("clubNombre").value || "tu club";
+  const linkApp = location.origin + location.pathname.replace(/cliente\.html$/, "") + "club-panel.html";
+  const mensaje = "¡Hola! Para dejar " + nombreClub + " con su propia app lista, sigue estos 3 pasos cortos:\n\n" +
+    "1️⃣ Entra a tu panel y en *Configuración* sube el escudo de tu club — así tu app queda con tu logo, no el genérico:\n" + linkApp + "\n\n" +
+    "2️⃣ Instala la app en tu celular (queda con ícono, como una app real):\n" +
+    "• iPhone: abre ese mismo link en *Safari*, toca el botón de compartir (el cuadrito con la flecha ↑) y elige *\"Agregar a inicio\"*.\n" +
+    "• Android: abre ese mismo link en *Chrome*, toca el menú (⋮) y elige *\"Instalar app\"* o *\"Agregar a pantalla de inicio\"*.\n\n" +
+    "3️⃣ Entra con el correo y la contraseña que ya te creamos, y listo — ¡tu club ya está funcionando! 🎉\n\n" +
+    "Cualquier duda, quedamos atentos por este mismo chat.";
+  window.open("https://wa.me/" + tel + "?text=" + encodeURIComponent(mensaje), "_blank");
+  registrarAuditoria("Guía de logo e instalación enviada por WhatsApp", clienteId, nombreClub, tel);
 });
 
 document.getElementById("btnActivarTodo").addEventListener("click", function () {
