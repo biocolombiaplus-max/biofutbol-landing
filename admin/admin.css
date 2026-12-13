@@ -1,5 +1,6 @@
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
+  color-scheme:light;
   --green:#18A83A;--green-d:#0e7d29;--green-l:#2ecc55;
   /* Tema claro premium: fondo gris-verdoso muy suave, tarjetas blancas,
      texto principal casi negro (verdoso), sombras suaves en vez de bordes
