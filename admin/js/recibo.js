@@ -20,7 +20,10 @@ function reciboNumero() {
 //   BioFutbol), fecha (Date), numSocios (opcional, número),
 //   proximoPago (opcional — Date, Timestamp de Firestore o string
 //   "YYYY-MM-DD": cuándo vence el siguiente pago, se muestra en una caja
-//   junto al valor pagado), notaPie (opcional)
+//   junto al valor pagado), partes (opcional — array [{valor, moneda}, ...]
+//   para un pago dividido en más de una moneda, ej. parte en bolívares y
+//   parte en dólares: si viene, reemplaza a "valor"/"moneda" como lo que se
+//   muestra en la caja de VALOR PAGADO), notaPie (opcional)
 // }
 // Devuelve el objeto jsPDF (doc) ya armado — el llamador decide si
 // hace doc.save(), doc.output("blob"), etc.
@@ -34,12 +37,17 @@ function reciboComoFecha(v) {
 
 function generarReciboPDF(opts) {
   const { jsPDF } = window.jspdf;
-  const doc = new jsPDF({ unit: "pt", format: [340, opts.numSocios ? 520 : 490] });
+  const partes = Array.isArray(opts.partes) && opts.partes.length ? opts.partes : null;
+  const proximoPago = reciboComoFecha(opts.proximoPago);
+  // Un pago dividido en varias monedas necesita más alto (una línea extra
+  // por cada parte adicional, y la caja de próximo pago ya no cabe al lado
+  // sino debajo) — se calcula antes de crear el PDF para no cortar nada.
+  const altoExtra = partes ? (18 * Math.max(0, partes.length - 1)) + (proximoPago ? 70 : 0) : 0;
+  const doc = new jsPDF({ unit: "pt", format: [340, (opts.numSocios ? 520 : 490) + altoExtra] });
   const W = 340;
   const rgb = reciboHexToRgb(opts.colorPrimario);
   const numero = reciboNumero();
   const fecha = opts.fecha || new Date();
-  const proximoPago = reciboComoFecha(opts.proximoPago);
 
   // Encabezado
   doc.setFillColor(rgb.r, rgb.g, rgb.b);
@@ -72,7 +80,37 @@ function generarReciboPDF(opts) {
   row("Fecha de pago", fecha.toLocaleDateString("es-CO", { day: "2-digit", month: "long", year: "numeric" }));
 
   y += 4;
-  if (proximoPago) {
+  if (partes) {
+    // Pago dividido en más de una moneda (ej: una parte en bolívares y otra
+    // en dólares, típico en clubes de Venezuela) — todas las partes van
+    // listadas dentro de una sola caja destacada; si además hay próxima
+    // fecha de pago, va debajo en su propia caja (ya no cabe al lado, al
+    // tener varias líneas de valor).
+    const altoValor = 40 + partes.length * 18;
+    doc.setFillColor(rgb.r, rgb.g, rgb.b);
+    doc.roundedRect(28, y, W - 56, altoValor, 8, 8, "F");
+    doc.setFont("helvetica", "bold"); doc.setFontSize(8.5); doc.setTextColor(255, 255, 255);
+    doc.text("VALOR PAGADO (" + partes.length + " MONEDAS)", 40, y + 18);
+    doc.setFontSize(13);
+    partes.forEach(function (p, i) {
+      // Se agrega el código de moneda aparte del símbolo: dos monedas
+      // distintas pueden compartir el mismo símbolo "$" (COP y USD, por
+      // ejemplo) y aquí la diferencia es justamente lo que importa.
+      doc.text(formatMoneda(p.valor, p.moneda) + " " + (p.moneda || ""), 40, y + 38 + i * 18);
+    });
+    y += altoValor + (proximoPago ? 14 : 24);
+    if (proximoPago) {
+      doc.setFillColor(248, 248, 248);
+      doc.setDrawColor(rgb.r, rgb.g, rgb.b);
+      doc.setLineWidth(1.1);
+      doc.roundedRect(28, y, W - 56, 44, 8, 8, "FD");
+      doc.setFont("helvetica", "bold"); doc.setFontSize(8); doc.setTextColor(Math.max(rgb.r - 45, 0), Math.max(rgb.g - 45, 0), Math.max(rgb.b - 45, 0));
+      doc.text("PRÓXIMO PAGO", 40, y + 17);
+      doc.setFontSize(11.5); doc.setTextColor(30, 30, 30);
+      doc.text(proximoPago.toLocaleDateString("es-CO", { day: "2-digit", month: "long", year: "numeric" }), 40, y + 34);
+      y += 44 + 24;
+    }
+  } else if (proximoPago) {
     // Dos cajas lado a lado: lo pagado (destacado en el color de marca) y
     // cuándo vence el próximo pago (caja clara, con borde del mismo color)
     // — así el recibo no solo soporta el pago, también deja claro cuándo

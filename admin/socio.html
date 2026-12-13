@@ -778,7 +778,13 @@ document.getElementById("btnRecibo").addEventListener("click", function () {
   if (socioActual.becado) return;
   const historial = socioActual.historialPagosSocio || [];
   const ultimo = historial.length ? historial[historial.length - 1] : null;
+  // Si el último pago se dividió en dos monedas (grupoPago), se muestran
+  // las dos partes juntas en vez de solo la última entrada guardada.
+  const partesDividido = (ultimo && ultimo.grupoPago)
+    ? historial.filter(function (h) { return h.grupoPago === ultimo.grupoPago; }).map(function (h) { return { valor: h.valor, moneda: h.moneda }; })
+    : null;
   const valor = ultimo ? ultimo.valor : (Number(document.getElementById("pagoValor").value) || 0);
+  const moneda = ultimo ? (ultimo.moneda || (clubActual && clubActual.moneda)) : (clubActual && clubActual.moneda);
   const fecha = ultimo ? new Date(ultimo.fecha + "T12:00:00") : new Date();
   const nombreClub = (clubActual && clubActual.clubNombre) || "BioFutbol";
   const concepto = "Mensualidad — " + (socioActual.categoria || "socio") + (socioActual.notaCobro ? " (" + socioActual.notaCobro + ")" : "");
@@ -790,7 +796,8 @@ document.getElementById("btnRecibo").addEventListener("click", function () {
     pagadorDoc: socioActual.documento || "",
     concepto: concepto,
     valor: valor,
-    moneda: clubActual && clubActual.moneda,
+    moneda: moneda,
+    partes: partesDividido,
     fecha: fecha,
     proximoPago: socioActual.pagoProximo
   });

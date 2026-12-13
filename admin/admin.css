@@ -100,6 +100,24 @@ tbody tr:hover{background:rgba(24,168,58,.05);background:color-mix(in srgb,var(-
 .field-row>.field{min-width:0}
 .field small{display:block;margin-top:5px;color:var(--gray-d);font-size:.72rem}
 
+/* ── Valor + moneda en una sola fila: para cualquier campo de dinero donde
+   la moneda se pueda elegir (confirmar pago, registrar pago de un socio).
+   El select hereda el look de ".field select", solo se le acorta el ancho. ── */
+.valor-moneda-row{display:flex;gap:8px}
+.valor-moneda-row select{flex:0 0 108px;width:auto;padding-left:10px;padding-right:6px}
+.valor-moneda-row input{flex:1;min-width:0}
+
+/* ── Modal genérico (overlay + tarjeta): para cualquier pantalla que
+   necesite un diálogo, como el registro de pago de un socio. ── */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(4,8,6,.72);backdrop-filter:blur(3px);z-index:9998;align-items:center;justify-content:center;padding:20px}
+.modal-card{background:var(--card);border:1px solid var(--card-b);border-radius:var(--radius);padding:28px;width:100%;max-width:420px;box-shadow:0 24px 60px rgba(11,22,38,.25)}
+.modal-card h3{font-size:1.05rem;font-weight:800;display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.modal-card .pago-dividir-toggle{display:flex;align-items:center;gap:10px;cursor:pointer;background:rgba(11,22,38,.025);border:1px solid var(--card-b2);border-radius:10px;padding:12px 14px;margin:4px 0 16px}
+.modal-card .pago-dividir-toggle input{width:19px;height:19px;accent-color:var(--green-l);flex-shrink:0}
+.modal-card .pago-dividir-toggle span{font-weight:700;font-size:.84rem}
+.modal-card .pago-parte2{display:none}
+.modal-card .pago-parte2.on{display:block}
+
 /* ── Teléfono con indicativo automático: el país lo pone el indicativo
    fijo a la izquierda (nadie tiene que saberlo ni escribirlo), la persona
    solo llena su número local. ── */

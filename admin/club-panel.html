@@ -1485,6 +1485,38 @@
   </div>
 </div>
 
+<div class="modal-overlay" id="modalPagoSocio">
+  <div class="modal-card">
+    <h3><i class="fa-solid fa-circle-check"></i> Registrar pago</h3>
+    <p id="mpsSocioNombre" style="color:var(--gray);font-size:.86rem;margin-bottom:18px">—</p>
+    <div class="field-row">
+      <div class="field">
+        <label>Valor recibido</label>
+        <div class="valor-moneda-row">
+          <select id="mpsMoneda1"></select>
+          <input type="number" id="mpsValor1" min="0" step="1000">
+        </div>
+      </div>
+      <div class="field"><label>Fecha de pago</label><input type="date" id="mpsFecha"></div>
+    </div>
+    <label class="pago-dividir-toggle">
+      <input type="checkbox" id="mpsDividir">
+      <span><i class="fa-solid fa-coins"></i> El padre pagó en dos monedas (ej: parte en bolívares, parte en dólares)</span>
+    </label>
+    <div class="field pago-parte2" id="mpsParte2Wrap">
+      <label>Segunda parte del pago</label>
+      <div class="valor-moneda-row">
+        <select id="mpsMoneda2"></select>
+        <input type="number" id="mpsValor2" min="0" step="1000" placeholder="0">
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:4px">
+      <button type="button" class="btn btn-ghost btn-block" id="btnCancelarPagoSocio">Cancelar</button>
+      <button type="button" class="btn btn-primary btn-block" id="btnConfirmarPagoSocio"><i class="fa-solid fa-check-double"></i> Confirmar pago</button>
+    </div>
+  </div>
+</div>
+
 <script src="https://www.gstatic.com/firebasejs/10.13.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.13.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.13.1/firebase-firestore-compat.js"></script>
@@ -3497,7 +3529,7 @@ function filaPago(s, cat) {
   if (cat === "vencidos" || cat === "porvencer") {
     acciones = '<button type="button" class="btn btn-primary btn-sm" onclick="enviarRecordatorioWhatsapp(\'' + s.id + '\',this)"><i class="fa-brands fa-whatsapp"></i> Recordar por WhatsApp</button>' +
       '<button type="button" class="btn btn-ghost btn-sm" onclick="enviarRecordatorioCorreoLista(\'' + s.id + '\',this)"><i class="fa-solid fa-envelope"></i> Recordar por correo</button>' +
-      '<button type="button" class="btn btn-ghost btn-sm" onclick="marcarPagadoDesdeLista(\'' + s.id + '\',this)"><i class="fa-solid fa-check-double"></i> Marcar pagado</button>';
+      '<button type="button" class="btn btn-ghost btn-sm" onclick="abrirModalPagoSocio(\'' + s.id + '\')"><i class="fa-solid fa-check-double"></i> Marcar pagado</button>';
   } else if (cat === "aldia") {
     acciones = (s.historialPagosSocio || []).length
       ? '<button type="button" class="btn btn-primary btn-sm" onclick="enviarSoporteWhatsapp(\'' + s.id + '\',this)"><i class="fa-brands fa-whatsapp"></i> Enviar soporte por WhatsApp</button>' +
@@ -3635,21 +3667,98 @@ function enviarRecordatorioCorreoLista(id, btn) {
   });
 }
 
-function marcarPagadoDesdeLista(id, btn) {
+// ── Registrar pago de un socio ──
+// Antes era un botón de un solo clic; ahora abre un modal porque el pago
+// puede llegar en una moneda distinta a la que el club tiene configurada, o
+// incluso dividido en dos (típico en Venezuela: una parte en bolívares,
+// otra en dólares). Un pago dividido se guarda como DOS entradas en el
+// historial (una por moneda), unidas por el mismo "grupoPago" para que el
+// recibo las muestre juntas — así ningún reporte que sume valores mezcla
+// monedas distintas sin darse cuenta.
+let mpsSocioId = null;
+
+function abrirModalPagoSocio(id) {
   const s = socioPorId(id);
   if (!s || s.becado) return;
-  const hoy = new Date(); const proximo = calcularProximoPago(s.pagoProximo, hoy);
+  mpsSocioId = id;
+  document.getElementById("mpsSocioNombre").textContent = s.nombre || "Socio";
+  document.getElementById("mpsValor1").value = valorCobroSocio(s, clubActual) || "";
+  llenarSelectMonedas(document.getElementById("mpsMoneda1"), clubActual.moneda, true);
+  llenarSelectMonedas(document.getElementById("mpsMoneda2"), clubActual.moneda === "USD" ? "VES" : "USD", true);
+  document.getElementById("mpsFecha").value = new Date().toISOString().slice(0, 10);
+  document.getElementById("mpsDividir").checked = false;
+  document.getElementById("mpsParte2Wrap").classList.remove("on");
+  document.getElementById("mpsValor2").value = "";
+  document.getElementById("modalPagoSocio").style.display = "flex";
+}
+
+function cerrarModalPagoSocio() {
+  document.getElementById("modalPagoSocio").style.display = "none";
+  mpsSocioId = null;
+}
+document.getElementById("btnCancelarPagoSocio").addEventListener("click", cerrarModalPagoSocio);
+document.getElementById("modalPagoSocio").addEventListener("click", function (e) { if (e.target === this) cerrarModalPagoSocio(); });
+document.getElementById("mpsDividir").addEventListener("change", function () {
+  document.getElementById("mpsParte2Wrap").classList.toggle("on", this.checked);
+});
+
+let registrandoPagoSocio = false;
+document.getElementById("btnConfirmarPagoSocio").addEventListener("click", function () {
+  if (!mpsSocioId || registrandoPagoSocio) return;
+  const s = socioPorId(mpsSocioId);
+  if (!s) return;
+  const valor1 = Number(document.getElementById("mpsValor1").value) || 0;
+  const moneda1 = document.getElementById("mpsMoneda1").value || clubActual.moneda || "COP";
+  const dividir = document.getElementById("mpsDividir").checked;
+  const valor2 = dividir ? (Number(document.getElementById("mpsValor2").value) || 0) : 0;
+  const moneda2 = document.getElementById("mpsMoneda2").value || "USD";
+  if (!valor1) { mostrarError("Ingresa el valor recibido antes de confirmar el pago."); return; }
+  if (dividir && !valor2) { mostrarError("Ingresa el valor de la segunda parte, o desmarca \"pagó en dos monedas\"."); return; }
+
+  const fechaStr = document.getElementById("mpsFecha").value || new Date().toISOString().slice(0, 10);
+  const proximo = calcularProximoPago(s.pagoProximo, new Date(fechaStr + "T12:00:00"));
+  const entradas = dividir
+    ? (function () {
+        const grupoPago = "g" + Date.now();
+        return [
+          { fecha: fechaStr, valor: valor1, moneda: moneda1, grupoPago: grupoPago },
+          { fecha: fechaStr, valor: valor2, moneda: moneda2, grupoPago: grupoPago }
+        ];
+      })()
+    : [{ fecha: fechaStr, valor: valor1, moneda: moneda1 }];
+
+  registrandoPagoSocio = true;
+  const btn = this;
+  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Guardando...';
+
   db.collection("clientes").doc(clubActual.id).collection("socios").doc(s.id).update({
     pagoProximo: proximo.toISOString().slice(0, 10),
-    pagoUltimo: hoy.toISOString().slice(0, 10),
-    historialPagosSocio: firebase.firestore.FieldValue.arrayUnion({ fecha: hoy.toISOString().slice(0, 10), valor: valorCobroSocio(s, clubActual) })
-  }).then(function () { mostrarExito("Pago registrado. La fecha de cobro se mantiene en su ciclo original."); });
-}
+    pagoUltimo: fechaStr,
+    historialPagosSocio: firebase.firestore.FieldValue.arrayUnion.apply(null, entradas)
+  }).then(function () {
+    const detalle = dividir ? (formatMoneda(valor1, moneda1) + " + " + formatMoneda(valor2, moneda2)) : formatMoneda(valor1, moneda1);
+    registrarAuditoria("Pago de socio registrado", clubActual.id, s.nombre, detalle);
+    mostrarExito("Pago registrado. La fecha de cobro se mantiene en su ciclo original.");
+    cerrarModalPagoSocio();
+  }).catch(function (err) {
+    mostrarError("No se pudo registrar el pago: " + err.message);
+  }).finally(function () {
+    registrandoPagoSocio = false;
+    btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-check-double"></i> Confirmar pago';
+  });
+});
 
 function generarSoporteSocio(s) {
   const historial = s.historialPagosSocio || [];
   const ultimo = historial.length ? historial[historial.length - 1] : null;
+  // Si el último pago quedó marcado con "grupoPago" (se dividió en dos
+  // monedas), se juntan todas las entradas de ese mismo grupo para que el
+  // recibo muestre las dos partes en vez de solo la última guardada.
+  const partesDividido = (ultimo && ultimo.grupoPago)
+    ? historial.filter(function (h) { return h.grupoPago === ultimo.grupoPago; }).map(function (h) { return { valor: h.valor, moneda: h.moneda }; })
+    : null;
   const valor = ultimo ? ultimo.valor : valorCobroSocio(s, clubActual);
+  const moneda = ultimo ? (ultimo.moneda || clubActual.moneda) : clubActual.moneda;
   const fecha = ultimo ? new Date(ultimo.fecha + "T12:00:00") : new Date();
   const concepto = "Mensualidad — " + (s.categoria || "socio") + (s.notaCobro ? " (" + s.notaCobro + ")" : "");
   const pdf = generarReciboPDF({
@@ -3659,12 +3768,16 @@ function generarSoporteSocio(s) {
     pagadorDoc: s.documento || "",
     concepto: concepto,
     valor: valor,
-    moneda: clubActual.moneda,
+    moneda: moneda,
+    partes: partesDividido,
     fecha: fecha,
     proximoPago: s.pagoProximo
   });
+  const detalleAuditoria = partesDividido
+    ? partesDividido.map(function (p) { return formatMoneda(p.valor, p.moneda); }).join(" + ")
+    : formatMoneda(valor, moneda);
   return subirReciboPDF(pdf, "recibo-" + s.id + "-" + Date.now() + ".pdf").then(function (url) {
-    registrarAuditoria("Recibo de socio generado", clubActual.id, s.nombre, formatMoneda(valor, clubActual.moneda));
+    registrarAuditoria("Recibo de socio generado", clubActual.id, s.nombre, detalleAuditoria);
     return url;
   });
 }

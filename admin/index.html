@@ -89,7 +89,13 @@
     <h3><i class="fa-solid fa-circle-check"></i> Confirmar pago</h3>
     <p id="modalPagoClub" style="color:var(--gray);font-size:.86rem;margin-bottom:18px">—</p>
     <div class="field-row">
-      <div class="field"><label>Valor recibido (COP)</label><input type="number" id="modalPagoValor" min="0" step="1000"></div>
+      <div class="field">
+        <label>Valor recibido</label>
+        <div class="valor-moneda-row">
+          <select id="modalPagoMoneda"></select>
+          <input type="number" id="modalPagoValor" min="0" step="1000">
+        </div>
+      </div>
       <div class="field"><label>Fecha en que pagó</label><input type="date" id="modalPagoFecha"></div>
     </div>
     <div class="modal-pago-info" id="modalPagoInfo"></div>
@@ -378,6 +384,7 @@ function abrirModalPago(id) {
   document.getElementById("modalPagoClub").textContent = c.clubNombre || "Cliente";
   const ultimoPago = (c.pagos && c.pagos.length) ? c.pagos[c.pagos.length - 1] : null;
   document.getElementById("modalPagoValor").value = ultimoPago ? ultimoPago.valor : "";
+  llenarSelectMonedasPago(document.getElementById("modalPagoMoneda"), (ultimoPago && ultimoPago.moneda) || c.monedaPago || monedaPagoSugerida(c.clubPais));
   document.getElementById("modalPagoFecha").value = new Date().toISOString().slice(0, 10);
   actualizarInfoModalPago();
   document.getElementById("modalPago").style.display = "flex";
@@ -413,6 +420,7 @@ document.getElementById("btnConfirmarPago").addEventListener("click", function (
   if (!c) return;
   const valor = Number(document.getElementById("modalPagoValor").value) || 0;
   if (!valor) { mostrarError("Ingresa el valor recibido antes de confirmar el pago."); return; }
+  const moneda = document.getElementById("modalPagoMoneda").value || "COP";
   const fechaStr = document.getElementById("modalPagoFecha").value || new Date().toISOString().slice(0, 10);
   const fechaPago = new Date(fechaStr + "T12:00:00");
   const proximo = calcularProximoPago(c.proximoPago, fechaPago);
@@ -429,6 +437,7 @@ document.getElementById("btnConfirmarPago").addEventListener("click", function (
     pagadorDoc: c.clubNit || "",
     concepto: "Mensualidad de la app BioFutbol",
     valor: valor,
+    moneda: moneda,
     fecha: fechaPago,
     numSocios: c.numSocios || SOCIOS_COUNT[c.id] || 0,
     proximoPago: proximo
@@ -446,20 +455,21 @@ document.getElementById("btnConfirmarPago").addEventListener("click", function (
     console.error("No se pudo generar el link del recibo:", err);
     return { url: null, fallo: true };
   }).then(function (recibo) {
-    const nuevoPago = { fecha: firebase.firestore.Timestamp.fromDate(fechaPago), valor: valor };
+    const nuevoPago = { fecha: firebase.firestore.Timestamp.fromDate(fechaPago), valor: valor, moneda: moneda };
     if (recibo.url) nuevoPago.reciboUrl = recibo.url;
     const writes = [
       db.collection("clientes").doc(c.id).update({
         proximoPago: firebase.firestore.Timestamp.fromDate(proximo),
         estado: "activo",
         accesoSuspendido: false,
+        monedaPago: moneda,
         pagos: firebase.firestore.FieldValue.arrayUnion(nuevoPago)
       })
     ];
     if (estabaSuspendido) writes.push(db.collection("clientes").doc(c.id).collection("publico").doc("marca").set({ accesoSuspendido: false }, { merge: true }));
     return Promise.all(writes).then(function () { return recibo; });
   }).then(function (recibo) {
-    registrarAuditoria("Pago registrado desde la lista de clientes", c.id, c.clubNombre, formatCOP(valor));
+    registrarAuditoria("Pago registrado desde la lista de clientes", c.id, c.clubNombre, formatMoneda(valor, moneda));
     if (estabaSuspendido) registrarAuditoria("Acceso reactivado automáticamente al confirmar el pago", c.id, c.clubNombre);
     cerrarModalPago();
     if (recibo.fallo) {

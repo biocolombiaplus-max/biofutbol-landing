@@ -309,7 +309,13 @@
         <button type="button" class="btn btn-ghost btn-block btn-sm" id="btnEnviarBienvenida" style="margin-top:12px"><i class="fa-brands fa-whatsapp"></i> Enviar bienvenida y próximos pasos</button>
         <p style="font-size:.74rem;color:var(--gray-d);margin-top:6px">Le confirma que ya está registrado, le explica que la capacitación virtual se programa una vez pague, y le envía el manual de una vez.</p>
         <div class="field-row" style="margin-top:14px">
-          <div class="field"><label>Valor recibido (COP)</label><input type="number" id="valorPago" min="0" step="1000"></div>
+          <div class="field">
+            <label>Valor recibido</label>
+            <div class="valor-moneda-row">
+              <select id="monedaPago"></select>
+              <input type="number" id="valorPago" min="0" step="1000">
+            </div>
+          </div>
           <div class="field"><label>Fecha de pago</label><input type="date" id="fechaPago"></div>
         </div>
         <div class="field"><label>Próximo pago</label><input type="date" id="proximoPago"></div>
@@ -653,6 +659,8 @@ function cargarCliente() {
     }
     const planCalc = PLANES[clienteActual.plan];
     document.getElementById("valorPago").value = planCalc ? planCalc.mensual * (clienteActual.numSocios || 0) : "";
+    const ultimoPagoReg = (clienteActual.pagos && clienteActual.pagos.length) ? clienteActual.pagos[clienteActual.pagos.length - 1] : null;
+    llenarSelectMonedasPago(document.getElementById("monedaPago"), (ultimoPagoReg && ultimoPagoReg.moneda) || clienteActual.monedaPago || monedaPagoSugerida(clienteActual.clubPais));
     document.getElementById("fechaPago").value = new Date().toISOString().slice(0, 10);
     const ep = estadoPago(clienteActual);
     document.getElementById("pagoEstadoPill").innerHTML = '<span class="pill ' + ep.clase + '">' + ep.texto + '</span>';
@@ -896,7 +904,7 @@ function pintarHistorialPagos() {
       filas.map(function (f) {
         return '<div class="pago-row">' +
           '<div class="pago-row-info">' +
-            '<div class="pago-row-valor">' + formatCOP(f.p.valor || 0) + '</div>' +
+            '<div class="pago-row-valor">' + formatMoneda(f.p.valor || 0, f.p.moneda) + '</div>' +
             '<div class="pago-row-fecha">' + formatFecha(f.p.fecha) + '</div>' +
           '</div>' +
           (f.p.reciboUrl ? '<a href="' + f.p.reciboUrl + '" target="_blank" rel="noopener" class="pago-row-btn" title="Ver recibo"><i class="fa-solid fa-file-pdf"></i></a>' : '') +
@@ -917,14 +925,14 @@ function borrarPago(index) {
   if (!clienteActual || !Array.isArray(clienteActual.pagos)) return;
   const pago = clienteActual.pagos[index];
   if (!pago) return;
-  if (!confirm("¿Eliminar este pago de " + formatCOP(pago.valor || 0) + " del " + formatFecha(pago.fecha) + "? No se puede deshacer.")) return;
+  if (!confirm("¿Eliminar este pago de " + formatMoneda(pago.valor || 0, pago.moneda) + " del " + formatFecha(pago.fecha) + "? No se puede deshacer.")) return;
 
   const nuevaLista = clienteActual.pagos.slice();
   nuevaLista.splice(index, 1);
   db.collection("clientes").doc(clienteId).update({ pagos: nuevaLista }).then(function () {
     clienteActual.pagos = nuevaLista;
     pintarHistorialPagos();
-    registrarAuditoria("Pago eliminado del historial", clienteId, clienteActual.clubNombre, formatCOP(pago.valor || 0));
+    registrarAuditoria("Pago eliminado del historial", clienteId, clienteActual.clubNombre, formatMoneda(pago.valor || 0, pago.moneda));
     mostrarExito("Pago eliminado.");
   }).catch(function (err) { mostrarError("No se pudo eliminar el pago: " + err.message); });
 }
@@ -1258,6 +1266,7 @@ document.getElementById("btnRegistrarPago").addEventListener("click", function (
   if (!clienteActual || registrandoPago) return;
   const valor = Number(document.getElementById("valorPago").value) || 0;
   if (!valor) { mostrarError("Ingresa el valor recibido antes de registrar el pago."); return; }
+  const moneda = document.getElementById("monedaPago").value || "COP";
   const fechaStr = document.getElementById("fechaPago").value || new Date().toISOString().slice(0, 10);
   const fechaPago = new Date(fechaStr + "T12:00:00");
   const proximo = calcularProximoPago(clienteActual.proximoPago, fechaPago);
@@ -1276,6 +1285,7 @@ document.getElementById("btnRegistrarPago").addEventListener("click", function (
     pagadorDoc: clienteActual.clubNit || "",
     concepto: "Mensualidad de la app BioFutbol",
     valor: valor,
+    moneda: moneda,
     fecha: fechaPago,
     numSocios: numSociosRecibo,
     proximoPago: proximo
@@ -1292,15 +1302,16 @@ document.getElementById("btnRegistrarPago").addEventListener("click", function (
     return { url: null, fallo: true };
   }).then(function (recibo) {
     btn.innerHTML = '<span class="spinner"></span> Guardando...';
-    const nuevoPago = { fecha: firebase.firestore.Timestamp.fromDate(fechaPago), valor: valor };
+    const nuevoPago = { fecha: firebase.firestore.Timestamp.fromDate(fechaPago), valor: valor, moneda: moneda };
     if (recibo.url) nuevoPago.reciboUrl = recibo.url;
     return db.collection("clientes").doc(clienteId).update({
       proximoPago: firebase.firestore.Timestamp.fromDate(proximo),
       estado: "activo",
+      monedaPago: moneda,
       pagos: firebase.firestore.FieldValue.arrayUnion(nuevoPago)
     }).then(function () { return recibo; });
   }).then(function (recibo) {
-    registrarAuditoria("Pago registrado", clienteId, clienteActual.clubNombre, formatCOP(valor));
+    registrarAuditoria("Pago registrado", clienteId, clienteActual.clubNombre, formatMoneda(valor, moneda));
     registrandoPago = false;
     btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-check-double"></i> Registrar pago y generar recibo (+30 días)';
     cargarCliente();
@@ -1308,7 +1319,7 @@ document.getElementById("btnRegistrarPago").addEventListener("click", function (
       mostrarExito("Pago registrado. No se pudo generar el link del recibo para WhatsApp — puedes reintentarlo más tarde.");
     } else {
       mostrarExito("Pago registrado. Abriendo WhatsApp para enviar el recibo...");
-      mostrarPagoGuardado("Pago de " + formatCOP(valor) + " guardado y recibo generado.");
+      mostrarPagoGuardado("Pago de " + formatMoneda(valor, moneda) + " guardado y recibo generado.");
       enviarReciboWhatsapp(recibo.url);
     }
   }).catch(function (err) {

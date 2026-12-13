@@ -105,9 +105,28 @@ function equivalenteUsdEnMoneda(valorUsd, moneda) {
   return formatMoneda(valorUsd * tasa, moneda);
 }
 
-function llenarSelectMonedas(select, seleccionada) {
-  select.innerHTML = MONEDAS.map(function (m) { return '<option value="' + m.code + '">' + m.label + '</option>'; }).join("");
+// soloCodigo: true muestra solo "COP"/"USD"/etc en vez de la etiqueta larga
+// — para cuando el select va angosto, pegado a un campo de valor (ver
+// ".valor-moneda-row" en admin.css).
+function llenarSelectMonedas(select, seleccionada, soloCodigo) {
+  select.innerHTML = MONEDAS.map(function (m) { return '<option value="' + m.code + '">' + (soloCodigo ? m.code : m.label) + '</option>'; }).join("");
   select.value = seleccionada && MONEDAS.some(function (m) { return m.code === seleccionada; }) ? seleccionada : "COP";
+}
+
+// ── Moneda en la que el club le paga la suscripción a BioFutbol ──
+// A diferencia de lo que el club le cobra a SUS socios (que puede ser
+// cualquier moneda de la región), BioFutbol solo factura en dos: pesos
+// colombianos (clientes de Colombia) o dólares (todo el resto). Venezuela
+// se sugiere en dólares por la inestabilidad del bolívar como moneda de
+// facturación, aunque el admin siempre puede dejarlo en otra si hace falta.
+const MONEDAS_BIOFUTBOL = [
+  { code: "COP", label: "Peso colombiano (COP)" },
+  { code: "USD", label: "Dólar estadounidense (USD)" }
+];
+function monedaPagoSugerida(pais) { return esColombiaPais(pais) ? "COP" : "USD"; }
+function llenarSelectMonedasPago(select, seleccionada) {
+  select.innerHTML = MONEDAS_BIOFUTBOL.map(function (m) { return '<option value="' + m.code + '">' + m.code + '</option>'; }).join("");
+  select.value = seleccionada && MONEDAS_BIOFUTBOL.some(function (m) { return m.code === seleccionada; }) ? seleccionada : "COP";
 }
 
 // Formateador único de dinero para toda la app — reemplaza los 4
