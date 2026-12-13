@@ -39,6 +39,7 @@ function tourGenerarEjemploPartido() {
 
 let tourPasoActual = -1;
 let tourResizeHandler = null;
+let tourResizeDebounce = null;
 
 function tourCrearElementos() {
   if (document.getElementById("tourSpotlight")) return;
@@ -51,12 +52,12 @@ function tourCrearElementos() {
   card.id = "tourCard";
   card.className = "tour-card";
   card.innerHTML =
+    '<div class="tc-progress"><span class="tc-progress-fill" id="tourProgressFill"></span></div>' +
     '<div class="tc-step" id="tourStepTxt"></div>' +
     '<h4 id="tourTitulo"></h4>' +
     '<p id="tourTexto"></p>' +
     '<div class="tc-actions">' +
     '<button type="button" class="btn btn-ghost btn-sm" id="tourAnterior">Anterior</button>' +
-    '<div class="tc-dots" id="tourDots"></div>' +
     '<button type="button" class="btn btn-primary btn-sm" id="tourSiguiente">Siguiente</button>' +
     '</div>' +
     '<a href="#" id="tourSaltar" class="tour-saltar">Saltar recorrido</a>';
@@ -65,10 +66,6 @@ function tourCrearElementos() {
   document.getElementById("tourAnterior").addEventListener("click", tourAnterior);
   document.getElementById("tourSiguiente").addEventListener("click", tourSiguiente);
   document.getElementById("tourSaltar").addEventListener("click", function (e) { e.preventDefault(); tourFinalizar(); });
-
-  document.getElementById("tourDots").innerHTML = TOUR_PASOS.map(function (_, i) {
-    return '<span class="tc-dot" data-i="' + i + '"></span>';
-  }).join("");
 }
 
 function tourIniciar() {
@@ -82,7 +79,13 @@ function tourIniciar() {
   var panel = document.getElementById("bioagentePanel");
   if (fab) fab.style.display = "none";
   if (panel) panel.classList.remove("on");
-  tourResizeHandler = function () { if (tourPasoActual >= 0) tourPosicionar(TOUR_PASOS[tourPasoActual]); };
+  tourResizeHandler = function () {
+    // Reacomoda la tarjeta si la ventana cambia de tamaño con el tour
+    // abierto, con un pequeño "debounce" para no recalcular en cada
+    // píxel mientras se arrastra el borde de la ventana.
+    clearTimeout(tourResizeDebounce);
+    tourResizeDebounce = setTimeout(tourReposicionar, 120);
+  };
   window.addEventListener("resize", tourResizeHandler);
   tourMostrarPaso(0);
 }
@@ -90,11 +93,12 @@ function tourIniciar() {
 function tourFinalizar() {
   const spot = document.getElementById("tourSpotlight");
   const card = document.getElementById("tourCard");
-  if (spot) spot.style.display = "none";
+  if (spot) { spot.style.display = "none"; spot.classList.remove("tour-spot-soft"); }
   if (card) card.style.display = "none";
   var fab = document.getElementById("bioagenteBtn");
   if (fab) fab.style.display = "";
   if (tourResizeHandler) { window.removeEventListener("resize", tourResizeHandler); tourResizeHandler = null; }
+  clearTimeout(tourResizeDebounce);
   tourPasoActual = -1;
 }
 
@@ -110,10 +114,27 @@ function tourAnterior() {
 
 let tourCambioToken = 0;
 
+// Reinicia la animación de entrada del texto (tourFade) cada vez que
+// cambia el contenido, no solo la primera vez que el elemento se crea
+// (asignar textContent no reinicia por sí solo una animación CSS).
+function tourSetTexto(el, texto) {
+  if (!el) return;
+  el.style.animation = "none";
+  el.textContent = texto;
+  void el.offsetWidth; // fuerza reflow para poder reiniciar la animación
+  el.style.animation = "";
+}
+
+function tourActualizarProgreso(i) {
+  const fill = document.getElementById("tourProgressFill");
+  if (fill) fill.style.width = (((i + 1) / TOUR_PASOS.length) * 100) + "%";
+}
+
 function tourMostrarPaso(i) {
   const miToken = ++tourCambioToken;
   tourPasoActual = i;
   const paso = TOUR_PASOS[i];
+  const card = document.getElementById("tourCard");
 
   // Evita que un clic repetido en "Siguiente"/"Anterior" dispare varias
   // transiciones encimadas (eso era parte de la sensación de que el tour
@@ -123,41 +144,161 @@ function tourMostrarPaso(i) {
   const btnSig = document.getElementById("tourSiguiente");
   btnAnt.disabled = true;
   btnSig.disabled = true;
+  if (card) card.classList.add("tc-switching");
 
   const btnTab = document.querySelector('.tab-btn[data-tab="' + paso.tab + '"]');
   if (btnTab && !btnTab.classList.contains("on")) btnTab.click();
 
   document.getElementById("tourStepTxt").textContent = "Paso " + (i + 1) + " de " + TOUR_PASOS.length;
-  document.getElementById("tourTitulo").textContent = paso.titulo;
-  document.getElementById("tourTexto").textContent = paso.texto;
+  tourSetTexto(document.getElementById("tourTitulo"), paso.titulo);
+  tourSetTexto(document.getElementById("tourTexto"), paso.texto);
   btnAnt.style.visibility = i === 0 ? "hidden" : "visible";
   btnSig.textContent = i === TOUR_PASOS.length - 1 ? "Terminar" : "Siguiente";
-  document.querySelectorAll("#tourDots .tc-dot").forEach(function (d, di) { d.classList.toggle("on", di === i); });
+  tourActualizarProgreso(i);
 
   if (typeof paso.accion === "function") paso.accion();
 
   setTimeout(function () {
     if (miToken !== tourCambioToken) return; // el usuario ya avanzó a otro paso
-    tourPosicionar(paso);
-    btnAnt.disabled = false;
-    btnSig.disabled = false;
+    tourPosicionar(paso, function () {
+      if (miToken !== tourCambioToken) return;
+      if (card) requestAnimationFrame(function () { card.classList.remove("tc-switching"); });
+      btnAnt.disabled = false;
+      btnSig.disabled = false;
+    });
   }, paso.accion ? 650 : 400);
 }
 
-function tourPosicionar(paso) {
-  const el = document.querySelector(paso.selector);
-  const spot = document.getElementById("tourSpotlight");
-  if (!el || !spot) return;
+// ¿La tarjeta debe comportarse como "hoja inferior" fija (celular) en vez
+// de perseguir al elemento resaltado (PC/tablet)? Mismo punto de corte que
+// ya usa el CSS para ese modo (media query de 560px).
+function tourEsMovil() {
+  return window.matchMedia("(max-width:560px)").matches;
+}
 
+function tourPosicionar(paso, alTerminar) {
+  const el = document.querySelector(paso.selector);
+  if (!el) { if (alTerminar) alTerminar(); return; }
   el.scrollIntoView({ behavior: "smooth", block: "center" });
   setTimeout(function () {
-    const r = el.getBoundingClientRect();
-    const pad = 10;
-    spot.style.left = (r.left - pad) + "px";
-    spot.style.top = (r.top - pad) + "px";
-    spot.style.width = (r.width + pad * 2) + "px";
-    spot.style.height = (r.height + pad * 2) + "px";
+    tourColocar(el);
+    if (alTerminar) alTerminar();
   }, 380);
+}
+
+// Reacomoda spotlight + tarjeta sin volver a hacer scroll — se usa al
+// redimensionar la ventana con el tour abierto (ver tourResizeHandler).
+function tourReposicionar() {
+  if (tourPasoActual < 0) return;
+  const el = document.querySelector(TOUR_PASOS[tourPasoActual].selector);
+  if (el) tourColocar(el);
+}
+
+function tourColocar(el) {
+  const spot = document.getElementById("tourSpotlight");
+  const card = document.getElementById("tourCard");
+  if (!el || !spot || !card) return;
+
+  const r = el.getBoundingClientRect();
+  const pad = 10;
+  const spotRect = {
+    left: r.left - pad, top: r.top - pad,
+    right: r.right + pad, bottom: r.bottom + pad,
+    width: r.width + pad * 2, height: r.height + pad * 2
+  };
+  spot.style.left = spotRect.left + "px";
+  spot.style.top = spotRect.top + "px";
+  spot.style.width = spotRect.width + "px";
+  spot.style.height = spotRect.height + "px";
+
+  if (tourEsMovil()) tourCardModoHoja(card);
+  else tourCardModoFlotante(card, spotRect);
+}
+
+// Celular: vuelve al patrón de "hoja inferior" fija de siempre (lo define
+// el CSS); solo hay que limpiar lo que haya dejado el modo de escritorio.
+function tourCardModoHoja(card) {
+  card.classList.remove("tc-arrow-up", "tc-arrow-down", "tc-arrow-left", "tc-arrow-right", "tc-fija");
+  card.style.top = "";
+  card.style.left = "";
+  card.style.right = "";
+  card.style.bottom = "";
+  card.style.transform = "";
+  const spot = document.getElementById("tourSpotlight");
+  if (spot) spot.classList.remove("tour-spot-soft");
+}
+
+// PC/tablet: coloca la tarjeta junto al elemento resaltado (debajo, arriba
+// o a un lado — lo primero que quepa entero en la pantalla) para que nunca
+// lo tape. Si el elemento es tan alto que no cabe en ningún lado con un
+// margen seguro, cae de vuelta a la posición fija centrada abajo, pero
+// atenuando un poco el fondo para que la tarjeta se sienta menos "encima"
+// del contenido.
+function tourCardModoFlotante(card, r) {
+  const margen = 18;
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  const spot = document.getElementById("tourSpotlight");
+
+  card.classList.remove("tc-arrow-up", "tc-arrow-down", "tc-arrow-left", "tc-arrow-right", "tc-fija");
+  card.style.right = "auto";
+  card.style.transform = "none";
+
+  const anchoCard = card.offsetWidth || 400;
+  const altoCard = card.offsetHeight || 170;
+
+  const espacioAbajo = vh - r.bottom - margen;
+  const espacioArriba = r.top - margen;
+  const espacioDerecha = vw - r.right - margen;
+  const espacioIzquierda = r.left - margen;
+
+  let top, left, arrow;
+
+  if (espacioAbajo >= altoCard) {
+    top = r.bottom + 14;
+    arrow = "tc-arrow-up";
+  } else if (espacioArriba >= altoCard) {
+    top = r.top - altoCard - 14;
+    arrow = "tc-arrow-down";
+  } else if (espacioDerecha >= anchoCard) {
+    top = Math.max(margen, Math.min(r.top, vh - altoCard - margen));
+    left = r.right + 14;
+    arrow = "tc-arrow-left";
+  } else if (espacioIzquierda >= anchoCard) {
+    top = Math.max(margen, Math.min(r.top, vh - altoCard - margen));
+    left = r.left - anchoCard - 14;
+    arrow = "tc-arrow-right";
+  } else {
+    // Ningún lado tiene hueco seguro: el elemento ocupa casi toda la
+    // pantalla. Respaldo fijo centrado abajo, con el fondo algo más claro.
+    card.classList.add("tc-fija");
+    card.style.left = "50%";
+    card.style.top = "auto";
+    card.style.bottom = "22px";
+    card.style.transform = "translateX(-50%)";
+    if (spot) spot.classList.add("tour-spot-soft");
+    return;
+  }
+
+  if (spot) spot.classList.remove("tour-spot-soft");
+
+  if (left === undefined) {
+    left = r.left + r.width / 2 - anchoCard / 2;
+    left = Math.max(margen, Math.min(left, vw - anchoCard - margen));
+    const flechaX = Math.max(20, Math.min(r.left + r.width / 2 - left, anchoCard - 20));
+    card.style.setProperty("--arrow-pos", flechaX + "px");
+  } else {
+    const flechaY = Math.max(20, Math.min(r.top + r.height / 2 - top, altoCard - 20));
+    card.style.setProperty("--arrow-pos", flechaY + "px");
+  }
+
+  left = Math.max(margen, Math.min(left, vw - anchoCard - margen));
+  top = Math.max(margen, Math.min(top, vh - altoCard - margen));
+
+  card.style.left = left + "px";
+  card.style.top = top + "px";
+  card.style.bottom = "auto";
+  card.classList.add(arrow);
 }
 
 function tourMostrarBienvenida() {

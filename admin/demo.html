@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="BioFutbol">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <link rel="stylesheet" href="admin.css?v=20260916">
 <style>
@@ -325,30 +325,40 @@
 .demo-banner .db-cta{flex:none;display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,var(--gold),#e6ac00);color:#241a00;font-weight:900;font-size:.8rem;padding:9px 18px;border-radius:999px;text-decoration:none;white-space:nowrap;box-shadow:0 4px 14px rgba(255,201,51,.35)}
 .demo-banner .db-tour{flex:none;display:inline-flex;align-items:center;gap:6px;background:transparent;border:1.5px solid var(--green-l);color:var(--green-l);font-weight:800;font-size:.78rem;padding:8px 16px;border-radius:999px;cursor:pointer}
 .demo-banner .db-pais{flex:none;display:inline-flex;align-items:center;gap:6px;background:rgba(255,201,51,.12);border:1.5px solid var(--gold);color:var(--gold);font-weight:800;font-size:.78rem;padding:8px 16px;border-radius:999px;cursor:pointer}
-.tour-spotlight{position:fixed;z-index:9994;border-radius:14px;box-shadow:0 0 0 9999px rgba(3,6,10,.72);pointer-events:none;transition:left .32s ease,top .32s ease,width .32s ease,height .32s ease;display:none;border:2px solid var(--green-l)}
-/* La tarjeta del tour queda anclada abajo en vez de "perseguir" cada
-   elemento: antes se reposicionaba junto al elemento resaltado y en
-   pantallas angostas (o con elementos muy altos) terminaba montándose
-   encima del propio contenido que debía explicar — confuso y se sentía
-   como si "girara" sin dejar ver nada. Fija abajo, nunca tapa el
-   elemento con spotlight y la transición entre pasos se siente calmada. */
-.tour-card{position:fixed;z-index:9999;left:50%;bottom:22px;transform:translateX(-50%);width:min(400px,calc(100vw - 32px));background:var(--card);border:1.5px solid var(--green-l);border-radius:16px;padding:18px 20px;box-shadow:0 16px 44px rgba(11,22,38,.3);display:none}
-.tour-card .tc-step{font-size:.66rem;font-weight:800;color:var(--green-l);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
-.tour-card h4{font-size:1rem;font-weight:900;margin-bottom:6px;line-height:1.3;animation:tourFade .25s ease}
-.tour-card p{font-size:.83rem;color:var(--gray);line-height:1.5;margin-bottom:14px;animation:tourFade .25s ease}
-@keyframes tourFade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.tour-spotlight{--tour-dim:.78;position:fixed;z-index:9994;border-radius:14px;box-shadow:0 0 0 9999px rgba(3,6,10,var(--tour-dim)),0 0 0 5px rgba(46,204,85,.22),0 0 26px 4px rgba(46,204,85,.4);pointer-events:none;transition:left .34s cubic-bezier(.4,0,.2,1),top .34s cubic-bezier(.4,0,.2,1),width .34s cubic-bezier(.4,0,.2,1),height .34s cubic-bezier(.4,0,.2,1),box-shadow .34s ease;display:none;border:2px solid var(--green-l)}
+.tour-spotlight.tour-spot-soft{--tour-dim:.55}
+/* La tarjeta del tour ahora "persigue" el elemento resaltado en PC/tablet:
+   se coloca debajo, arriba o a un lado de él (lo primero que quepa entero
+   en la pantalla) para no taparlo nunca. Solo si el elemento es tan alto
+   que no cabe en ningún lado con margen seguro, cae de vuelta a la
+   posición fija centrada abajo (atenuando algo el fondo) — eso resuelve el
+   problema anterior sin tocar el patrón de "hoja inferior" que ya funciona
+   bien en celular (≤560px, ver media query de abajo). */
+.tour-card{position:fixed;z-index:9999;left:50%;bottom:22px;transform:translateX(-50%);width:min(400px,calc(100vw - 32px));background:var(--card);border:1.5px solid var(--green-l);border-radius:16px;padding:20px 20px 18px;box-shadow:0 20px 50px rgba(11,22,38,.34);display:none;opacity:1;transition:left .3s cubic-bezier(.4,0,.2,1),top .3s cubic-bezier(.4,0,.2,1),bottom .3s cubic-bezier(.4,0,.2,1),opacity .18s ease}
+.tour-card.tc-switching{opacity:0}
+.tour-card::after{content:"";position:absolute;width:16px;height:16px;background:var(--card);border:1.5px solid var(--green-l);transform:rotate(45deg);display:none}
+.tour-card.tc-arrow-up::after{display:block;top:-9px;left:var(--arrow-pos,36px);border-bottom-color:transparent;border-right-color:transparent}
+.tour-card.tc-arrow-down::after{display:block;bottom:-9px;left:var(--arrow-pos,36px);border-top-color:transparent;border-left-color:transparent}
+.tour-card.tc-arrow-left::after{display:block;left:-9px;top:var(--arrow-pos,28px);border-top-color:transparent;border-right-color:transparent}
+.tour-card.tc-arrow-right::after{display:block;right:-9px;top:var(--arrow-pos,28px);border-bottom-color:transparent;border-left-color:transparent}
+.tour-card .tc-progress{position:absolute;top:-1.5px;left:18px;right:18px;height:3px;background:var(--card-b2);border-radius:3px;overflow:hidden}
+.tour-card .tc-progress-fill{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green-d),var(--green-l));border-radius:3px;transition:width .35s ease}
+.tour-card .tc-step{font-size:.66rem;font-weight:800;color:var(--green-l);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px;margin-top:4px}
+.tour-card h4{font-family:var(--font-display,'Oswald',sans-serif);font-size:1.12rem;font-weight:700;letter-spacing:.01em;margin-bottom:7px;line-height:1.3;animation:tourFade .3s ease}
+.tour-card p{font-size:.83rem;color:var(--gray);line-height:1.55;margin-bottom:16px;animation:tourFade .3s ease}
+@keyframes tourFade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
 .tour-card .tc-actions{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.tour-card .tc-dots{display:flex;gap:4px;flex-wrap:wrap;max-width:70px}
-.tour-card .tc-dot{width:6px;height:6px;border-radius:50%;background:var(--card-b2);flex:none}
-.tour-card .tc-dot.on{background:var(--green-l);width:14px;border-radius:3px}
 .tour-card #tourSaltar{display:block;text-align:center;font-size:.74rem;color:var(--gray-d);margin-top:12px}
 @media(max-width:560px){
-  .tour-card{bottom:0;left:0;transform:none;width:100%;border-radius:18px 18px 0 0;padding:18px 18px calc(16px + env(safe-area-inset-bottom))}
+  .tour-card{bottom:0;left:0;top:auto;right:auto;transform:none;width:100%;border-radius:18px 18px 0 0;padding:18px 18px calc(16px + env(safe-area-inset-bottom))}
+  .tour-card::after{display:none}
+  .tour-card .tc-progress{left:14px;right:14px}
 }
 .tour-welcome{position:fixed;inset:0;z-index:9995;background:rgba(3,6,10,.85);display:flex;align-items:center;justify-content:center;padding:20px}
 .tour-welcome-card{position:relative;max-width:420px;background:var(--card);border:1.5px solid var(--green-l);border-radius:20px;padding:32px 28px;text-align:center}
 .tour-welcome-close{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:50%;background:var(--card2);border:1px solid var(--card-b2);color:var(--gray);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.95rem;transition:background .15s,color .15s}
 .tour-welcome-close:hover{background:var(--card-b2);color:var(--white)}
+.tour-welcome-card h3{font-family:var(--font-display,'Oswald',sans-serif);font-weight:700;letter-spacing:.01em}
 .tour-pais-picker{background:var(--card2);border:1px solid var(--card-b2);border-radius:14px;padding:14px 16px;margin-bottom:18px;text-align:left}
 .tour-pais-picker label{display:flex;align-items:center;gap:7px;font-size:.8rem;font-weight:800;color:var(--white);margin-bottom:8px}
 .tour-pais-picker label i{color:var(--green-l)}
