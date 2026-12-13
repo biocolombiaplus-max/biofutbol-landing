@@ -18,10 +18,20 @@ function reciboNumero() {
 //   concepto, valor, moneda (opcional — código ISO, ej. "ARS"; sin
 //   moneda se factura en COP, que es el caso del pago del club a
 //   BioFutbol), fecha (Date), numSocios (opcional, número),
-//   notaPie (opcional)
+//   proximoPago (opcional — Date, Timestamp de Firestore o string
+//   "YYYY-MM-DD": cuándo vence el siguiente pago, se muestra en una caja
+//   junto al valor pagado), notaPie (opcional)
 // }
 // Devuelve el objeto jsPDF (doc) ya armado — el llamador decide si
 // hace doc.save(), doc.output("blob"), etc.
+function reciboComoFecha(v) {
+  if (!v) return null;
+  if (v instanceof Date) return v;
+  if (typeof v.toDate === "function") return v.toDate();
+  const d = new Date(v);
+  return isNaN(d.getTime()) ? null : d;
+}
+
 function generarReciboPDF(opts) {
   const { jsPDF } = window.jspdf;
   const doc = new jsPDF({ unit: "pt", format: [340, opts.numSocios ? 520 : 490] });
@@ -29,6 +39,7 @@ function generarReciboPDF(opts) {
   const rgb = reciboHexToRgb(opts.colorPrimario);
   const numero = reciboNumero();
   const fecha = opts.fecha || new Date();
+  const proximoPago = reciboComoFecha(opts.proximoPago);
 
   // Encabezado
   doc.setFillColor(rgb.r, rgb.g, rgb.b);
@@ -61,13 +72,42 @@ function generarReciboPDF(opts) {
   row("Fecha de pago", fecha.toLocaleDateString("es-CO", { day: "2-digit", month: "long", year: "numeric" }));
 
   y += 4;
-  doc.setFillColor(rgb.r, rgb.g, rgb.b);
-  doc.roundedRect(28, y, W - 56, 54, 8, 8, "F");
-  doc.setFont("helvetica", "bold"); doc.setFontSize(9); doc.setTextColor(255, 255, 255);
-  doc.text("VALOR PAGADO", 40, y + 20);
-  doc.setFontSize(19);
-  doc.text(formatMoneda(opts.valor, opts.moneda), 40, y + 42);
-  y += 54 + 24;
+  if (proximoPago) {
+    // Dos cajas lado a lado: lo pagado (destacado en el color de marca) y
+    // cuándo vence el próximo pago (caja clara, con borde del mismo color)
+    // — así el recibo no solo soporta el pago, también deja claro cuándo
+    // vuelve a cobrarse, sin necesidad de una fila extra ni más alto de PDF.
+    const mitad = (W - 56 - 10) / 2;
+    doc.setFillColor(rgb.r, rgb.g, rgb.b);
+    doc.roundedRect(28, y, mitad, 54, 8, 8, "F");
+    doc.setFont("helvetica", "bold"); doc.setFontSize(8); doc.setTextColor(255, 255, 255);
+    doc.text("VALOR PAGADO", 38, y + 19);
+    doc.setFontSize(14.5);
+    doc.splitTextToSize(formatMoneda(opts.valor, opts.moneda), mitad - 18).slice(0, 2).forEach(function (line, i) {
+      doc.text(line, 38, y + 39 + i * 15);
+    });
+
+    const xDer = 28 + mitad + 10;
+    doc.setFillColor(248, 248, 248);
+    doc.setDrawColor(rgb.r, rgb.g, rgb.b);
+    doc.setLineWidth(1.1);
+    doc.roundedRect(xDer, y, mitad, 54, 8, 8, "FD");
+    doc.setFont("helvetica", "bold"); doc.setFontSize(8); doc.setTextColor(Math.max(rgb.r - 45, 0), Math.max(rgb.g - 45, 0), Math.max(rgb.b - 45, 0));
+    doc.text("PRÓXIMO PAGO", xDer + 10, y + 19);
+    doc.setFontSize(12.5); doc.setTextColor(30, 30, 30);
+    doc.splitTextToSize(proximoPago.toLocaleDateString("es-CO", { day: "2-digit", month: "short", year: "numeric" }), mitad - 18).slice(0, 2).forEach(function (line, i) {
+      doc.text(line, xDer + 10, y + 39 + i * 14);
+    });
+    y += 54 + 24;
+  } else {
+    doc.setFillColor(rgb.r, rgb.g, rgb.b);
+    doc.roundedRect(28, y, W - 56, 54, 8, 8, "F");
+    doc.setFont("helvetica", "bold"); doc.setFontSize(9); doc.setTextColor(255, 255, 255);
+    doc.text("VALOR PAGADO", 40, y + 20);
+    doc.setFontSize(19);
+    doc.text(formatMoneda(opts.valor, opts.moneda), 40, y + 42);
+    y += 54 + 24;
+  }
 
   doc.setDrawColor(225, 225, 225); doc.line(28, y, W - 28, y); y += 18;
   doc.setFont("helvetica", "normal"); doc.setFontSize(7.6); doc.setTextColor(150, 150, 150);

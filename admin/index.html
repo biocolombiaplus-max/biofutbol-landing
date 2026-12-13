@@ -430,7 +430,8 @@ document.getElementById("btnConfirmarPago").addEventListener("click", function (
     concepto: "Mensualidad de la app BioFutbol",
     valor: valor,
     fecha: fechaPago,
-    numSocios: c.numSocios || SOCIOS_COUNT[c.id] || 0
+    numSocios: c.numSocios || SOCIOS_COUNT[c.id] || 0,
+    proximoPago: proximo
   });
 
   const estabaSuspendido = !!c.accesoSuspendido;

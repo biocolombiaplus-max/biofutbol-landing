@@ -3661,7 +3661,8 @@ function generarSoporteSocio(s) {
     concepto: concepto,
     valor: valor,
     moneda: clubActual.moneda,
-    fecha: fecha
+    fecha: fecha,
+    proximoPago: s.pagoProximo
   });
   return subirReciboPDF(pdf, "recibo-" + s.id + "-" + Date.now() + ".pdf").then(function (url) {
     registrarAuditoria("Recibo de socio generado", clubActual.id, s.nombre, formatMoneda(valor, clubActual.moneda));

@@ -791,7 +791,8 @@ document.getElementById("btnRecibo").addEventListener("click", function () {
     concepto: concepto,
     valor: valor,
     moneda: clubActual && clubActual.moneda,
-    fecha: fecha
+    fecha: fecha,
+    proximoPago: socioActual.pagoProximo
   });
 
   const btn = this;
