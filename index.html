@@ -98,8 +98,8 @@ nav.bg{background:rgba(255,255,255,.92);backdrop-filter:blur(12px);box-shadow:0 
 .btn-demo:hover{background:rgba(255,201,51,.22);transform:translateY(-2px);box-shadow:0 8px 22px rgba(255,201,51,.35)}
 .btn-demo .play-dot{width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#c98a12);display:flex;align-items:center;justify-content:center;font-size:.6rem;flex:none;animation:demo-pulse 2s infinite;color:#241800}
 @keyframes demo-pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,201,51,.55)}70%{box-shadow:0 0 0 9px rgba(255,201,51,0)}}
-.hero-demo{font-size:1.02rem;padding:16px 30px 16px 14px;gap:14px}
-.hero-demo .play-dot{width:34px;height:34px;font-size:.85rem}
+.hero-demo{font-size:.92rem;padding:13px 22px 13px 11px;gap:11px;background:rgba(255,201,51,.08);align-self:center}
+.hero-demo .play-dot{width:28px;height:28px;font-size:.72rem}
 .hero-demo small{display:block;font-size:.7rem;font-weight:600;opacity:.8;letter-spacing:.02em;color:var(--gray)}
 @media(max-width:560px){
   .hero-demo{width:100%;justify-content:center;padding:18px 24px;border-width:2px}
@@ -122,8 +122,10 @@ nav.bg{background:rgba(255,255,255,.92);backdrop-filter:blur(12px);box-shadow:0 
 .hero.has-photo .hero-badge i,.hero.has-photo .scroll-cue i{color:var(--green-l)}
 .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
 .hero .pro-badge{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--gold),#ff9d1f);color:#241800;font-weight:900;font-size:.72rem;letter-spacing:.08em;padding:6px 14px;border-radius:999px;margin-bottom:16px;box-shadow:0 8px 20px rgba(255,180,0,.35)}
-.urgency-badge{display:inline-flex;align-items:center;flex-wrap:wrap;justify-content:center;max-width:100%;gap:8px;background:linear-gradient(135deg,#ff3b1f,#ff8a00);color:#fff;font-weight:900;font-size:.72rem;letter-spacing:.03em;padding:7px 16px;border-radius:999px;margin-bottom:14px;box-shadow:0 8px 22px rgba(255,59,31,.45);animation:pulse-urgency 2s infinite}
-@keyframes pulse-urgency{0%,100%{box-shadow:0 8px 22px rgba(255,59,31,.45)}50%{box-shadow:0 10px 30px rgba(255,59,31,.8)}}
+.urgency-badge{display:inline-flex;align-items:center;flex-wrap:wrap;justify-content:center;max-width:100%;gap:8px;background:linear-gradient(135deg,var(--navy),#123a22 120%);color:var(--gold);border:1px solid rgba(255,201,51,.4);font-weight:800;font-size:.72rem;letter-spacing:.03em;padding:7px 16px;border-radius:999px;margin-bottom:14px;box-shadow:0 8px 22px rgba(11,22,38,.35);transition:.25s;animation:pulse-urgency 2.6s infinite}
+.urgency-badge i{color:var(--green-l)}
+.urgency-badge:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(11,22,38,.45)}
+@keyframes pulse-urgency{0%,100%{box-shadow:0 8px 22px rgba(11,22,38,.35)}50%{box-shadow:0 10px 26px rgba(255,201,51,.32)}}
 .hero h1{font-size:clamp(2.2rem,4.6vw,3.7rem);margin:12px 0 20px;letter-spacing:0}
 .hero h1 .accent{color:var(--green-d);position:relative}
 .hero.has-photo h1 .accent{color:var(--green-l)}
@@ -229,7 +231,7 @@ nav.bg{background:rgba(255,255,255,.92);backdrop-filter:blur(12px);box-shadow:0 
 @keyframes wa-blink{0%,80%,100%{opacity:.3}40%{opacity:1}}
 .float-chip{position:absolute;background:var(--card);border:1px solid var(--card-b);border-radius:14px;padding:10px 14px;box-shadow:var(--shadow);font-size:.78rem;font-weight:700;display:flex;align-items:center;gap:8px;animation:float2 4.5s ease-in-out infinite;white-space:nowrap;z-index:6}
 .float-chip i{color:var(--green-d);font-size:1rem}
-.float-chip.c1{top:-3%;right:-14px;animation-delay:.2s}
+.float-chip.c1{top:auto;bottom:calc(100% + 18px);right:-6px;animation-delay:.2s}
 .float-chip.c2{bottom:54px;left:-18px;animation-delay:1s}
 .app-next{background:var(--card);border:1px solid var(--card-b2);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:5px}
 .app-next-teams{display:flex;justify-content:space-between;align-items:center;font-size:.7rem;font-weight:800;color:#fff}
@@ -728,9 +730,8 @@ footer{background:var(--bg2);padding:48px 0 96px;border-top:1px solid var(--card
   .hero-actions{margin-bottom:12px;gap:8px}
   .btn-mega{padding:14px 20px;font-size:.98rem}
   .hero-demo{display:none}
-  .hero-badges{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start!important;gap:12px;margin-bottom:0;padding:2px 2px 4px}
-  .hero-badges::-webkit-scrollbar{display:none}
-  .hero-badge{white-space:nowrap;font-size:.72rem;gap:5px}
+  .hero-badges{flex-wrap:wrap;justify-content:center!important;gap:9px 16px;margin-bottom:0;padding:2px 2px 4px}
+  .hero-badge{white-space:nowrap;font-size:.7rem;gap:5px}
   .hero-visual{margin-top:10px}
   .scroll-cue{margin-top:14px}
   .container.nav-inner{padding:0 12px}
@@ -748,6 +749,17 @@ footer{background:var(--bg2);padding:48px 0 96px;border-top:1px solid var(--card
   .wa-float{display:none}
   .hero-visual{padding:0 26px}
   .device{width:min(250px,64vw)}
+  .compare-wrap{overflow-x:visible}
+  .compare-table,.compare-table thead,.compare-table tbody,.compare-table tr,.compare-table th,.compare-table td{display:block;width:100%}
+  .compare-table thead{display:none}
+  .compare-table tr{margin-bottom:12px;border:1px solid var(--card-b);border-radius:14px;overflow:hidden}
+  .compare-table tr:last-child{margin-bottom:0}
+  .compare-table td{padding:11px 16px;border-bottom:1px solid var(--card-b)}
+  .compare-table tr td:first-child{background:var(--card2);font-weight:800}
+  .compare-table tr td:last-child{border-bottom:none}
+  .compare-table td:nth-child(2)::before,.compare-table td:nth-child(3)::before{display:block;font-size:.64rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;margin-bottom:3px}
+  .compare-table td:nth-child(2)::before{content:"Método manual";color:var(--gray-d)}
+  .compare-table td:nth-child(3)::before{content:"Con BioFutbol";color:var(--green-d)}
 }
 </style>
 
@@ -858,7 +870,7 @@ fbq('track', 'PageView');
       <a href="#planes" class="urgency-badge"><i class="fa-solid fa-fire"></i> Plan anual con hasta 87% de ahorro — ¡Mira tu precio!</a>
       <span class="pro-badge"><i class="fa-solid fa-crown"></i> APP 100% PRO &amp; PREMIUM</span>
       <h1>Gestiona tu <span class="accent">club o escuela de fútbol</span> con Inteligencia Artificial y <span class="price">cobros 100% automáticos</span></h1>
-      <p class="lead">La app 100% personalizada a las características de tu club<span class="lead-extra">: socios, cobros, fixture con IA, resultados en vivo y reportes mensuales, todo desde el celular</span>. <strong>Accede de inmediato</strong> al confirmar tu pago.</p>
+      <p class="lead">La app 100% personalizada a las características de tu club<span class="lead-extra">: socios, cobros, fixture con IA, resultados en vivo y reportes mensuales, todo desde el celular</span>. Accede de inmediato al confirmar tu pago.</p>
       <div class="hero-actions">
         <a href="https://wa.me/573505457420?text=Hola%2C%20quiero%20cotizar%20BioFutbol%20para%20mi%20club" class="btn-mega" target="_blank" rel="noopener">
           <span class="icon-wrap"><i class="fa-brands fa-whatsapp"></i></span>
