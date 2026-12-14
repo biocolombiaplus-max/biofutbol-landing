@@ -1,4 +1,4 @@
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 :root{
   color-scheme:light;
   --green:#18A83A;--green-d:#0e7d29;--green-l:#2ecc55;
@@ -19,11 +19,19 @@
 /* overscroll-behavior-x corta el "rebote" elástico lateral que algunos
    navegadores móviles muestran al arrastrar hacia los lados, aunque no
    haya contenido real para desplazar — así se siente como una app nativa,
-   no como una página web que se puede arrastrar de más. */
-html{scroll-behavior:smooth;overflow-x:hidden;max-width:100vw;overscroll-behavior-x:none}
-body{font-family:'Poppins',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--white);min-height:100vh;overflow-x:hidden;max-width:100vw;overscroll-behavior-x:none}
+   no como una página web que se puede arrastrar de más. overscroll-behavior-y
+   en vez de "none" usa "contain": corta el rebote de la página completa
+   (scroll chaining hacia el body/historial) sin desactivar ningún
+   pull-to-refresh del navegador que el usuario pueda querer usar — este
+   proyecto no implementa ninguno propio, así que no hay nada que romper. */
+html{scroll-behavior:smooth;overflow-x:hidden;max-width:100vw;overscroll-behavior-x:none;overscroll-behavior-y:contain}
+body{font-family:'Poppins',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--white);min-height:100vh;overflow-x:hidden;max-width:100vw;overscroll-behavior-x:none;overscroll-behavior-y:contain}
 a{color:inherit;text-decoration:none}
 button,input,select,textarea{font-family:inherit;font-size:inherit}
+/* manipulation: quita el retraso de ~300ms antes de disparar el "click" que
+   los navegadores móviles usan para detectar doble-tap-para-zoom — sin esto,
+   cada botón se siente con una micro-demora, otra señal de "página web". */
+button,a,.tab-group-btn,.tab-btn,.mp-tab{touch-action:manipulation}
 ::selection{background:var(--green);color:#031007}
 
 .container{max-width:1180px;margin:0 auto;padding:0 24px}

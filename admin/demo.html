@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>Demo — Panel del club | BioFutbol</title>
 <meta name="robots" content="noindex, nofollow">
@@ -19,6 +19,12 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <link rel="stylesheet" href="admin.css?v=20260916">
 <style>
+/* viewport-fit=cover (meta arriba) hace que env(safe-area-inset-*) deje de
+   valer siempre 0 en iPhone con notch/Dynamic Island — este padding evita
+   que la cabecera quede debajo de esa zona cuando la app corre instalada
+   (standalone), sin afectar nada en un teléfono sin notch (ahí vale 0). */
+body{padding-top:env(safe-area-inset-top)}
+.container{padding-top:env(safe-area-inset-top)}
 .club-hdr{display:flex;align-items:center;gap:12px}
 .club-hdr img{width:42px;height:42px;border-radius:11px;object-fit:contain;background:var(--card2);flex-shrink:0}
 .club-hdr-name{font-weight:900;font-size:1.02rem;line-height:1.2}
@@ -34,6 +40,58 @@
 .tab-group-btn:active{transform:scale(.97)}
 .tab-group-btn.on{color:#04220c;background:linear-gradient(135deg,var(--green-l),var(--green-d));border-color:transparent;box-shadow:0 6px 18px rgba(24,168,58,.35)}
 .tab-group-btn.on i{opacity:1}
+
+/* ── Navegación móvil tipo app: barra fija abajo con ícono + etiqueta,
+   reutilizando los MISMOS botones .tab-group-btn (mismo data-group, mismo
+   click ya cableado a irATab vía el forEach existente) solo que duplicados
+   y reestilizados — la lógica de cambio de pestaña no se toca. En
+   escritorio/tablet (>760px) se mantiene la fila de arriba tal cual. ── */
+.bottom-nav{display:none}
+.bn-sheet-overlay{display:none}
+.bn-sheet{display:none}
+@media(max-width:760px){
+  #tabGroups{display:none}
+  .bottom-nav{
+    display:flex;position:fixed;left:0;right:0;bottom:0;z-index:600;
+    background:rgba(255,255,255,.97);
+    -webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px);
+    border-top:1px solid var(--card-b);
+    box-shadow:0 -8px 24px rgba(11,22,38,.08);
+    padding:6px 2px max(8px, env(safe-area-inset-bottom));
+  }
+  .bottom-nav .bn-item{
+    flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    background:transparent;border:none;border-radius:10px;color:var(--gray);
+    font-weight:800;font-size:.6rem;padding:6px 1px 5px;cursor:pointer;white-space:nowrap;
+    -webkit-user-select:none;user-select:none;min-width:0;
+  }
+  .bottom-nav .bn-item i{font-size:1.05rem;opacity:.8}
+  .bottom-nav .bn-item span{line-height:1.1;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  .bottom-nav .bn-item.on{background:transparent;box-shadow:none;color:var(--green-d)}
+  .bottom-nav .bn-item.on i{opacity:1}
+  .bottom-nav .bn-item:active{transform:scale(.92)}
+
+  .bn-sheet-overlay.on{display:block;position:fixed;inset:0;background:rgba(4,8,6,.45);z-index:650;animation:bnFadeIn .18s ease}
+  .bn-sheet{
+    position:fixed;left:0;right:0;bottom:0;z-index:700;flex-direction:column;gap:6px;
+    background:var(--card);border-radius:20px 20px 0 0;
+    box-shadow:0 -14px 40px rgba(11,22,38,.25);
+    padding:10px 14px max(16px, env(safe-area-inset-bottom));
+    animation:bnSlideUp .22s cubic-bezier(.22,1,.36,1);
+  }
+  .bn-sheet.on{display:flex}
+  .bn-sheet-handle{width:36px;height:4px;border-radius:999px;background:var(--card-b2);margin:2px auto 8px;flex:none}
+  .bn-sheet .tab-group-btn{width:100%;justify-content:flex-start;background:var(--card2);font-weight:800;font-size:.92rem;padding:14px 16px;border-radius:12px}
+
+  /* deja espacio abajo para que la barra fija nunca tape el contenido */
+  #panelContent{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+  /* el botón flotante de Bioagente (admin.css) quedaba tapado/encima del
+     botón "Más" de la barra nueva — se sube por encima de la barra. */
+  .bioagente-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
+  .bioagente-panel{bottom:calc(150px + env(safe-area-inset-bottom))}
+}
+@keyframes bnFadeIn{from{opacity:0}to{opacity:1}}
+@keyframes bnSlideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
 
 /* Nivel 2: pestañas dentro de la categoría activa. */
 .tabs-wrap{position:relative;margin:10px 0 22px;border-bottom:1px solid var(--card-b);padding-bottom:6px}
@@ -428,6 +486,25 @@
       <button class="tab-group-btn" data-group="comunicacion"><i class="fa-solid fa-bullhorn"></i> Comunicación</button>
       <button class="tab-group-btn" data-group="administracion"><i class="fa-solid fa-gear"></i> Administración</button>
     </div>
+
+    <!-- Navegación móvil tipo app: barra fija abajo, visible solo en celular
+         (ver CSS @media max-width:760px). Mismos botones .tab-group-btn con
+         el mismo data-group de arriba — reutilizan el click y el .on ya
+         cableados, solo cambia cómo se ven. -->
+    <nav class="bottom-nav" id="bottomNav">
+      <button class="tab-group-btn bn-item on" data-group="inicio"><i class="fa-solid fa-house"></i><span>Inicio</span></button>
+      <button class="tab-group-btn bn-item" data-group="socios"><i class="fa-solid fa-users"></i><span>Socios</span></button>
+      <button class="tab-group-btn bn-item" data-group="pagos"><i class="fa-solid fa-sack-dollar"></i><span>Pagos</span></button>
+      <button class="tab-group-btn bn-item" data-group="deportivo"><i class="fa-solid fa-futbol"></i><span>Deportivo</span></button>
+      <button type="button" class="bn-item bn-more" id="bnMoreBtn"><i class="fa-solid fa-ellipsis"></i><span>Más</span></button>
+    </nav>
+    <div class="bn-sheet-overlay" id="bnSheetOverlay"></div>
+    <div class="bn-sheet" id="bnSheet">
+      <div class="bn-sheet-handle"></div>
+      <button class="tab-group-btn" data-group="comunicacion"><i class="fa-solid fa-bullhorn"></i> Comunicación</button>
+      <button class="tab-group-btn" data-group="administracion"><i class="fa-solid fa-gear"></i> Administración</button>
+    </div>
+
     <div class="tabs-wrap">
       <div class="tabs">
         <button class="tab-btn on" data-tab="inicio" data-group="inicio"><i class="fa-solid fa-house"></i> Inicio</button>
@@ -1822,6 +1899,37 @@ aplicarFiltroGrupo("inicio");
 document.querySelectorAll(".quick-tile[data-goto], .ch-cta[data-goto]").forEach(function (btn) {
   btn.addEventListener("click", function () { irATab(btn.dataset.goto); });
 });
+
+// ── Navegación móvil (barra inferior): el botón "Más" abre una hoja con
+// Comunicación y Administración (los 2 grupos que no caben como ícono
+// propio abajo). No toca el cambio de pestaña ya existente: los botones
+// de la barra y de la hoja son los MISMOS .tab-group-btn (mismo
+// data-group), solo reestilizados — por eso ya quedaron cableados por el
+// forEach de arriba. Esto solo añade que la hoja se cierre sola y que
+// "Más" se resalte cuando el grupo activo es uno de los que agrupa. ──
+(function () {
+  const bnMoreBtn = document.getElementById("bnMoreBtn");
+  const bnSheet = document.getElementById("bnSheet");
+  const bnOverlay = document.getElementById("bnSheetOverlay");
+  if (!bnMoreBtn || !bnSheet || !bnOverlay) return;
+
+  function abrirBnSheet() { bnSheet.classList.add("on"); bnOverlay.classList.add("on"); }
+  function cerrarBnSheet() { bnSheet.classList.remove("on"); bnOverlay.classList.remove("on"); }
+
+  bnMoreBtn.addEventListener("click", function () {
+    if (bnSheet.classList.contains("on")) cerrarBnSheet(); else abrirBnSheet();
+  });
+  bnOverlay.addEventListener("click", cerrarBnSheet);
+  bnSheet.querySelectorAll(".tab-group-btn").forEach(function (btn) {
+    btn.addEventListener("click", cerrarBnSheet);
+  });
+
+  const _aplicarFiltroGrupoBase = aplicarFiltroGrupo;
+  aplicarFiltroGrupo = function (grupo) {
+    _aplicarFiltroGrupoBase(grupo);
+    bnMoreBtn.classList.toggle("on", grupo === "comunicacion" || grupo === "administracion");
+  };
+})();
 
 function esc(s) {
   return String(s || "").replace(/[&<>"']/g, function (m) {

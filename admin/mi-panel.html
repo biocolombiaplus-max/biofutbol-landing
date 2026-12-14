@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>Mi panel | BioFutbol</title>
 <meta name="robots" content="noindex, nofollow">
@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="carnet.css">
 <style>
 body{background:radial-gradient(900px 480px at 50% -10%,rgba(24,168,58,.16),transparent 60%),var(--bg)}
-.wrap{max-width:640px;margin:0 auto;padding:18px 20px 60px}
+.wrap{max-width:640px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 20px 60px}
 .topbar-socio{display:flex;justify-content:flex-end;padding-bottom:6px}
 .topbar-socio a{color:var(--gray);font-size:.8rem;font-weight:700;display:inline-flex;align-items:center;gap:6px}
 .topbar-socio a:hover{color:var(--white)}
@@ -108,6 +108,36 @@ details.creco-detalle summary{cursor:pointer;font-size:.78rem;font-weight:700;co
 .mp-tab.on{color:#04220c;background:linear-gradient(135deg,var(--green-l),var(--green-d));border-color:transparent}
 .mp-tab .dot{position:absolute;top:6px;right:8px;width:8px;height:8px;border-radius:50%;background:var(--red);display:none}
 .mp-tab.alerta .dot{display:block}
+
+/* ── Navegación móvil tipo app: las mismas 3 pestañas (mismas clases,
+   mismo data-mptab, mismo JS de irAMpTab que ya existe) pero reestilizadas
+   como una barra fija abajo con ícono arriba y etiqueta debajo — el patrón
+   de cualquier app nativa de verdad, en vez de pestañas de panel web. ── */
+@media(max-width:760px){
+  .mp-tabs{
+    position:fixed;left:0;right:0;bottom:0;z-index:600;margin:0;gap:0;
+    background:rgba(255,255,255,.97);
+    -webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px);
+    border-top:1px solid var(--card-b);
+    box-shadow:0 -8px 24px rgba(11,22,38,.08);
+    padding:7px 6px max(10px, env(safe-area-inset-bottom));
+  }
+  .mp-tab{
+    flex-direction:column;gap:3px;background:transparent;border:none;border-radius:12px;
+    padding:6px 4px 5px;font-size:.64rem;-webkit-user-select:none;user-select:none;
+  }
+  .mp-tab i{font-size:1.15rem;opacity:.8}
+  .mp-tab.on{background:transparent;color:var(--green-d);box-shadow:none}
+  .mp-tab.on i{opacity:1}
+  .mp-tab:active{transform:scale(.93)}
+  .mp-tab .dot{top:4px;right:30%}
+  /* espacio para que la barra fija nunca tape el final del contenido */
+  .wrap{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+  /* el botón flotante de Bioagente (admin.css) quedaba tapado/encima de la
+     barra nueva — se sube por encima de ella. */
+  .bioagente-fab{bottom:calc(72px + env(safe-area-inset-bottom))}
+  .bioagente-panel{bottom:calc(144px + env(safe-area-inset-bottom))}
+}
 .mp-panel{display:none}
 .mp-panel.on{display:block}
 </style>
