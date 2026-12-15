@@ -1625,33 +1625,44 @@ fbq('track', 'PageView');
       </div>
       <div class="price-billing-toggle" id="priceBillingToggle">
         <button type="button" class="price-pill billing-opt on" data-billing="mensual">Mensual</button>
-        <button type="button" class="price-pill billing-opt" data-billing="anual"><i class="fa-solid fa-star"></i> Anual · Ahorra más</button>
+        <button type="button" class="price-pill billing-opt" data-billing="anual"><i class="fa-solid fa-star"></i> Anual · 2 meses gratis</button>
       </div>
     </div>
 
-    <div class="pricing-grid pricing-grid-3" id="priceCardsWrap"></div>
+    <div class="launch-banner reveal">
+      <i class="fa-solid fa-gift"></i>
+      <div>
+        <strong>Regalo de bienvenida en todos los planes</strong>
+        <span>Página web para tu club, implementación y capacitación 100% gratis — empieza a usar la app hoy mismo, sin pagar nada extra.</span>
+      </div>
+    </div>
+
+    <div class="pricing-grid" id="priceCardsWrap"></div>
     <p class="pricing-footnote" id="priceFootnote"></p>
   </div>
 </section>
 <script>
 (function () {
+  // Precios fijos por rango de deportistas (ya no por deportista individual)
+  // — el plan anual siempre equivale a 10 meses del mensual (2 meses de
+  // regalo), así que no hace falta guardar un % de ahorro por aparte.
   var PRECIOS = {
     CO: {
       nombre: 'Colombia', moneda: 'COP', simbolo: '$',
       mensual: {
-        implementacion: null,
         tiers: [
-          { nombre: 'Básico', rango: '1 a 200 deportistas', porDeportista: 2000, ejemploN: 100 },
-          { nombre: 'Intermedio', rango: '201 a 500 deportistas', porDeportista: 1500, ejemploN: 350 },
-          { nombre: 'Superior', rango: 'Más de 501 deportistas', porDeportista: 1000, ejemploN: 700 }
+          { nombre: 'Básico', rango: 'Hasta 100 deportistas', precio: 79000 },
+          { nombre: 'Esencial', rango: '101 a 200 deportistas', precio: 139000 },
+          { nombre: 'Avanzado', rango: '201 a 400 deportistas', precio: 180000 },
+          { nombre: 'Premium', rango: 'Más de 401 deportistas', precio: 240000 }
         ]
       },
       anual: {
-        implementacion: null,
         tiers: [
-          { nombre: 'Básico', rango: '1 a 200 deportistas', precio: 800000, ahorro: 83, ahorroNota: 'para clubes con cerca de 200 deportistas' },
-          { nombre: 'Intermedio', rango: '201 a 500 deportistas', precio: 1200000, ahorro: 86, ahorroNota: 'para clubes con cerca de 500 deportistas' },
-          { nombre: 'Superior', rango: 'Más de 501 deportistas', precio: 1500000, ahorro: 87, ahorroNota: 'para clubes con 1.000 deportistas o más' }
+          { nombre: 'Básico', rango: 'Hasta 100 deportistas', precio: 790000 },
+          { nombre: 'Esencial', rango: '101 a 200 deportistas', precio: 1390000 },
+          { nombre: 'Avanzado', rango: '201 a 400 deportistas', precio: 1800000 },
+          { nombre: 'Premium', rango: 'Más de 401 deportistas', precio: 2400000 }
         ]
       }
     },
@@ -1660,21 +1671,23 @@ fbq('track', 'PageView');
     MX: { nombre: 'México', moneda: 'USD', simbolo: '$' },
     OTRO: { nombre: 'tu país', moneda: 'USD', simbolo: '$' }
   };
-  // Venezuela, Ecuador, México y el resto de países comparten la misma estructura de precios en dólares.
+  // Venezuela, Ecuador, México y el resto de países comparten la misma
+  // estructura en dólares — equivalente de los precios en pesos
+  // colombianos, a una tasa de referencia de ~4.000 COP por USD.
   var INTL_MENSUAL = {
-    implementacion: 20,
     tiers: [
-      { nombre: 'Básico', rango: '1 a 200 deportistas', precio: 45 },
-      { nombre: 'Intermedio', rango: '201 a 500 deportistas', precio: 70 },
-      { nombre: 'Superior', rango: 'Más de 501 deportistas', precio: 99 }
+      { nombre: 'Básico', rango: 'Hasta 100 deportistas', precio: 20 },
+      { nombre: 'Esencial', rango: '101 a 200 deportistas', precio: 35 },
+      { nombre: 'Avanzado', rango: '201 a 400 deportistas', precio: 45 },
+      { nombre: 'Premium', rango: 'Más de 401 deportistas', precio: 60 }
     ]
   };
   var INTL_ANUAL = {
-    implementacion: 20,
     tiers: [
-      { nombre: 'Básico', rango: '1 a 200 deportistas', precio: 180, ahorro: 67 },
-      { nombre: 'Intermedio', rango: '201 a 500 deportistas', precio: 290, ahorro: 65 },
-      { nombre: 'Superior', rango: 'Más de 501 deportistas', precio: 380, ahorro: 68 }
+      { nombre: 'Básico', rango: 'Hasta 100 deportistas', precio: 200 },
+      { nombre: 'Esencial', rango: '101 a 200 deportistas', precio: 350 },
+      { nombre: 'Avanzado', rango: '201 a 400 deportistas', precio: 450 },
+      { nombre: 'Premium', rango: 'Más de 401 deportistas', precio: 600 }
     ]
   };
   ['VE', 'EC', 'MX', 'OTRO'].forEach(function (c) { PRECIOS[c].mensual = INTL_MENSUAL; PRECIOS[c].anual = INTL_ANUAL; });
@@ -1691,28 +1704,18 @@ fbq('track', 'PageView');
     var datos = PRECIOS[paisActual];
     var plan = datos[billingActual];
     var esCO = paisActual === 'CO';
+    var formatMoneda = esCO ? formatCOP : formatUSD;
     var wrap = document.getElementById('priceCardsWrap');
 
     wrap.innerHTML = plan.tiers.map(function (t, i) {
-      var cuerpoPrecio, ejemplo = '', ahorroHtml = '', implHtml = '';
-      if (esCO && billingActual === 'mensual') {
-        cuerpoPrecio = formatCOP(t.porDeportista) + ' <small>COP/deportista/mes</small>';
-        var totalEj = t.porDeportista * t.ejemploN;
-        ejemplo = '<div class="ejemplo-calc"><i class="fa-solid fa-calculator"></i> Ejemplo con ' + t.ejemploN + ' deportistas: <b>' + formatCOP(totalEj) + ' COP/mes</b></div>';
-      } else if (esCO && billingActual === 'anual') {
-        var mesEq = Math.round(t.precio / 12 / 1000) * 1000;
-        cuerpoPrecio = formatCOP(mesEq) + ' <small>COP/mes</small>';
-        ejemplo = '<div class="ejemplo-calc"><i class="fa-solid fa-calendar-check"></i> Pagas ' + formatCOP(t.precio) + ' COP una vez al año</div>';
-        ahorroHtml = '<div class="ahorro-badge"><i class="fa-solid fa-fire"></i> Ahorra hasta ' + t.ahorro + '% ' + (t.ahorroNota ? '(' + t.ahorroNota + ')' : '') + '</div>';
-      } else if (!esCO && billingActual === 'mensual') {
-        cuerpoPrecio = formatUSD(t.precio) + ' <small>/mes</small>';
-        implHtml = '<div class="impl-note"><i class="fa-solid fa-circle-info"></i> + $20 USD de implementación (pago único, primer mes)</div>';
+      var cuerpoPrecio, ejemplo = '', ahorroHtml = '';
+      if (billingActual === 'mensual') {
+        cuerpoPrecio = formatMoneda(t.precio) + ' <small>' + (esCO ? 'COP/mes' : '/mes') + '</small>';
       } else {
-        var mesEqUsd = Math.round(t.precio / 12);
-        cuerpoPrecio = formatUSD(mesEqUsd) + ' <small>/mes</small>';
-        ejemplo = '<div class="ejemplo-calc"><i class="fa-solid fa-calendar-check"></i> Pagas ' + formatUSD(t.precio) + ' una vez al año</div>';
-        ahorroHtml = '<div class="ahorro-badge"><i class="fa-solid fa-fire"></i> Ahorra ' + t.ahorro + '%</div>';
-        implHtml = '<div class="impl-note"><i class="fa-solid fa-circle-info"></i> + $20 USD de implementación (pago único)</div>';
+        var mesEq = esCO ? Math.round(t.precio / 12 / 1000) * 1000 : Math.round(t.precio / 12);
+        cuerpoPrecio = formatMoneda(mesEq) + ' <small>' + (esCO ? 'COP/mes' : '/mes') + '</small>';
+        ejemplo = '<div class="ejemplo-calc"><i class="fa-solid fa-calendar-check"></i> Pagas ' + formatMoneda(t.precio) + (esCO ? ' COP' : '') + ' una vez al año</div>';
+        ahorroHtml = '<div class="ahorro-badge"><i class="fa-solid fa-gift"></i> ¡2 meses gratis! Pagas 10, usas 12</div>';
       }
 
       var mensajeWsp = 'Hola, quiero el plan ' + t.nombre + ' (' + (billingActual === 'anual' ? 'anual' : 'mensual') + ') de BioFutbol para mi club en ' + datos.nombre + ' — ' + t.rango + '.';
@@ -1724,20 +1727,18 @@ fbq('track', 'PageView');
         '<span class="members"><i class="fa-solid fa-layer-group"></i> ' + t.nombre + '</span>' +
         '<div class="setup">' + t.rango + '</div>' +
         '<div class="price">' + cuerpoPrecio + '</div>' +
-        ahorroHtml + ejemplo + implHtml +
+        ahorroHtml + ejemplo +
         '<ul>' +
           '<li><i class="fa-solid fa-check"></i> App 100% personalizada</li>' +
           '<li><i class="fa-solid fa-check"></i> Matrículas y cobros 100% automáticos</li>' +
           '<li><i class="fa-solid fa-check"></i> Comunicación por WhatsApp</li>' +
-          '<li><i class="fa-solid fa-check"></i> Acceso inmediato al pagar</li>' +
+          '<li><i class="fa-solid fa-check"></i> Página web, implementación y capacitación gratis</li>' +
         '</ul>' +
         '<a href="' + waLink(mensajeWsp) + '" class="' + (i === 1 ? 'btn-primary' : 'btn-ghost') + '" target="_blank" rel="noopener">Elegir plan ' + t.nombre.toLowerCase() + '</a>' +
       '</div>';
     }).join('');
 
-    document.getElementById('priceFootnote').textContent = esCO
-      ? 'Los ahorros del plan anual se calculan comparando contra el plan mensual en el tope de cada rango — mientras más deportistas tengas dentro del rango, mayor el ahorro.'
-      : 'Los precios en dólares son un valor fijo por rango, sin importar el número exacto de deportistas dentro de ese rango.';
+    document.getElementById('priceFootnote').textContent = 'Los precios son un valor fijo según el rango de deportistas de tu club o escuela — sin cobros ocultos ni sorpresas por socio adicional dentro del mismo rango.';
   }
 
   document.querySelectorAll('#priceCountryPills .price-pill').forEach(function (btn) {
