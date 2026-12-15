@@ -621,6 +621,8 @@ nav.bg{background:rgba(255,255,255,.92);backdrop-filter:blur(12px);box-shadow:0 
 .plan ul{margin:18px 0 24px;flex:1}
 .plan li{display:flex;align-items:flex-start;gap:8px;font-size:.86rem;color:var(--white);margin-bottom:9px}
 .plan li i{color:var(--green-d);margin-top:3px}
+.plan li.li-regalo{font-weight:800;color:var(--gold-text)}
+.plan li.li-regalo i{color:var(--gold-text)}
 .plan .btn-ghost,.plan .btn-primary{justify-content:center;width:100%;font-size:.92rem;padding:13px 20px}
 .pricing-note{text-align:center;color:var(--gray);font-size:.88rem;margin-top:30px}
 .pricing-note a{color:var(--green-d);font-weight:700}
@@ -1633,7 +1635,7 @@ fbq('track', 'PageView');
       <i class="fa-solid fa-gift"></i>
       <div>
         <strong>Regalo de bienvenida en todos los planes</strong>
-        <span>Página web para tu club, implementación y capacitación 100% gratis — empieza a usar la app hoy mismo, sin pagar nada extra.</span>
+        <span>Implementación y capacitación 100% gratis — empieza a usar la app hoy mismo. En el plan Premium además te regalamos tu página web profesional; en los demás planes, la optimización de tu Instagram para atraer más deportistas.</span>
       </div>
     </div>
 
@@ -1722,6 +1724,15 @@ fbq('track', 'PageView');
       var rangoNums = t.rango.match(/\d+/g);
       var ghostNum = rangoNums ? rangoNums[rangoNums.length - 1] + '+' : '';
 
+      // El regalo "grande" (página web profesional) queda exclusivo del
+      // plan más alto, para que se sienta como un beneficio premium de
+      // verdad — a los demás planes se les regala, de entrada, la
+      // optimización de su Instagram para atraer más deportistas.
+      var esPlanTope = i === plan.tiers.length - 1;
+      var regaloHtml = esPlanTope
+        ? '<li class="li-regalo"><i class="fa-solid fa-gift"></i> Página web profesional de regalo</li>'
+        : '<li class="li-regalo"><i class="fa-solid fa-gift"></i> Optimización de Instagram gratis</li>';
+
       return '<div class="plan' + (i === 1 ? ' featured' : '') + '">' +
         (ghostNum ? '<div class="plan-ghost-wrap" aria-hidden="true"><span class="plan-ghost">' + ghostNum + '</span></div>' : '') +
         '<span class="members"><i class="fa-solid fa-layer-group"></i> ' + t.nombre + '</span>' +
@@ -1732,7 +1743,8 @@ fbq('track', 'PageView');
           '<li><i class="fa-solid fa-check"></i> App 100% personalizada</li>' +
           '<li><i class="fa-solid fa-check"></i> Matrículas y cobros 100% automáticos</li>' +
           '<li><i class="fa-solid fa-check"></i> Comunicación por WhatsApp</li>' +
-          '<li><i class="fa-solid fa-check"></i> Página web, implementación y capacitación gratis</li>' +
+          '<li><i class="fa-solid fa-check"></i> Implementación y capacitación gratis</li>' +
+          regaloHtml +
         '</ul>' +
         '<a href="' + waLink(mensajeWsp) + '" class="' + (i === 1 ? 'btn-primary' : 'btn-ghost') + '" target="_blank" rel="noopener">Elegir plan ' + t.nombre.toLowerCase() + '</a>' +
       '</div>';
