@@ -624,6 +624,12 @@ nav.bg{background:rgba(255,255,255,.92);backdrop-filter:blur(12px);box-shadow:0 
 .plan li.li-regalo{font-weight:800;color:var(--gold-text)}
 .plan li.li-regalo i{color:var(--gold-text)}
 .plan .btn-ghost,.plan .btn-primary{justify-content:center;width:100%;font-size:.92rem;padding:13px 20px}
+.btn-pay-epayco{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;font-size:.92rem;font-weight:800;padding:14px 20px;border-radius:var(--radius-sm,12px);border:none;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--navy,#0B1626) 0%,#1b2f4a 100%);box-shadow:0 10px 24px rgba(11,22,38,.28);transition:.2s;font-family:inherit}
+.btn-pay-epayco:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(11,22,38,.38)}
+.btn-pay-epayco i{color:var(--gold,#FFC933)}
+.btn-pay-secundario{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;font-size:.8rem;font-weight:700;color:var(--gray);padding:10px 12px;margin-top:8px;text-decoration:none;border-radius:999px;transition:.2s}
+.btn-pay-secundario:hover{color:var(--green-d)}
+.btn-pay-secundario i{color:#25D366}
 .pricing-note{text-align:center;color:var(--gray);font-size:.88rem;margin-top:30px}
 .pricing-note a{color:var(--green-d);font-weight:700}
 
@@ -1643,6 +1649,61 @@ fbq('track', 'PageView');
     <p class="pricing-footnote" id="priceFootnote"></p>
   </div>
 </section>
+<!-- ── Pasarela de pago ePayco (checkout clásico, 100% desde el navegador
+     — no requiere servidor propio). Reemplaza TU_PUBLIC_KEY_EPAYCO con la
+     llave pública real de tu cuenta (Dashboard de ePayco → Configuración →
+     Personalizaciones → Llaves → "PUBLIC_KEY"). NUNCA pongas aquí la
+     llave privada. ── -->
+<script src="https://checkout.epayco.co/checkout.js"></script>
+<script>
+var EPAYCO_PUBLIC_KEY = "TU_PUBLIC_KEY_EPAYCO";
+// Cambia a true solo mientras hagas pruebas — en true, ePayco no cobra de
+// verdad (modo sandbox). Debe quedar en false para cobrar en producción.
+var EPAYCO_MODO_PRUEBA = false;
+
+// Países en los que la cuenta de ePayco ya procesa pagos: Colombia en
+// pesos, y Venezuela/Ecuador/México en dólares. "Otro país" se queda solo
+// con el botón de WhatsApp hasta confirmar soporte.
+var EPAYCO_PAIS_CODIGO = { CO: "co", VE: "ve", EC: "ec", MX: "mx" };
+
+function pagarConEpayco(nombrePlan, monto, moneda, paisCodigo, periodo) {
+  if (EPAYCO_PUBLIC_KEY === "TU_PUBLIC_KEY_EPAYCO") {
+    alert("Falta configurar la llave pública de ePayco en index.html (EPAYCO_PUBLIC_KEY).");
+    return;
+  }
+  var handler = ePayco.checkout.configure({ key: EPAYCO_PUBLIC_KEY, test: EPAYCO_MODO_PRUEBA });
+  handler.open({
+    name: "Plan " + nombrePlan + " — BioFutbol",
+    description: "Suscripción " + periodo + " al plan " + nombrePlan + " de BioFutbol",
+    currency: moneda,
+    amount: String(monto),
+    tax_base: "0",
+    tax: "0",
+    tax_ico: "0",
+    country: paisCodigo,
+    lang: "es",
+    external: "false", // "false" = checkout embebido (Onpage), no saca al cliente de la página
+    response: location.origin + location.pathname + "?pago=exitoso#planes"
+  });
+}
+
+// Si el cliente vuelve de ePayco con el pago hecho, se le confirma con un
+// aviso visible en la propia sección de planes — la activación real del
+// club la sigue haciendo BioFutbol a mano desde el panel, como con
+// cualquier otro medio de pago.
+if (location.search.indexOf("pago=exitoso") !== -1) {
+  window.addEventListener("DOMContentLoaded", function () {
+    var aviso = document.createElement("div");
+    aviso.className = "launch-banner";
+    aviso.style.background = "linear-gradient(135deg,var(--green-l),var(--green-d))";
+    aviso.innerHTML = '<i class="fa-solid fa-circle-check" style="color:#fff"></i>' +
+      '<div><strong style="color:#fff">¡Pago recibido!</strong>' +
+      '<span style="color:#eafff1">En las próximas horas activamos tu club y te escribimos por WhatsApp con los datos de acceso.</span></div>';
+    var cardsWrap = document.getElementById('priceCardsWrap');
+    if (cardsWrap) cardsWrap.parentNode.insertBefore(aviso, cardsWrap);
+  });
+}
+</script>
 <script>
 (function () {
   // Precios fijos por rango de deportistas (ya no por deportista individual)
@@ -1724,6 +1785,13 @@ fbq('track', 'PageView');
       var rangoNums = t.rango.match(/\d+/g);
       var ghostNum = rangoNums ? rangoNums[rangoNums.length - 1] + '+' : '';
 
+      var paisEpayco = EPAYCO_PAIS_CODIGO[paisActual];
+      var monedaEpayco = esCO ? 'cop' : 'usd';
+      var botonPagoHtml = paisEpayco
+        ? '<button type="button" class="btn-pay-epayco" onclick="pagarConEpayco(\'' + t.nombre.replace(/'/g, '') + '\', ' + t.precio + ', \'' + monedaEpayco + '\', \'' + paisEpayco + '\', \'' + (billingActual === 'anual' ? 'anual' : 'mensual') + '\')"><i class="fa-solid fa-lock"></i> Pagar ahora y activar</button>' +
+          '<a href="' + waLink(mensajeWsp) + '" class="btn-pay-secundario" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> O pregunta por WhatsApp</a>'
+        : '<a href="' + waLink(mensajeWsp) + '" class="' + (i === 1 ? 'btn-primary' : 'btn-ghost') + '" target="_blank" rel="noopener">Elegir plan ' + t.nombre.toLowerCase() + '</a>';
+
       // El regalo "grande" (página web profesional) queda exclusivo del
       // plan más alto, para que se sienta como un beneficio premium de
       // verdad — a los demás planes se les regala, de entrada, la
@@ -1746,7 +1814,7 @@ fbq('track', 'PageView');
           '<li><i class="fa-solid fa-check"></i> Implementación y capacitación gratis</li>' +
           regaloHtml +
         '</ul>' +
-        '<a href="' + waLink(mensajeWsp) + '" class="' + (i === 1 ? 'btn-primary' : 'btn-ghost') + '" target="_blank" rel="noopener">Elegir plan ' + t.nombre.toLowerCase() + '</a>' +
+        botonPagoHtml +
       '</div>';
     }).join('');
 
