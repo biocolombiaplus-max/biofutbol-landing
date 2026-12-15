@@ -1833,18 +1833,18 @@ if (location.search.indexOf("pago=exitoso") !== -1) {
   // colombianos, a una tasa de referencia de ~4.000 COP por USD.
   var INTL_MENSUAL = {
     tiers: [
-      { nombre: 'Básico', rango: 'Hasta 100 deportistas', precio: 20 },
-      { nombre: 'Esencial', rango: '101 a 200 deportistas', precio: 35 },
-      { nombre: 'Avanzado', rango: '201 a 400 deportistas', precio: 45 },
-      { nombre: 'Premium', rango: 'Más de 401 deportistas', precio: 60 }
+      { nombre: 'Básico', rango: 'Hasta 100 deportistas', precio: 25 },
+      { nombre: 'Esencial', rango: '101 a 200 deportistas', precio: 45 },
+      { nombre: 'Avanzado', rango: '201 a 400 deportistas', precio: 60 },
+      { nombre: 'Premium', rango: 'Más de 401 deportistas', precio: 80 }
     ]
   };
   var INTL_ANUAL = {
     tiers: [
-      { nombre: 'Básico', rango: 'Hasta 100 deportistas', precio: 200 },
-      { nombre: 'Esencial', rango: '101 a 200 deportistas', precio: 350 },
-      { nombre: 'Avanzado', rango: '201 a 400 deportistas', precio: 450 },
-      { nombre: 'Premium', rango: 'Más de 401 deportistas', precio: 600 }
+      { nombre: 'Básico', rango: 'Hasta 100 deportistas', precio: 250 },
+      { nombre: 'Esencial', rango: '101 a 200 deportistas', precio: 450 },
+      { nombre: 'Avanzado', rango: '201 a 400 deportistas', precio: 600 },
+      { nombre: 'Premium', rango: 'Más de 401 deportistas', precio: 800 }
     ]
   };
   ['VE', 'EC', 'MX', 'OTRO'].forEach(function (c) { PRECIOS[c].mensual = INTL_MENSUAL; PRECIOS[c].anual = INTL_ANUAL; });
