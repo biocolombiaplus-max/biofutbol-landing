@@ -56,6 +56,11 @@ body{padding-top:env(safe-area-inset-top)}
     border-top:1px solid var(--card-b);
     box-shadow:0 -8px 24px rgba(11,22,38,.08);
     padding:6px 2px max(8px, env(safe-area-inset-bottom));
+    /* Fuerza su propia capa de composición: en Safari de iPhone, un
+       elemento fijo con backdrop-filter puede hacer que OTRO contenido de
+       la página (sin relación con este) se repinte mal o se vea superpuesto
+       al hacer scroll — esto evita ese bug sin cambiar nada visualmente. */
+    transform:translateZ(0);will-change:transform;
   }
   .bottom-nav .bn-item{
     flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
@@ -76,6 +81,7 @@ body{padding-top:env(safe-area-inset-top)}
     box-shadow:0 -14px 40px rgba(11,22,38,.25);
     padding:10px 14px max(16px, env(safe-area-inset-bottom));
     animation:bnSlideUp .22s cubic-bezier(.22,1,.36,1);
+    transform:translateZ(0);will-change:transform;
   }
   .bn-sheet.on{display:flex}
   .bn-sheet-handle{width:36px;height:4px;border-radius:999px;background:var(--card-b2);margin:2px auto 8px;flex:none}
@@ -407,7 +413,7 @@ body{padding-top:env(safe-area-inset-top)}
 <div class="container">
   <div class="topbar">
     <div class="club-hdr" id="clubHdr">
-      <img id="clubHdrLogo" src="" alt="" style="display:none">
+      <img id="clubHdrLogo" src="" alt="" style="display:none" onerror="this.style.display='none';document.getElementById('clubHdrLogoDefault').style.display=''">
       <svg id="clubHdrLogoDefault" class="logo-icon" viewBox="0 0 100 140" style="width:42px;height:52px;flex-shrink:0"><rect x="4" y="4" width="92" height="132" rx="24" fill="#0B1626" stroke="var(--green)" stroke-width="5"/><rect x="16" y="26" width="68" height="90" rx="6" fill="var(--green)"/><line x1="16" y1="71" x2="84" y2="71" stroke="#fff" stroke-width="2.4" opacity=".85"/><circle cx="50" cy="71" r="15" fill="none" stroke="#fff" stroke-width="2.4" opacity=".85"/></svg>
       <div>
         <div class="club-hdr-name" id="clubHdrNombre">Mi club</div>
@@ -477,7 +483,7 @@ body{padding-top:env(safe-area-inset-top)}
     <div class="tab-panel on" id="tab-inicio">
       <div class="hero-card">
         <div class="hero-top">
-          <img id="heroLogo" src="" alt="" style="display:none">
+          <img id="heroLogo" src="" alt="" style="display:none" onerror="this.style.display='none';document.getElementById('heroLogoDefault').style.display=''">
           <svg id="heroLogoDefault" viewBox="0 0 100 140" style="width:56px;height:68px;flex-shrink:0"><rect x="4" y="4" width="92" height="132" rx="24" fill="#0B1626" stroke="var(--green)" stroke-width="5"/><rect x="16" y="26" width="68" height="90" rx="6" fill="var(--green)"/><line x1="16" y1="71" x2="84" y2="71" stroke="#fff" stroke-width="2.4" opacity=".85"/><circle cx="50" cy="71" r="15" fill="none" stroke="#fff" stroke-width="2.4" opacity=".85"/></svg>
           <div>
             <div class="ht-name" id="heroNombre">Mi club</div>
@@ -501,18 +507,6 @@ body{padding-top:env(safe-area-inset-top)}
             </div>
             <div class="ch-stats" id="chStats"></div>
             <button type="button" class="ch-cta" data-goto="cobros"><i class="fa-brands fa-whatsapp"></i> Gestionar cobros ahora</button>
-          </div>
-          <div class="ch-phone-wrap">
-            <div class="ch-phone">
-              <div class="ch-phone-screen">
-                <div class="ch-wa-head">
-                  <div class="ch-wa-av">🤖</div>
-                  <div><div class="ch-wa-nm">Bioagente</div><div class="ch-wa-st" id="chWaStatus">en línea</div></div>
-                </div>
-                <div class="ch-wa-chat" id="chWaChat"></div>
-              </div>
-            </div>
-            <div class="ch-phone-badge"><i class="fa-solid fa-robot"></i> Cobrando en vivo</div>
           </div>
         </div>
       </div>
@@ -1615,7 +1609,6 @@ body{padding-top:env(safe-area-inset-top)}
 <script src="js/avatar.js"></script>
 <script src="js/audit.js"></script>
 <script src="js/pwa-icon.js"></script>
-<script src="js/cobros-demo-wa.js"></script>
 <script>
 window.BIOAGENTE_FAQ = [
   { q: "¿Cómo matriculo un nuevo socio?", a: "Ve a Socios → sección Matrículas y envía el link de matrícula por WhatsApp. El padre lo completa desde su celular y aparece directo en tu lista, sin que tengas que digitar nada." },

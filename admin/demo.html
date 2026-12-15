@@ -58,6 +58,11 @@ body{padding-top:env(safe-area-inset-top)}
     border-top:1px solid var(--card-b);
     box-shadow:0 -8px 24px rgba(11,22,38,.08);
     padding:6px 2px max(8px, env(safe-area-inset-bottom));
+    /* Fuerza su propia capa de composición: en Safari de iPhone, un
+       elemento fijo con backdrop-filter puede hacer que OTRO contenido de
+       la página (sin relación con este) se repinte mal o se vea superpuesto
+       al hacer scroll — esto evita ese bug sin cambiar nada visualmente. */
+    transform:translateZ(0);will-change:transform;
   }
   .bottom-nav .bn-item{
     flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
@@ -78,6 +83,7 @@ body{padding-top:env(safe-area-inset-top)}
     box-shadow:0 -14px 40px rgba(11,22,38,.25);
     padding:10px 14px max(16px, env(safe-area-inset-bottom));
     animation:bnSlideUp .22s cubic-bezier(.22,1,.36,1);
+    transform:translateZ(0);will-change:transform;
   }
   .bn-sheet.on{display:flex}
   .bn-sheet-handle{width:36px;height:4px;border-radius:999px;background:var(--card-b2);margin:2px auto 8px;flex:none}
