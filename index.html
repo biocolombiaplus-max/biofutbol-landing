@@ -633,6 +633,37 @@ nav.bg{background:rgba(255,255,255,.92);backdrop-filter:blur(12px);box-shadow:0 
 .pricing-note{text-align:center;color:var(--gray);font-size:.88rem;margin-top:30px}
 .pricing-note a{color:var(--green-d);font-weight:700}
 
+/* ── Franja "¿Para quién es BioFutbol?" ── */
+.audience{padding:30px 0 10px}
+.audience-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 18px}
+.audience-item{display:flex;align-items:center;gap:10px;font-weight:700;font-size:.86rem;color:var(--white);background:var(--card2);border:1px solid var(--card-b2);padding:11px 20px;border-radius:999px;transition:.2s}
+.audience-item:hover{border-color:var(--green);transform:translateY(-2px)}
+.audience-item i{color:var(--green-d);font-size:1.05em}
+
+/* ── Franja de garantía, justo antes de precios ── */
+.guarantee-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:40px}
+.guarantee-item{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:20px 14px;background:var(--card);border:1px solid var(--card-b);border-radius:14px}
+.guarantee-item i{font-size:1.4rem;color:var(--green-d)}
+.guarantee-item b{font-size:.88rem;color:var(--white)}
+.guarantee-item span{font-size:.76rem;color:var(--gray)}
+@media(max-width:860px){.guarantee-strip{grid-template-columns:repeat(2,1fr)}}
+
+/* ── Calculadora interactiva de tiempo ahorrado ── */
+.calc-box{background:linear-gradient(135deg,var(--navy),var(--navy2));border-radius:22px;padding:34px 30px;margin-bottom:48px;display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:center;color:#fff;box-shadow:0 20px 50px -14px rgba(11,22,38,.5)}
+.calc-box h3{color:#fff;font-size:1.3rem;margin-bottom:8px}
+.calc-box p{color:rgba(255,255,255,.72);font-size:.86rem;line-height:1.55;margin-bottom:18px}
+.calc-field{margin-bottom:16px}
+.calc-field label{display:flex;justify-content:space-between;font-size:.82rem;font-weight:700;color:rgba(255,255,255,.85);margin-bottom:8px}
+.calc-field label b{color:var(--gold)}
+.calc-field input[type=range]{width:100%;accent-color:var(--gold)}
+.calc-note{font-size:.7rem;color:rgba(255,255,255,.5);margin-top:14px;line-height:1.5}
+.calc-result{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:26px 22px;text-align:center}
+.calc-result .calc-num{font-family:var(--font-display);font-size:clamp(2.1rem,4.5vw,2.8rem);font-weight:700;color:var(--gold);line-height:1.05}
+.calc-result .calc-lbl{font-size:.82rem;color:rgba(255,255,255,.75);margin-top:6px}
+.calc-result .calc-sub{margin-top:18px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14);font-size:.78rem;color:rgba(255,255,255,.65)}
+.calc-result .calc-sub b{color:#fff}
+@media(max-width:860px){.calc-box{grid-template-columns:1fr}}
+
 .planes-intl{background:var(--bg2)}
 .launch-banner{display:flex;align-items:center;gap:16px;background:linear-gradient(135deg,var(--gold),#ff9d1f);border:none;border-radius:18px;padding:22px 26px;margin-bottom:32px;box-shadow:0 14px 34px -6px rgba(255,180,0,.4)}
 .launch-banner i{font-size:1.5rem;color:#241800;flex:none}
@@ -878,7 +909,7 @@ fbq('track', 'PageView');
   <div class="ribbon br"><i><span></span><span></span><span></span></i></div>
   <div class="container hero-grid">
     <div>
-      <a href="#planes" class="urgency-badge"><i class="fa-solid fa-fire"></i> Plan anual con hasta 87% de ahorro — ¡Mira tu precio!</a>
+      <a href="#planes" class="urgency-badge"><i class="fa-solid fa-fire"></i> Plan anual: paga 10 meses, usa 12 — ¡Mira tu precio!</a>
       <span class="pro-badge"><i class="fa-solid fa-crown"></i> APP 100% PRO &amp; PREMIUM</span>
       <h1>Gestiona tu <span class="accent">club o escuela de fútbol</span> con Inteligencia Artificial y <span class="price">cobros 100% automáticos</span></h1>
       <p class="lead">La app 100% personalizada a las características de tu club<span class="lead-extra">: socios, cobros, fixture con IA, resultados en vivo y reportes mensuales, todo desde el celular</span>. Accede de inmediato al confirmar tu pago.</p>
@@ -995,6 +1026,18 @@ fbq('track', 'PageView');
 })();
 </script>
 
+<!-- ── ¿PARA QUIÉN ES BIOFUTBOL? ── -->
+<section class="audience">
+  <div class="container">
+    <div class="audience-grid reveal">
+      <div class="audience-item"><i class="fa-solid fa-futbol"></i> Escuelas formativas</div>
+      <div class="audience-item"><i class="fa-solid fa-shield-halved"></i> Clubes amateur y profesionales</div>
+      <div class="audience-item"><i class="fa-solid fa-trophy"></i> Ligas y torneos</div>
+      <div class="audience-item"><i class="fa-solid fa-building-flag"></i> Academias con varias sedes</div>
+    </div>
+  </div>
+</section>
+
 <div class="accent-divider"></div>
 
 <!-- ── STAT STRIP ── -->
@@ -1002,7 +1045,7 @@ fbq('track', 'PageView');
   <div class="container stat-grid">
     <div><div class="num">Inmediato</div><div class="lbl">Accedes apenas confirmas tu pago</div></div>
     <div><div class="num">100%</div><div class="lbl">Personalizada para tu club</div></div>
-    <div><div class="num">87%</div><div class="lbl">Ahorro máximo con el plan anual</div></div>
+    <div><div class="num">2 meses</div><div class="lbl">Gratis pagando el plan anual</div></div>
     <div><div class="num">24/7</div><div class="lbl">Disponible desde el celular</div></div>
   </div>
 </div>
@@ -1623,6 +1666,13 @@ fbq('track', 'PageView');
       <p>Elige tu país y cómo prefieres pagar — el precio se ajusta solo.</p>
     </div>
 
+    <div class="guarantee-strip reveal">
+      <div class="guarantee-item"><i class="fa-solid fa-ban"></i><b>Sin contrato de permanencia</b><span>Cancelas cuando quieras, sin letra pequeña</span></div>
+      <div class="guarantee-item"><i class="fa-solid fa-bolt"></i><b>Activación el mismo día</b><span>Empiezas a usar tu app apenas confirmas el pago</span></div>
+      <div class="guarantee-item"><i class="fa-solid fa-user-tie"></i><b>Soporte humano real</b><span>Te acompañamos por WhatsApp, no un bot genérico</span></div>
+      <div class="guarantee-item"><i class="fa-solid fa-lock"></i><b>Pago seguro</b><span>Pasarela certificada ePayco o transferencia directa</span></div>
+    </div>
+
     <div class="price-switch-row reveal">
       <div class="price-country-pills" id="priceCountryPills">
         <button type="button" class="price-pill on" data-pais="CO"><span class="flag-ic">🇨🇴</span> Colombia</button>
@@ -1644,6 +1694,50 @@ fbq('track', 'PageView');
         <span>Implementación y capacitación 100% gratis — empieza a usar la app hoy mismo. En el plan Premium además te regalamos tu página web profesional; en los demás planes, la optimización de tu Instagram para atraer más deportistas.</span>
       </div>
     </div>
+
+    <div class="calc-box reveal">
+      <div>
+        <h3><i class="fa-solid fa-calculator"></i> ¿Cuánto tiempo pierdes cobrando a mano?</h3>
+        <p>Mueve el control según tu club y mira cuánto tiempo te devuelve BioFutbol al mes, automatizando el cobro y los recordatorios por WhatsApp.</p>
+        <div class="calc-field">
+          <label>Número de deportistas o socios <b id="calcSociosVal">120</b></label>
+          <input type="range" id="calcSocios" min="20" max="500" step="10" value="120">
+        </div>
+        <div class="calc-field">
+          <label>Minutos que gastas al mes por socio cobrando y recordando <b id="calcMinVal">8</b></label>
+          <input type="range" id="calcMinutos" min="2" max="20" step="1" value="8">
+        </div>
+        <div class="calc-note"><i class="fa-solid fa-circle-info"></i> Cálculo estimado y editable, pensado para que veas el orden de magnitud del tiempo administrativo que te ahorras — no es una cifra garantizada.</div>
+      </div>
+      <div class="calc-result">
+        <div class="calc-num" id="calcHoras">16 horas</div>
+        <div class="calc-lbl">que te ahorrarías cada mes con los cobros automáticos</div>
+        <div class="calc-sub">Eso equivale a <b id="calcDias">2 días</b> completos de trabajo que recuperas para entrenar, reclutar o hacer crecer tu club.</div>
+      </div>
+    </div>
+    <script>
+    (function () {
+      var elSocios = document.getElementById('calcSocios');
+      var elMinutos = document.getElementById('calcMinutos');
+      if (!elSocios || !elMinutos) return;
+      var elSociosVal = document.getElementById('calcSociosVal');
+      var elMinVal = document.getElementById('calcMinVal');
+      var elHoras = document.getElementById('calcHoras');
+      var elDias = document.getElementById('calcDias');
+      function recalcular() {
+        var socios = parseInt(elSocios.value, 10);
+        var minutos = parseInt(elMinutos.value, 10);
+        elSociosVal.textContent = socios;
+        elMinVal.textContent = minutos;
+        var horasMes = Math.round((socios * minutos) / 60);
+        elHoras.textContent = horasMes.toLocaleString('es-CO') + ' horas';
+        elDias.textContent = Math.max(1, Math.round(horasMes / 8)) + ' días';
+      }
+      elSocios.addEventListener('input', recalcular);
+      elMinutos.addEventListener('input', recalcular);
+      recalcular();
+    })();
+    </script>
 
     <div class="pricing-grid" id="priceCardsWrap"></div>
     <p class="pricing-footnote" id="priceFootnote"></p>
