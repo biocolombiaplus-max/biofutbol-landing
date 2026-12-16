@@ -90,8 +90,8 @@
   <div class="auth-card" id="successCard" style="display:none;text-align:center">
     <div style="font-size:2.6rem;color:var(--green-d);margin-bottom:14px"><i class="fa-solid fa-circle-check"></i></div>
     <h2 style="font-size:1.15rem;margin-bottom:10px">¡Registro recibido!</h2>
-    <p style="color:var(--gray);font-size:.9rem;margin-bottom:20px">Ya tenemos los datos de tu club. Nuestro equipo se pondrá en contacto muy pronto para coordinar la entrega de tu app.</p>
-    <a href="https://wa.me/573505457420" target="_blank" rel="noopener" class="btn btn-primary btn-block"><i class="fa-brands fa-whatsapp"></i> Escribirnos por WhatsApp</a>
+    <p style="color:var(--gray);font-size:.9rem;margin-bottom:20px">Ya tenemos los datos de tu club. Te abrimos WhatsApp para confirmar tu registro — si no se abrió solo, toca el botón.</p>
+    <a href="https://wa.me/573505457420" target="_blank" rel="noopener" class="btn btn-primary btn-block" id="successWaBtn"><i class="fa-brands fa-whatsapp"></i> Confirmar por WhatsApp</a>
   </div>
 </div>
 
@@ -199,6 +199,31 @@ document.getElementById("regForm").addEventListener("submit", function (e) {
   db.collection("clientes").add(data).then(function () {
     document.getElementById("formCard").style.display = "none";
     document.getElementById("successCard").style.display = "block";
+
+    // Avisamos a nuestro WhatsApp de inmediato, con los datos clave del
+    // club que se acaba de registrar, para no tener que ir a buscarlo a
+    // Firestore — se intenta abrir solo, y además queda en el botón del
+    // mensaje de éxito por si el navegador bloquea la ventana automática.
+    var planCatalogo = catalogoPlanes(data.clubPais);
+    var planInfo = planCatalogo && planCatalogo[data.plan];
+    var planTexto = planInfo ? planInfo.label : data.plan;
+    var lineas = [
+      '🟢 *¡Nuevo club registrado en BioFutbol!*',
+      '',
+      '🏟️ Club: *' + data.clubNombre + '*',
+      '📍 ' + data.clubCiudad + ', ' + data.clubPais,
+      '👤 Representante: ' + data.repNombre + ' (' + data.repTelefono + ')',
+      '✉️ ' + data.repEmail,
+      '📦 Plan: ' + planTexto,
+      '👥 Socios/deportistas: ' + data.numSocios
+    ];
+    if (data.necesitaLogo) lineas.push('🎨 Necesita logo profesional');
+    if (data.notas) lineas.push('📝 Notas: ' + data.notas);
+    lineas.push('', 'Listo para activar ✅');
+    var waTexto = encodeURIComponent(lineas.join('\n'));
+    var waLink = 'https://wa.me/573505457420?text=' + waTexto;
+    document.getElementById('successWaBtn').href = waLink;
+    window.open(waLink, '_blank');
   }).catch(function (err) {
     errorBox.textContent = "No se pudo enviar el registro: " + err.message;
     errorBox.style.display = "block";
