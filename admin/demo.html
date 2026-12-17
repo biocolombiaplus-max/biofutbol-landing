@@ -250,7 +250,7 @@ body{padding-top:env(safe-area-inset-top)}
 /* ── Inicio: hero + accesos rápidos ── */
 .hero-card{border-radius:20px;padding:26px 22px;position:relative;overflow:hidden;margin-top:24px;background:radial-gradient(760px 320px at 15% -20%,color-mix(in srgb,var(--green) 30%,transparent),transparent 60%),var(--card)}
 .hero-top{display:flex;align-items:center;gap:14px;position:relative;z-index:1}
-.hero-top img{width:56px;height:56px;border-radius:14px;object-fit:contain;background:var(--card2);flex-shrink:0;box-shadow:0 8px 20px rgba(11,22,38,.18)}
+.hero-top img{width:58px;height:58px;border-radius:50%;border:3px solid var(--gold);object-fit:contain;background:var(--card2);flex-shrink:0;box-shadow:0 8px 20px rgba(11,22,38,.18),0 0 0 4px rgba(255,201,51,.14)}
 .hero-top .ht-name{font-size:1.15rem;font-weight:900}
 .hero-top .ht-sub{font-size:.74rem;color:var(--gray);font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-top:2px}
 .hero-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;position:relative;z-index:1}
@@ -536,8 +536,10 @@ body{padding-top:env(safe-area-inset-top)}
     <div class="tab-panel on" id="tab-inicio">
       <div class="hero-card">
         <div class="hero-top">
-          <img id="heroLogo" src="" alt="" style="display:none">
-          <svg id="heroLogoDefault" viewBox="0 0 100 140" style="width:56px;height:68px;flex-shrink:0"><rect x="4" y="4" width="92" height="132" rx="24" fill="#0B1626" stroke="var(--green)" stroke-width="5"/><rect x="16" y="26" width="68" height="90" rx="6" fill="var(--green)"/><line x1="16" y1="71" x2="84" y2="71" stroke="#fff" stroke-width="2.4" opacity=".85"/><circle cx="50" cy="71" r="15" fill="none" stroke="#fff" stroke-width="2.4" opacity=".85"/></svg>
+          <img id="heroLogo" src="" alt="" style="display:none" onerror="this.style.display='none';document.getElementById('heroLogoDefault').style.display='flex'">
+          <div id="heroLogoDefault" style="width:58px;height:58px;border-radius:50%;border:3px solid var(--gold);background:var(--card2);box-shadow:0 8px 20px rgba(11,22,38,.18),0 0 0 4px rgba(255,201,51,.14);flex-shrink:0;display:flex;align-items:center;justify-content:center">
+            <svg viewBox="0 0 100 140" style="width:34px;height:47.6px"><rect x="4" y="4" width="92" height="132" rx="24" fill="#0B1626" stroke="var(--green)" stroke-width="5"/><rect x="16" y="26" width="68" height="90" rx="6" fill="var(--green)"/><line x1="16" y1="71" x2="84" y2="71" stroke="#fff" stroke-width="2.4" opacity=".85"/><circle cx="50" cy="71" r="15" fill="none" stroke="#fff" stroke-width="2.4" opacity=".85"/></svg>
+          </div>
           <div>
             <div class="ht-name" id="heroNombre">Mi club</div>
             <div class="ht-sub">Panel de gestión · BioFutbol</div>
