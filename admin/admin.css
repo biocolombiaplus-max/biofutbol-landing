@@ -149,10 +149,11 @@ tbody tr:hover{background:rgba(24,168,58,.05);background:color-mix(in srgb,var(-
 @keyframes toastIn{from{opacity:0;transform:translateX(-50%) translateY(-14px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
 
 .plan-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:16px}
-.plan-opt{position:relative;border:1.5px solid var(--card-b2);background:var(--card2);border-radius:12px;padding:14px;cursor:pointer;transition:.2s}
+.plan-opt{position:relative;border:1.5px solid var(--card-b2);background:#fff;border-radius:12px;padding:14px;cursor:pointer;transition:.2s}
 .plan-opt:hover{border-color:var(--green)}
 .plan-opt input{position:absolute;opacity:0;pointer-events:none}
-.plan-opt.on{border-color:var(--green);background:rgba(24,168,58,.08);box-shadow:0 0 0 1px var(--green)}
+.plan-opt.on{border-color:var(--green);background:linear-gradient(135deg,rgba(24,168,58,.14),rgba(24,168,58,.05));box-shadow:0 0 0 2px var(--green),0 8px 20px rgba(24,168,58,.18)}
+.plan-opt.on::after{content:"\f00c";font-family:"Font Awesome 6 Free";font-weight:900;position:absolute;top:10px;right:10px;width:20px;height:20px;border-radius:50%;background:var(--green-d);color:#fff;font-size:.6rem;display:flex;align-items:center;justify-content:center}
 .plan-opt .pn{font-weight:800;font-size:.86rem}
 .plan-opt .pv{font-size:.78rem;color:var(--green-d);font-weight:700;margin-top:4px}
 .plan-opt .ps{font-size:.7rem;color:var(--gray);margin-top:2px}
