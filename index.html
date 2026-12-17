@@ -164,6 +164,7 @@ nav:not(.bg) .btn-demo{color:#fff}
 @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
 
 .hero-visual{position:relative;display:flex;justify-content:center;padding:0 44px}
+.hero.has-photo .hero-visual::before{display:none}
 .hero-visual::before{content:"";position:absolute;inset:-30px -6% auto -6%;height:88%;z-index:-1;opacity:.6;border-radius:40%;filter:blur(1px);
   background:repeating-linear-gradient(124deg,rgba(24,168,58,.14) 0 12px,transparent 12px 26px),
     radial-gradient(60% 55% at 60% 12%,rgba(255,201,51,.16),transparent 70%)}
