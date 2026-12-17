@@ -304,6 +304,21 @@ body{padding-top:env(safe-area-inset-top)}
 .next-training-card .nt-body{font-size:.92rem;font-weight:800}
 .next-training-card .nt-sub{font-size:.78rem;color:var(--gray);margin-top:2px}
 
+/* ── "Más para ti": agrupa en un acordeón cerrado por defecto las
+   tarjetas secundarias (referidos, cumpleaños, resumen del plan) para
+   que la primera pantalla de Inicio no se sienta larga — nada se
+   pierde, solo queda a un toque de distancia en vez de siempre visible. ── */
+.more-foryou{margin-top:18px;border:1px solid var(--card-b2);border-radius:16px;background:var(--card2);overflow:hidden}
+.more-foryou summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:14px 16px;font-weight:800;font-size:.88rem;color:var(--white)}
+.more-foryou summary::-webkit-details-marker{display:none}
+.more-foryou summary i:first-child{color:var(--gold-text)}
+.more-foryou summary .chev{margin-left:auto;transition:transform .2s;color:var(--gray-d);font-size:.8rem}
+.more-foryou[open] summary .chev{transform:rotate(180deg)}
+.more-foryou[open] summary{border-bottom:1px solid var(--card-b2)}
+.more-foryou-body{padding:16px}
+.more-foryou-body .refer-banner{margin-top:0;margin-bottom:14px}
+.more-foryou-body .cumple-card{margin-bottom:14px}
+
 /* ── Centro de cobros: la tarjeta más visible al entrar — lo que más
    le quita tiempo y plata a un club si no se gestiona bien. ── */
 .cobros-hero-card{position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(255,201,51,.14),rgba(24,168,58,.06));border:1px solid rgba(255,201,51,.35);border-radius:18px;padding:18px;margin-top:18px;animation:chGlow 2.8s ease-in-out infinite}
@@ -515,19 +530,35 @@ body{padding-top:env(safe-area-inset-top)}
         </div>
       </div>
 
-      <div class="refer-banner" id="referBanner">
-        <button type="button" class="refer-banner-close" id="referBannerClose" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
-        <div class="refer-banner-top">
-          <div class="refer-banner-ico"><i class="fa-solid fa-gift"></i></div>
-          <div style="flex:1;min-width:0">
-            <span class="refer-banner-tag"><i class="fa-solid fa-circle"></i> Programa de referidos</span>
-            <div class="refer-banner-title">Recomienda BioFutbol a otro club o escuela y gana <b>10% de descuento</b></div>
-            <div class="refer-banner-sub">Comparte tu experiencia con otro director técnico o dueño de escuela. Si se une a BioFutbol, tu mensualidad baja automáticamente mientras el club referido siga activo.</div>
+      <details class="more-foryou">
+        <summary><i class="fa-solid fa-sparkles"></i> Más para ti <i class="fa-solid fa-chevron-down chev"></i></summary>
+        <div class="more-foryou-body">
+          <div class="refer-banner" id="referBanner">
+            <button type="button" class="refer-banner-close" id="referBannerClose" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
+            <div class="refer-banner-top">
+              <div class="refer-banner-ico"><i class="fa-solid fa-gift"></i></div>
+              <div style="flex:1;min-width:0">
+                <span class="refer-banner-tag"><i class="fa-solid fa-circle"></i> Programa de referidos</span>
+                <div class="refer-banner-title">Recomienda BioFutbol a otro club o escuela y gana <b>10% de descuento</b></div>
+                <div class="refer-banner-sub">Comparte tu experiencia con otro director técnico o dueño de escuela. Si se une a BioFutbol, tu mensualidad baja automáticamente mientras el club referido siga activo.</div>
+              </div>
+            </div>
+            <button type="button" class="refer-banner-cta" id="btnReferirWhatsapp"><i class="fa-brands fa-whatsapp"></i> Recomendar por WhatsApp</button>
+            <div class="refer-banner-note"><i class="fa-solid fa-circle-info"></i> Tu amigo escribe directo a nuestro WhatsApp y queda registrado como referido tuyo.</div>
+          </div>
+
+          <div class="card cumple-card" id="cumpleanosCard" style="display:none;margin-bottom:18px">
+            <h3><i class="fa-solid fa-cake-candles"></i> ¡Hoy cumplen años! 🎉</h3>
+            <p style="font-size:.78rem;color:var(--gray);margin-bottom:14px">Felicítalos por WhatsApp y sorpréndelos con una imagen de cumpleaños hecha en segundos.</p>
+            <div id="cumpleanosLista"></div>
+          </div>
+
+          <div class="card plan-pautado-card" id="planPautadoCard" style="display:none">
+            <h3><i class="fa-solid fa-chart-line"></i> Tu plan BioFutbol</h3>
+            <div id="planPautadoBody"></div>
           </div>
         </div>
-        <button type="button" class="refer-banner-cta" id="btnReferirWhatsapp"><i class="fa-brands fa-whatsapp"></i> Recomendar por WhatsApp</button>
-        <div class="refer-banner-note"><i class="fa-solid fa-circle-info"></i> Tu amigo escribe directo a nuestro WhatsApp y queda registrado como referido tuyo.</div>
-      </div>
+      </details>
 
       <div class="next-training-card" id="nextTrainingCard" style="display:none">
         <div class="nt-ico"><i class="fa-solid fa-stopwatch"></i></div>
@@ -537,17 +568,6 @@ body{padding-top:env(safe-area-inset-top)}
           <div class="nt-sub" id="ntSub">—</div>
         </div>
         <button type="button" class="btn btn-primary btn-sm" id="btnAsistenciaRapida" style="flex-shrink:0"><i class="fa-solid fa-clipboard-check"></i> Asistencia</button>
-      </div>
-
-      <div class="card cumple-card" id="cumpleanosCard" style="display:none;margin-bottom:18px">
-        <h3><i class="fa-solid fa-cake-candles"></i> ¡Hoy cumplen años! 🎉</h3>
-        <p style="font-size:.78rem;color:var(--gray);margin-bottom:14px">Felicítalos por WhatsApp y sorpréndelos con una imagen de cumpleaños hecha en segundos.</p>
-        <div id="cumpleanosLista"></div>
-      </div>
-
-      <div class="card plan-pautado-card" id="planPautadoCard" style="display:none">
-        <h3><i class="fa-solid fa-chart-line"></i> Tu plan BioFutbol</h3>
-        <div id="planPautadoBody"></div>
       </div>
 
       <div class="next-training-card" id="nextMatchCard" style="display:none">
