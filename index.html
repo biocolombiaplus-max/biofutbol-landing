@@ -80,7 +80,7 @@ b,strong{color:var(--green-d)}
 .ribbon.br{bottom:0;right:0;transform:rotate(180deg)}
 .ribbon i{position:absolute;top:-85px;left:-85px;width:240px;height:70px;transform:rotate(-45deg);display:flex}
 .ribbon i span{flex:1;height:100%}
-.ribbon i span:nth-child(1){background:var(--navy)}
+.ribbon i span:nth-child(1){background:var(--gold)}
 .ribbon i span:nth-child(2){background:#fff;flex:.14}
 .ribbon i span:nth-child(3){background:var(--green)}
 
@@ -92,6 +92,11 @@ nav.bg{background:rgba(255,255,255,.92);backdrop-filter:blur(12px);box-shadow:0 
 .logo .bio{color:var(--green-d)}
 .logo .fut{color:var(--white)}
 .logo-icon{width:36px;height:44px;flex:none}
+nav:not(.bg) .logo .bio{color:var(--green-l)}
+nav:not(.bg) .logo .fut{color:#fff}
+nav:not(.bg) .btn-login{color:#fff;border-color:rgba(255,255,255,.35)}
+nav:not(.bg) .btn-login:hover{border-color:var(--green-l);color:var(--green-l);background:rgba(255,255,255,.12)}
+nav:not(.bg) .btn-demo{color:#fff}
 .nav-cta{display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--green-l),var(--green-d));color:#fff;padding:12px 24px;border-radius:999px;font-weight:700;font-size:.92rem;box-shadow:var(--cta-shadow);transition:.25s}
 .nav-cta:hover{transform:translateY(-2px) scale(1.03);box-shadow:var(--cta-shadow-lg)}
 .nav-cta i{animation:wiggle 2.2s infinite}
@@ -101,28 +106,29 @@ nav.bg{background:rgba(255,255,255,.92);backdrop-filter:blur(12px);box-shadow:0 
 .btn-demo:hover{background:rgba(255,201,51,.22);transform:translateY(-2px);box-shadow:0 8px 22px rgba(255,201,51,.35)}
 .btn-demo .play-dot{width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#c98a12);display:flex;align-items:center;justify-content:center;font-size:.6rem;flex:none;animation:demo-pulse 2s infinite;color:#241800}
 @keyframes demo-pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,201,51,.55)}70%{box-shadow:0 0 0 9px rgba(255,201,51,0)}}
-.hero-demo{font-size:.92rem;padding:13px 22px 13px 11px;gap:11px;background:rgba(255,201,51,.08);align-self:center}
+.hero-demo{font-size:.92rem;padding:13px 22px 13px 11px;gap:11px;background:rgba(255,201,51,.08);align-self:center;color:#fff}
 .hero-demo .play-dot{width:28px;height:28px;font-size:.72rem}
-.hero-demo small{display:block;font-size:.7rem;font-weight:600;opacity:.8;letter-spacing:.02em;color:var(--gray)}
+.hero-demo small{display:block;font-size:.7rem;font-weight:600;opacity:.8;letter-spacing:.02em;color:rgba(255,255,255,.75)}
 @media(max-width:560px){
   .hero-demo{width:100%;justify-content:center;padding:18px 24px;border-width:2px}
 }
 
 /* ── HERO ── */
 .hero{padding:168px 0 100px;position:relative;overflow:hidden;background:
-  radial-gradient(1200px 560px at 88% -8%,rgba(24,168,58,.14),transparent 60%),
-  radial-gradient(800px 460px at -4% 100%,rgba(24,168,58,.08),transparent 60%),
-  repeating-linear-gradient(0deg,rgba(11,22,38,.025) 0 1px,transparent 1px 68px),
-  repeating-linear-gradient(90deg,rgba(11,22,38,.025) 0 1px,transparent 1px 68px),
-  var(--bg);
-  border-bottom:1px solid var(--card-b)
+  radial-gradient(1100px 540px at 88% -10%,rgba(24,168,58,.3),transparent 62%),
+  radial-gradient(760px 420px at -6% 104%,rgba(255,201,51,.16),transparent 60%),
+  repeating-linear-gradient(124deg,rgba(255,255,255,.045) 0 2px,transparent 2px 46px),
+  repeating-linear-gradient(124deg,rgba(24,168,58,.22) 0 9px,transparent 9px 230px),
+  linear-gradient(160deg,#0e1c2e 0%,var(--navy) 55%,var(--navy2) 100%)
 }
 .hero::before{content:"";position:absolute;inset:0;z-index:0;opacity:0;transition:opacity 1s ease;
   background-image:linear-gradient(180deg,rgba(7,11,16,.6),rgba(7,11,16,.9)),var(--bg-photo,none);
   background-size:cover;background-position:center}
 .hero.has-photo::before{opacity:1}
-.hero.has-photo h1,.hero.has-photo p.lead,.hero.has-photo .hero-badge,.hero.has-photo .scroll-cue{color:#fff}
-.hero.has-photo .hero-badge i,.hero.has-photo .scroll-cue i{color:var(--green-l)}
+.hero h1,.hero p.lead,.hero .hero-badge,.hero .scroll-cue{color:#fff}
+.hero .hero-badge i{color:var(--green-l)}
+.hero .scroll-cue{color:rgba(255,255,255,.55)}
+.hero .scroll-cue i{color:var(--green-l)}
 .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
 .hero .pro-badge{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--gold),#ff9d1f);color:#241800;font-weight:900;font-size:.72rem;letter-spacing:.08em;padding:6px 14px;border-radius:999px;margin-bottom:16px;box-shadow:0 8px 20px rgba(255,180,0,.35)}
 .urgency-badge{display:inline-flex;align-items:center;flex-wrap:wrap;justify-content:center;max-width:100%;gap:8px;background:linear-gradient(135deg,var(--navy),#123a22 120%);color:var(--gold);border:1px solid rgba(255,201,51,.4);font-weight:800;font-size:.72rem;letter-spacing:.03em;padding:7px 16px;border-radius:999px;margin-bottom:14px;box-shadow:0 8px 22px rgba(11,22,38,.35);transition:.25s;animation:pulse-urgency 2.6s infinite}
@@ -130,11 +136,9 @@ nav.bg{background:rgba(255,255,255,.92);backdrop-filter:blur(12px);box-shadow:0 
 .urgency-badge:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(11,22,38,.45)}
 @keyframes pulse-urgency{0%,100%{box-shadow:0 8px 22px rgba(11,22,38,.35)}50%{box-shadow:0 10px 26px rgba(255,201,51,.32)}}
 .hero h1{font-size:clamp(2.2rem,4.6vw,3.7rem);margin:12px 0 20px;letter-spacing:0}
-.hero h1 .accent{color:var(--green-d);position:relative}
-.hero.has-photo h1 .accent{color:var(--green-l)}
-.hero.has-photo h1 .price{color:var(--gold)}
-.hero h1 .price{color:var(--gold-text)}
-.hero p.lead{color:var(--gray);font-size:1.16rem;max-width:540px;margin-bottom:30px}
+.hero h1 .accent{color:var(--green-l);position:relative}
+.hero h1 .price{color:var(--gold)}
+.hero p.lead{color:rgba(255,255,255,.8);font-size:1.16rem;max-width:540px;margin-bottom:30px}
 .hero-actions{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:30px}
 
 .btn-mega{position:relative;display:inline-flex;align-items:center;gap:14px;background:linear-gradient(135deg,var(--green-l),var(--green-d));color:#fff;padding:22px 40px;border-radius:18px;font-weight:800;font-size:1.18rem;box-shadow:var(--cta-shadow);border:none;cursor:pointer;overflow:hidden;animation:mega-pulse 2.6s infinite;transition:transform .2s}
@@ -957,6 +961,8 @@ fbq('track', 'PageView');
   </div>
   <div class="scroll-cue"><span>Descubre más</span><i class="fa-solid fa-chevron-down"></i></div>
 </header>
+
+<div class="accent-divider"></div>
 
 <script>
 (function () {
