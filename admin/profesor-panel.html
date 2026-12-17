@@ -23,7 +23,11 @@ body{background:radial-gradient(900px 480px at 50% -10%,rgba(24,168,58,.16),tran
 .topbar-socio a{color:var(--gray);font-size:.8rem;font-weight:700;display:inline-flex;align-items:center;gap:6px}
 .topbar-socio a:hover{color:var(--white)}
 .phead{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;margin-bottom:22px}
-.phead img{width:52px;height:52px;border-radius:50%;object-fit:cover;margin-bottom:4px}
+/* Mismo tratamiento del escudo del club ya usado en la cabecera de
+   club-panel.html/demo.html: círculo con anillo dorado de 3px y sombra,
+   en vez del cuadrado redondeado plano que tenía antes. */
+.club-logo-ring{width:58px;height:58px;border-radius:50%;border:3px solid var(--gold);background:var(--card2);box-shadow:0 8px 20px rgba(11,22,38,.18),0 0 0 4px rgba(255,201,51,.14);flex-shrink:0;display:flex;align-items:center;justify-content:center;margin-bottom:4px;overflow:hidden}
+.club-logo-ring img{width:100%;height:100%;object-fit:contain}
 .phead .name{font-size:1.1rem;font-weight:900}
 .phead .name b{color:var(--green-d)}
 .phead .tag{font-size:.72rem;color:var(--gray-d);text-transform:uppercase;letter-spacing:.05em;font-weight:700}
@@ -47,7 +51,7 @@ body{background:radial-gradient(900px 480px at 50% -10%,rgba(24,168,58,.16),tran
 .alum-detalle .ad-row .k{color:var(--gray)}
 .pill.muted{background:rgba(11,22,38,.06);color:var(--gray);border:1px solid rgba(11,22,38,.12)}
 .asist-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-.asist-chip{display:flex;align-items:center;gap:8px;background:var(--card2);border:1.5px solid var(--card-b2);border-radius:12px;padding:8px 10px;cursor:pointer}
+.asist-chip{display:flex;align-items:center;gap:8px;background:var(--card2);border:1.5px solid var(--card-b2);border-radius:12px;padding:8px 10px;cursor:pointer;min-width:0}
 .asist-chip img{width:28px;height:28px;border-radius:50%;object-fit:cover;flex-shrink:0}
 .asist-chip span{font-size:.8rem;font-weight:700;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .asist-chip .check{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--card-b2);display:flex;align-items:center;justify-content:center;font-size:.6rem;flex-shrink:0;color:transparent}
@@ -64,8 +68,10 @@ body{background:radial-gradient(900px 480px at 50% -10%,rgba(24,168,58,.16),tran
 <div class="wrap" id="wrap" style="display:none">
   <div class="topbar-socio"><a href="#" id="btnSalir"><i class="fa-solid fa-right-from-bracket"></i> Salir</a></div>
   <div class="phead">
-    <img id="clubLogoImg" style="display:none">
-    <svg id="clubLogoDefault" width="34" height="42" viewBox="0 0 100 140"><rect x="4" y="4" width="92" height="132" rx="24" fill="#0B1626" stroke="#18A83A" stroke-width="5"/><rect x="16" y="26" width="68" height="90" rx="6" fill="#18A83A"/><line x1="16" y1="71" x2="84" y2="71" stroke="#fff" stroke-width="2.4" opacity=".85"/><circle cx="50" cy="71" r="15" fill="none" stroke="#fff" stroke-width="2.4" opacity=".85"/></svg>
+    <div class="club-logo-ring">
+      <img id="clubLogoImg" style="display:none">
+      <svg id="clubLogoDefault" width="34" height="42" viewBox="0 0 100 140"><rect x="4" y="4" width="92" height="132" rx="24" fill="#0B1626" stroke="#18A83A" stroke-width="5"/><rect x="16" y="26" width="68" height="90" rx="6" fill="#18A83A"/><line x1="16" y1="71" x2="84" y2="71" stroke="#fff" stroke-width="2.4" opacity=".85"/><circle cx="50" cy="71" r="15" fill="none" stroke="#fff" stroke-width="2.4" opacity=".85"/></svg>
+    </div>
     <div class="name" id="clubNombreTxt">Bio<b>Futbol</b></div>
     <p class="tag" id="profNombreTag">Profesor</p>
   </div>
