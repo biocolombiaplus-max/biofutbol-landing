@@ -706,7 +706,8 @@ nav:not(.bg) .btn-demo{color:#fff}
 .compare-wrap{overflow-x:auto;border-radius:var(--radius)}
 
 /* ── TESTIMONIALS (illustrative) ── */
-.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;max-width:760px;margin:0 auto}
+.testi-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
 .testi-card{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--card-b);border-radius:var(--radius);padding:28px 24px;transition:.25s}
 .testi-card:hover{transform:translateY(-5px);border-color:rgba(255,201,51,.4);box-shadow:var(--shadow)}
 .testi-card::before{content:"\f10d";font-family:"Font Awesome 6 Free";font-weight:900;position:absolute;top:18px;right:20px;font-size:1.6rem;color:var(--card-b2);opacity:.6}
@@ -2064,28 +2065,22 @@ if (location.search.indexOf("pago=exitoso") !== -1) {
 <section>
   <div class="container">
     <div class="sec-head reveal">
-      <span class="eyebrow"><i class="fa-solid fa-star"></i> Confianza</span>
-      <h2>Así se sentiría dirigir tu club con BioFutbol</h2>
-      <p>Ejemplos ilustrativos de cómo BioFutbol transforma la gestión diaria de un club.</p>
+      <span class="eyebrow"><i class="fa-solid fa-star"></i> Clientes reales</span>
+      <h2>Clubes que ya gestionan todo con BioFutbol</h2>
+      <p>Esto dicen los directivos que ya usan la app todos los días en su club.</p>
     </div>
     <div class="testi-grid">
       <div class="testi-card reveal">
         <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
-        <p>"Dejar de perseguir pagos por WhatsApp y tener todo controlado en una app sería un cambio total para nuestra escuela."</p>
-        <div class="testi-who"><div class="testi-avatar">D</div><div><strong>Director técnico</strong><span>Escuela de fútbol formativa</span></div></div>
+        <p>"Utilizo la app en mi club, Atlético Norte, en Cúcuta, y sistematicé todo. Muy buena y práctica, la recomiendo."</p>
+        <div class="testi-who"><div class="testi-avatar"><img src="img/landing/clubes/atletico-norte.png" alt="Atlético Norte FC" onerror="this.parentElement.textContent='C'"></div><div><strong>César</strong><span>Atlético Norte FC · Cúcuta</span></div></div>
       </div>
       <div class="testi-card reveal">
         <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
-        <p>"Tener reportes claros del recaudo mensual sin armar Excel a mano le ahorraría horas a cualquier directiva de club."</p>
-        <div class="testi-who"><div class="testi-avatar">P</div><div><strong>Presidente de club</strong><span>Club amateur categorías menores</span></div></div>
-      </div>
-      <div class="testi-card reveal">
-        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
-        <p>"Que los papás reciban recordatorios automáticos de pago mejoraría muchísimo la puntualidad en las mensualidades."</p>
-        <div class="testi-who"><div class="testi-avatar">C</div><div><strong>Coordinador deportivo</strong><span>Liga infantil de fútbol</span></div></div>
+        <p>"Me cobra automáticamente las mensualidades, no me preocupo por eso. Es lo mejor."</p>
+        <div class="testi-who"><div class="testi-avatar"><img src="img/landing/clubes/calidosos-f11.png" alt="Calidosos F11" onerror="this.parentElement.textContent='M'"></div><div><strong>Miguel</strong><span>Calidosos F11</span></div></div>
       </div>
     </div>
-    <p class="testi-disclaimer reveal">*Testimonios ilustrativos del tipo de resultados que BioFutbol busca ofrecer a los clubes.</p>
   </div>
 </section>
 
