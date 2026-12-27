@@ -129,7 +129,10 @@ nav:not(.bg) .btn-demo{color:#fff}
 .hero .hero-badge i{color:var(--green-l)}
 .hero .scroll-cue{color:rgba(255,255,255,.55)}
 .hero .scroll-cue i{color:var(--green-l)}
-.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.08fr .92fr;grid-template-areas:"copy visual" "actions visual";gap:12px 56px;align-items:center}
+.hero-copy{grid-area:copy}
+.hero-grid .hero-actions{grid-area:actions}
+.hero-grid .hero-visual{grid-area:visual}
 .hero .pro-badge{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--gold),#ff9d1f);color:#241800;font-weight:900;font-size:.72rem;letter-spacing:.08em;padding:6px 14px;border-radius:999px;margin-bottom:16px;box-shadow:0 8px 20px rgba(255,180,0,.35)}
 .urgency-badge{display:inline-flex;align-items:center;flex-wrap:wrap;justify-content:center;max-width:100%;gap:8px;background:linear-gradient(135deg,var(--navy),#123a22 120%);color:var(--gold);border:1px solid rgba(255,201,51,.4);font-weight:800;font-size:.72rem;letter-spacing:.03em;padding:7px 16px;border-radius:999px;margin-bottom:14px;box-shadow:0 8px 22px rgba(11,22,38,.35);transition:.25s;animation:pulse-urgency 2.6s infinite}
 .urgency-badge i{color:var(--green-l)}
@@ -769,11 +772,12 @@ footer{background:var(--bg2);padding:48px 0 96px;border-top:1px solid var(--card
 .sticky-bar a.demo{flex:1;background:rgba(255,201,51,.14);color:var(--white);border:1.5px solid var(--gold)}
 
 @media(max-width:960px){
-  .hero-grid{grid-template-columns:minmax(0,1fr)}
-  .hero-grid>div:first-child{text-align:center}
+  .hero-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "visual" "actions"}
+  .hero-copy{text-align:center}
   .hero p.lead{margin-left:auto;margin-right:auto}
   .hero-actions,.hero-badges{justify-content:center}
   .hero-visual{margin-top:36px}
+  .hero-actions{margin-top:28px}
   .pain-grid,.feat-grid,.steps,.pricing-grid,.pricing-grid-3,.testi-grid,.pricing-grid-5{grid-template-columns:repeat(2,1fr)}
   .step::after{display:none}
   .stat-grid{grid-template-columns:repeat(2,1fr)}
@@ -795,11 +799,11 @@ footer{background:var(--bg2);padding:48px 0 96px;border-top:1px solid var(--card
   .hero h1{font-size:clamp(1.4rem,7vw,1.9rem);margin:4px 0 10px;line-height:1.18}
   .hero p.lead{font-size:.92rem;margin-bottom:14px;line-height:1.45}
   .lead-extra{display:none}
-  .hero-actions{margin-bottom:0;gap:8px}
+  .hero-actions{margin-bottom:0;margin-top:22px;gap:8px}
   .btn-mega{padding:14px 20px;font-size:.98rem}
   .hero-demo{display:none}
   .hero-badges{display:none}
-  .hero-visual{margin-top:22px}
+  .hero-visual{margin-top:4px}
   .float-chip.c1{display:none}
   .float-chip.c2{bottom:38px}
   .scroll-cue{margin-top:14px}
@@ -935,26 +939,26 @@ fbq('track', 'PageView');
   <div class="ribbon tl"><i><span></span><span></span><span></span></i></div>
   <div class="ribbon br"><i><span></span><span></span><span></span></i></div>
   <div class="container hero-grid">
-    <div>
+    <div class="hero-copy">
       <a href="#planes" class="urgency-badge"><i class="fa-solid fa-fire"></i> Plan anual: paga 10 meses, usa 12 — ¡Mira tu precio!</a>
       <span class="pro-badge"><i class="fa-solid fa-crown"></i> APP 100% PRO &amp; PREMIUM</span>
       <h1>Gestiona tu <span class="accent">club o escuela de fútbol</span> con Inteligencia Artificial y <span class="price">cobros 100% automáticos</span></h1>
       <p class="lead">La app 100% personalizada a las características de tu club<span class="lead-extra">: socios, cobros, fixture con IA, resultados en vivo y reportes mensuales, todo desde el celular</span>. Accede de inmediato al confirmar tu pago.</p>
-      <div class="hero-actions">
-        <a href="https://wa.me/573505457420?text=Hola%2C%20quiero%20cotizar%20BioFutbol%20para%20mi%20club" class="btn-mega" target="_blank" rel="noopener">
-          <span class="icon-wrap"><i class="fa-brands fa-whatsapp"></i></span>
-          <span>Contáctanos por WhatsApp<small>Respuesta inmediata · Sin compromiso</small></span>
-        </a>
-        <a href="admin/demo.html" class="btn-demo hero-demo">
-          <span class="play-dot"><i class="fa-solid fa-play"></i></span>
-          <span>Ver demo interactiva<small>Todos los módulos, sin registrarte</small></span>
-        </a>
-      </div>
       <div class="hero-badges">
         <div class="hero-badge"><i class="fa-solid fa-bolt"></i> Acceso inmediato</div>
         <div class="hero-badge"><i class="fa-solid fa-robot"></i> Bioagente: cobra solo por WhatsApp</div>
         <div class="hero-badge"><i class="fa-solid fa-shirt"></i> 100% a tu medida</div>
       </div>
+    </div>
+    <div class="hero-actions">
+      <a href="https://wa.me/573505457420?text=Hola%2C%20quiero%20cotizar%20BioFutbol%20para%20mi%20club" class="btn-mega" target="_blank" rel="noopener">
+        <span class="icon-wrap"><i class="fa-brands fa-whatsapp"></i></span>
+        <span>Contáctanos por WhatsApp<small>Respuesta inmediata · Sin compromiso</small></span>
+      </a>
+      <a href="admin/demo.html" class="btn-demo hero-demo">
+        <span class="play-dot"><i class="fa-solid fa-play"></i></span>
+        <span>Ver demo interactiva<small>Todos los módulos, sin registrarte</small></span>
+      </a>
     </div>
     <div class="hero-visual">
       <div class="device-wrap">
