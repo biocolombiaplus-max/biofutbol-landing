@@ -135,8 +135,10 @@ body{padding-top:env(safe-area-inset-top)}
 .goles-add-row input[type="number"]{width:52px}
 .goles-chip.am{border-color:rgba(255,201,51,.4)}
 .goles-chip.ro{background:rgba(255,92,92,.08);border-color:rgba(255,92,92,.5)}
-.disc-row{display:flex;align-items:center;gap:12px;padding:10px 4px;border-bottom:1px solid var(--card-b2)}
-.disc-row:last-child{border-bottom:none}
+.disc-row{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:14px;background:#fff;border:1px solid var(--card-b);box-shadow:0 2px 8px rgba(11,22,38,.05);margin-bottom:10px}
+.disc-row:last-child{margin-bottom:0}
+.disc-row .dr-ico{width:40px;height:40px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.92rem;background:linear-gradient(145deg,var(--green-l),var(--green-d));box-shadow:0 6px 14px -4px rgba(24,168,58,.4)}
+.disc-row.susp .dr-ico{background:linear-gradient(145deg,#ff7a7a,#c0392b);box-shadow:0 6px 14px -4px rgba(192,57,43,.45)}
 .disc-row .dr-info{flex:1;min-width:0}
 .disc-row .dr-info b{display:block;font-size:.88rem}
 .disc-row .dr-info small{color:var(--gray);font-size:.72rem}
@@ -396,10 +398,10 @@ body{padding-top:env(safe-area-inset-top)}
 .cumple-card h3{color:var(--gold-text)}
 .cumple-card .pat-card{background:rgba(255,255,255,.55);border-color:rgba(255,201,51,.3)}
 .cumple-card .pat-logo-empty{background:linear-gradient(135deg,var(--gold),#c98a0f);color:#241800}
-.pat-card{display:flex;gap:14px;align-items:center;background:var(--card2);border:1px solid var(--card-b2);border-radius:14px;padding:14px;margin-bottom:10px}
+.pat-card{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--card-b);border-radius:14px;padding:14px;margin-bottom:10px;box-shadow:0 2px 8px rgba(11,22,38,.05)}
 .pat-card.off{opacity:.5}
-.pat-logo{width:56px;height:56px;border-radius:12px;object-fit:contain;background:rgba(11,22,38,.045);flex-shrink:0}
-.pat-logo-empty{width:56px;height:56px;border-radius:12px;background:rgba(11,22,38,.045);display:flex;align-items:center;justify-content:center;color:var(--gray);font-size:1.2rem;flex-shrink:0}
+.pat-logo{width:56px;height:56px;border-radius:12px;object-fit:contain;background:#fff;border:1px solid var(--card-b2);flex-shrink:0}
+.pat-logo-empty{width:56px;height:56px;border-radius:12px;background:linear-gradient(145deg,var(--green-l),var(--green-d));display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.2rem;flex-shrink:0;box-shadow:0 6px 14px -4px rgba(24,168,58,.45)}
 .pat-info{flex:1;min-width:0}
 .pat-name{font-weight:800;font-size:.94rem}
 .pat-meta{font-size:.76rem;color:var(--gray);margin-top:2px}
@@ -2859,7 +2861,7 @@ function pintarDisciplina() {
   if (!lista.length) { box.innerHTML = '<p class="empty">Todavía no hay tarjetas registradas en este torneo.</p>'; return; }
   box.innerHTML = lista.map(function (j) {
     const suspendido = j.rojas > 0 || j.amarillas >= 2;
-    return '<div class="disc-row"><div class="dr-info"><b>' + esc(j.nombre) + '</b><small>' + esc(nombreEquipo(j.equipoId)) + '</small></div>' +
+    return '<div class="disc-row' + (suspendido ? ' susp' : '') + '"><div class="dr-ico"><i class="fa-solid ' + (suspendido ? 'fa-ban' : 'fa-futbol') + '"></i></div><div class="dr-info"><b>' + esc(j.nombre) + '</b><small>' + esc(nombreEquipo(j.equipoId)) + '</small></div>' +
       '<div class="torneo-tarjetas">' +
       (j.amarillas ? '<span class="tj-am"><i class="fa-solid fa-square"></i> ' + j.amarillas + '</span>' : "") +
       (j.rojas ? '<span class="tj-ro"><i class="fa-solid fa-square"></i> ' + j.rojas + '</span>' : "") +
