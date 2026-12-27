@@ -336,7 +336,13 @@ nav:not(.bg) .btn-demo{color:#fff}
 .pain-flip .btn-primary{margin-top:6px}
 
 /* ── FEATURES ── */
-.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.feat-group{margin-bottom:46px}
+.feat-group:last-child{margin-bottom:0}
+.feat-group-hd{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.feat-kicker{display:flex;align-items:center;gap:9px;font-family:var(--font-display);font-size:.8rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--navy);white-space:nowrap}
+.feat-kicker i{color:var(--green-d);font-size:.85rem}
+.feat-group-hd::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--card-b),transparent)}
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:22px}
 .feat-card{background:var(--card);border:1px solid var(--card-b);border-radius:14px;padding:32px 24px 28px;transition:.25s;position:relative;overflow:hidden}
 .feat-card::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,var(--green-l),var(--green-d))}
 .feat-card:has(.ic.c2)::before{background:linear-gradient(90deg,var(--gold),#c98a0f)}
@@ -1133,51 +1139,109 @@ fbq('track', 'PageView');
     <div class="sec-photo" id="featuresPhoto" style="display:none">
       <img id="featuresPhotoImg" src="" alt="Directivos gestionando su club de fútbol con BioFutbol">
     </div>
-    <div class="feat-grid">
-      <div class="feat-card reveal">
-        <div class="ic c1"><i class="fa-solid fa-users"></i></div>
-        <h3>Gestión de socios</h3>
-        <p>Registra, organiza y consulta la información de cada socio o jugador desde un solo panel.</p>
+
+    <div class="feat-group reveal">
+      <div class="feat-group-hd"><span class="feat-kicker"><i class="fa-solid fa-people-group"></i> Socios y equipo</span></div>
+      <div class="feat-grid">
+        <div class="feat-card reveal">
+          <div class="ic c1"><i class="fa-solid fa-users"></i></div>
+          <h3>Gestión de socios y jugadores</h3>
+          <p>Registra, organiza y consulta la información de cada socio o jugador desde un solo panel.</p>
+        </div>
+        <div class="feat-card reveal">
+          <div class="ic c5"><i class="fa-solid fa-whistle"></i></div>
+          <h3>Profesores y entrenadores</h3>
+          <p>Cada profesor entra con su propio usuario, toma asistencia y ve solo a los alumnos de sus categorías.</p>
+        </div>
+        <div class="feat-card reveal">
+          <div class="ic c4"><i class="fa-solid fa-shield-halved"></i></div>
+          <h3>Equipos y categorías</h3>
+          <p>Organiza tu club por categorías (sub-9, sub-11, mayores…), cada una con su escudo, lista de jugadores y entrenador asignado.</p>
+        </div>
       </div>
-      <div class="feat-card reveal">
-        <div class="ic c2"><i class="fa-solid fa-money-bill-wave"></i></div>
-        <h3>Cobros mensuales al día</h3>
-        <p>Controla mensualidades, pagos pendientes y recaudo total del club en tiempo real.</p>
+    </div>
+
+    <div class="feat-group reveal">
+      <div class="feat-group-hd"><span class="feat-kicker"><i class="fa-solid fa-sack-dollar"></i> Pagos y finanzas</span></div>
+      <div class="feat-grid">
+        <div class="feat-card reveal">
+          <div class="ic c2"><i class="fa-solid fa-money-bill-wave"></i></div>
+          <h3>Cobros al día, sin perseguir a nadie</h3>
+          <p>El Centro de Cobros muestra quién debe, quién está por vencer y quién ya pagó — con recordatorios automáticos por WhatsApp.</p>
+        </div>
+        <div class="feat-card reveal">
+          <div class="ic c3"><i class="fa-solid fa-chart-pie"></i></div>
+          <h3>Reportes financieros</h3>
+          <p>Ingresos del mes, recaudo total y proyección del club, siempre actualizados y listos para mostrar.</p>
+        </div>
       </div>
-      <div class="feat-card reveal">
-        <div class="ic c3"><i class="fa-brands fa-whatsapp"></i></div>
-        <h3>Comunicación directa</h3>
-        <p>Envía avisos, recordatorios de pago y novedades a todos tus socios en segundos.</p>
+    </div>
+
+    <div class="feat-group reveal">
+      <div class="feat-group-hd"><span class="feat-kicker"><i class="fa-solid fa-futbol"></i> Deportivo</span></div>
+      <div class="feat-grid">
+        <div class="feat-card reveal">
+          <div class="ic c1"><i class="fa-solid fa-calendar-check"></i></div>
+          <h3>Entrenamientos planificados</h3>
+          <p>Programa las sesiones de cada categoría con fecha, lugar y objetivo — todos tus profesores alineados.</p>
+        </div>
+        <div class="feat-card reveal">
+          <div class="ic c5"><i class="fa-solid fa-clipboard-check"></i></div>
+          <h3>Control de asistencia</h3>
+          <p>Lleva el registro de quién asistió a cada entrenamiento y partido, categoría por categoría.</p>
+        </div>
+        <div class="feat-card reveal">
+          <div class="ic c6"><i class="fa-solid fa-ranking-star"></i></div>
+          <h3>Fixture, tabla y goleadores</h3>
+          <p>Resultados, tabla de posiciones, goleadores y valla menos vencida — todo actualizado automáticamente.</p>
+        </div>
+        <div class="feat-card reveal">
+          <div class="ic c2"><i class="fa-solid fa-medal"></i></div>
+          <h3>Torneos y competencias</h3>
+          <p>Inscripciones, tarjetas y sanciones automáticas de cada torneo en el que participa tu escuela.</p>
+        </div>
       </div>
-      <div class="feat-card reveal">
-        <div class="ic c4"><i class="fa-solid fa-chart-line"></i></div>
-        <h3>Reportes y estadísticas</h3>
-        <p>Visualiza el crecimiento, recaudo y estado del club con reportes claros y automáticos.</p>
+    </div>
+
+    <div class="feat-group reveal">
+      <div class="feat-group-hd"><span class="feat-kicker"><i class="fa-solid fa-bullhorn"></i> Comunicación y marca</span></div>
+      <div class="feat-grid">
+        <div class="feat-card reveal">
+          <div class="ic c3"><i class="fa-brands fa-whatsapp"></i></div>
+          <h3>Comunicación directa por WhatsApp</h3>
+          <p>Envía avisos, recordatorios de pago y novedades a todos tus socios en segundos.</p>
+        </div>
+        <div class="feat-card reveal">
+          <div class="ic c4"><i class="fa-solid fa-camera-retro"></i></div>
+          <h3>Imágenes profesionales para redes</h3>
+          <p>Genera gráficas de partidos, marcador en vivo y tablas de posiciones con el escudo y los colores de tu club.</p>
+        </div>
+        <div class="feat-card reveal">
+          <div class="ic c6"><i class="fa-solid fa-handshake"></i></div>
+          <h3>Patrocinadores visibles</h3>
+          <p>Muestra el logo de tus patrocinadores en tu app y en las imágenes que compartes en redes sociales.</p>
+        </div>
       </div>
-      <div class="feat-card reveal">
-        <div class="ic c5"><i class="fa-solid fa-clipboard-check"></i></div>
-        <h3>Control de asistencia</h3>
-        <p>Lleva el registro de entrenamientos y partidos de cada categoría del club.</p>
-      </div>
-      <div class="feat-card reveal">
-        <div class="ic c6"><i class="fa-solid fa-palette"></i></div>
-        <h3>100% personalizado a tu club</h3>
-        <p>Escudos de cada equipo, nombres de equipos, socios y jugadores, números de camiseta, colores y logo — todo se adapta a tu club o escuela, no al revés.</p>
-      </div>
-      <div class="feat-card reveal">
-        <div class="ic c1"><i class="fa-solid fa-whistle"></i></div>
-        <h3>Profesores y entrenadores</h3>
-        <p>Cada profesor entra con su propio usuario, toma asistencia y ve solo a los alumnos de sus categorías.</p>
-      </div>
-      <div class="feat-card reveal">
-        <div class="ic c2"><i class="fa-solid fa-medal"></i></div>
-        <h3>Torneos y competencias</h3>
-        <p>Inscripciones, tarjetas y sanciones automáticas de cada torneo en el que participa tu escuela.</p>
-      </div>
-      <div class="feat-card reveal">
-        <div class="ic c3"><i class="fa-solid fa-heart-pulse"></i></div>
-        <h3>Salud y nutrición de tus deportistas</h3>
-        <p>Reporte del estado nutricional de todo el club, con recomendaciones para mejorar el rendimiento del equipo.</p>
+    </div>
+
+    <div class="feat-group reveal">
+      <div class="feat-group-hd"><span class="feat-kicker"><i class="fa-solid fa-heart"></i> Para tus familias</span></div>
+      <div class="feat-grid">
+        <div class="feat-card reveal">
+          <div class="ic c1"><i class="fa-solid fa-id-card"></i></div>
+          <h3>Carnet digital del socio</h3>
+          <p>Cada jugador tiene su carnet digital con foto, código QR y datos del club, listo para mostrar desde el celular.</p>
+        </div>
+        <div class="feat-card reveal">
+          <div class="ic c3"><i class="fa-solid fa-heart-pulse"></i></div>
+          <h3>Salud y nutrición</h3>
+          <p>Reporte del estado nutricional de cada deportista, con recomendaciones para mejorar su rendimiento.</p>
+        </div>
+        <div class="feat-card reveal">
+          <div class="ic c6"><i class="fa-solid fa-palette"></i></div>
+          <h3>100% personalizado a tu club</h3>
+          <p>Escudos, nombres de equipos, números de camiseta, colores y logo — todo se adapta a tu club o escuela, no al revés.</p>
+        </div>
       </div>
     </div>
   </div>
