@@ -730,6 +730,7 @@ nav:not(.bg) .btn-demo{color:#fff}
 .faq summary::after{content:"\f078";font-family:"Font Awesome 6 Free";font-weight:900;color:var(--green-d);transition:.25s;flex:none}
 .faq details[open] summary::after{transform:rotate(180deg)}
 .faq details p{color:var(--gray);font-size:.9rem;line-height:1.6;margin-top:14px}
+.faq details p a{color:var(--green-d);font-weight:700;text-decoration:underline;text-underline-offset:2px}
 
 /* ── CTA FINAL ── */
 .cta-final{position:relative;background:
@@ -2130,6 +2131,10 @@ if (location.search.indexOf("pago=exitoso") !== -1) {
         <summary>¿Es fácil de mantener?</summary>
         <p>Sí, es una de las principales ventajas de BioFutbol: una app asequible, simple de administrar y sin complicaciones técnicas para tu club.</p>
       </details>
+      <details>
+        <summary>¿Puedo ver el manual completo antes de pagar?</summary>
+        <p>Claro. Puedes <a href="admin/manual-club.html" target="_blank" rel="noopener">ver el manual del club aquí mismo</a>, paso a paso con pantallazos reales de cada módulo — y desde ese mismo manual lo puedes enviar por WhatsApp o descargarlo en PDF. Si prefieres que te lo enviemos nosotros, <a href="https://wa.me/573505457420?text=Hola%2C%20me%20puedes%20enviar%20el%20manual%20de%20BioFutbol%3F" target="_blank" rel="noopener">escríbenos por WhatsApp</a>.</p>
+      </details>
     </div>
   </div>
 </section>
@@ -2160,6 +2165,7 @@ if (location.search.indexOf("pago=exitoso") !== -1) {
     </a>
     <p>&copy; 2026 BioFutbol. App personalizada para clubes y escuelas de fútbol en Colombia.</p>
     <div class="footer-social">
+      <a href="admin/manual-club.html" target="_blank" rel="noopener" aria-label="Ver manual de uso" title="Ver manual de uso"><i class="fa-solid fa-book-open"></i></a>
       <a href="https://wa.me/573505457420" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
     </div>
   </div>
