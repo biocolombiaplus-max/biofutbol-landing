@@ -1,300 +1,34 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="color-scheme" content="light">
-<title>Manual del Club | BioFutbol</title>
-<meta name="description" content="Guía paso a paso para administrar tu club o escuela de fútbol con BioFutbol.">
-<meta name="robots" content="noindex, nofollow">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-<style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --navy:#0B1626;--green:#18A83A;--green-d:#0e7d29;--gold:#c98a0f;
-  --ink:#1b2420;--gray:#5c6b64;--line:#e3e9e2;--bg:#f6f8f6;--card:#ffffff;
-  --shadow:0 10px 28px rgba(11,22,38,.08);
-}
-html{scroll-behavior:smooth}
-body{font-family:'Poppins',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
-a{color:inherit}
-img{max-width:100%;display:block}
-
-.topbar{position:sticky;top:0;z-index:50;background:linear-gradient(100deg,var(--navy),#123a24);color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.18)}
-.topbar-inner{max-width:1180px;margin:0 auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.tb-logo{display:flex;align-items:center;gap:10px}
-.tb-logo b{font-weight:900;font-size:1.05rem}
-.tb-logo b span{color:#2ecc55}
-.tb-sub{font-size:.72rem;color:#a9c4b4;font-weight:600;letter-spacing:.02em}
-.tb-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:8px;border:none;cursor:pointer;border-radius:10px;font-weight:700;padding:10px 16px;font-size:.82rem;font-family:inherit;text-decoration:none}
-.btn-gold{background:linear-gradient(135deg,#ffd257,#c98a0f);color:#241800}
-.btn-outline{background:transparent;border:1.5px solid rgba(255,255,255,.35);color:#fff}
-.btn-outline:hover{border-color:#fff}
-
-.hero{max-width:1180px;margin:0 auto;padding:38px 22px 10px}
-.hero .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--green-d);background:rgba(24,168,58,.1);border:1px solid rgba(24,168,58,.3);padding:6px 12px;border-radius:999px;margin-bottom:14px}
-.hero h1{font-size:2rem;font-weight:900;color:var(--navy);margin-bottom:10px}
-.hero p{color:var(--gray);font-size:1rem;max-width:640px}
-.hero .disclaimer{margin-top:18px;background:#fff9e9;border:1px solid #f0dca3;color:#6b5a1f;font-size:.84rem;padding:12px 16px;border-radius:12px;max-width:720px;display:flex;gap:10px;align-items:flex-start}
-.hero .disclaimer i{margin-top:2px;color:var(--gold)}
-
-.layout{max-width:1180px;margin:0 auto;padding:20px 22px 80px;display:grid;grid-template-columns:230px 1fr;gap:38px;align-items:start}
-.toc{position:sticky;top:78px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow)}
-.toc-title{font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--gray);margin-bottom:10px;padding:0 4px}
-.toc a{display:flex;gap:8px;align-items:flex-start;font-size:.82rem;font-weight:600;color:var(--ink);padding:7px 8px;border-radius:8px;text-decoration:none}
-.toc a:hover{background:#f0f4ef}
-.toc a span.n{flex:none;width:18px;height:18px;border-radius:50%;background:var(--line);color:var(--gray);font-size:.66rem;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
-
-.content{display:flex;flex-direction:column;gap:34px;min-width:0}
-.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px 30px;box-shadow:var(--shadow);scroll-margin-top:78px}
-.step-head{display:flex;align-items:center;gap:14px;margin-bottom:14px}
-.step-num{flex:none;width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--green),var(--green-d));color:#fff;font-weight:900;font-size:1rem;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(24,168,58,.35)}
-.step h2{font-size:1.2rem;font-weight:800;color:var(--navy)}
-.step p{color:var(--gray);font-size:.92rem;margin-bottom:16px}
-.step ul{margin:0 0 16px;padding-left:20px;color:var(--ink);font-size:.88rem}
-.step ul li{margin-bottom:6px}
-.step ul li b{color:var(--green-d)}
-.shot{border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 8px 22px rgba(11,22,38,.1);max-width:420px}
-.shot img{width:100%}
-.shot-row{display:flex;gap:16px;flex-wrap:wrap}
-.shot-row .shot{flex:1;min-width:220px}
-.tip{margin-top:16px;background:#f0f7f1;border:1px solid #cfe6d2;border-left:4px solid var(--green);border-radius:10px;padding:12px 16px;font-size:.84rem;color:#2c4a34;display:flex;gap:10px}
-.tip i{color:var(--green-d);margin-top:2px}
-
-.closing{background:linear-gradient(135deg,var(--navy),#123a24);color:#fff;border-radius:18px;padding:34px 30px;text-align:center}
-.closing h2{font-size:1.3rem;margin-bottom:8px}
-.closing p{color:#c7d9cd;margin-bottom:18px;font-size:.92rem}
-.closing .btn{background:linear-gradient(135deg,#2ecc55,#0e7d29);color:#fff;padding:13px 26px;font-size:.9rem;box-shadow:0 8px 20px rgba(24,168,58,.4)}
-
-.toc-mobile{display:none}
-
-@media(max-width:860px){
-  .layout{grid-template-columns:1fr;padding-top:10px}
-  .toc{display:none}
-  .toc-mobile{display:block;position:sticky;top:64px;z-index:40;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:0 22px 18px;box-shadow:var(--shadow)}
-  .toc-mobile summary{padding:12px 16px;font-weight:800;font-size:.86rem;cursor:pointer;color:var(--navy);list-style:none;display:flex;align-items:center;justify-content:space-between}
-  .toc-mobile summary::-webkit-details-marker{display:none}
-  .toc-mobile[open] summary{border-bottom:1px solid var(--line)}
-  .toc-mobile a{display:flex;gap:8px;padding:9px 16px;font-size:.82rem;font-weight:600;color:var(--ink);text-decoration:none}
-  .toc-mobile a span.n{flex:none;width:16px;height:16px;border-radius:50%;background:var(--line);color:var(--gray);font-size:.6rem;font-weight:800;display:flex;align-items:center;justify-content:center}
-  .layout{padding-left:0;padding-right:0}
-  .content,.hero{padding-left:22px;padding-right:22px}
-  .step{padding:22px 18px}
-  .hero h1{font-size:1.5rem}
-}
-
-@media print{
-  .topbar,.toc,.toc-mobile{display:none!important}
-  body{background:#fff}
-  .layout{grid-template-columns:1fr;padding:0 6px}
-  .step{box-shadow:none;border:1px solid #ddd;break-inside:avoid;page-break-inside:avoid}
-  .hero{padding-top:6px}
-  a[href]::after{content:""}
-}
-</style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manual del club | BioFutbol</title>
+<meta name="description" content="Aprende a manejar tu club o escuela de fútbol con BioFutbol, paso a paso y con imágenes."><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#0B6B37">
+<meta property="og:type" content="article"><meta property="og:title" content="Manual del club de BioFutbol"><meta property="og:description" content="Aprende a manejar tu club o escuela de fútbol con BioFutbol, paso a paso y con imágenes."><meta property="og:image" content="https://biocolombiaplus-max.github.io/biofutbol-landing/og-image.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Figtree:wght@400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="manual.css">
 </head>
-<body>
-
-<header class="topbar">
-  <div class="topbar-inner">
-    <div class="tb-logo">
-      <svg width="26" height="32" viewBox="0 0 100 140"><rect x="4" y="4" width="92" height="132" rx="24" fill="#0B1626" stroke="#2ecc55" stroke-width="5"/><rect x="16" y="26" width="68" height="90" rx="6" fill="#18A83A"/><line x1="16" y1="71" x2="84" y2="71" stroke="#fff" stroke-width="2.4" opacity=".85"/><circle cx="50" cy="71" r="15" fill="none" stroke="#fff" stroke-width="2.4" opacity=".85"/></svg>
-      <div><b>Bio<span>Futbol</span></b><div class="tb-sub">Manual del Club</div></div>
-    </div>
-    <div class="tb-actions">
-      <button type="button" class="btn btn-outline" id="btnWhatsapp"><i class="fa-brands fa-whatsapp"></i> Enviar por WhatsApp</button>
-      <button type="button" class="btn btn-gold" onclick="window.print()"><i class="fa-solid fa-file-pdf"></i> Descargar / Imprimir PDF</button>
-    </div>
-  </div>
-</header>
-
-<section class="hero">
-  <span class="eyebrow"><i class="fa-solid fa-book"></i> Guía completa</span>
-  <h1>Manual de uso — Panel del Club</h1>
-  <p>Todo lo que necesitas para empezar a usar BioFutbol hoy mismo: desde el link de ingreso hasta cada módulo de tu panel, paso a paso y con pantallazos reales.</p>
-  <div class="disclaimer"><i class="fa-solid fa-circle-info"></i> Las capturas de este manual son de una cuenta de ejemplo (Unión Tenerife F.C). Tu panel se ve exactamente igual, pero con el nombre, el escudo y los colores de tu propio club.</div>
-</section>
-
-<details class="toc-mobile">
-  <summary>Índice del manual <i class="fa-solid fa-chevron-down"></i></summary>
-  <a href="#p1"><span class="n">1</span> Cómo entrar a tu panel</a>
-  <a href="#p2"><span class="n">2</span> Inicio</a>
-  <a href="#p3"><span class="n">3</span> Socios</a>
-  <a href="#p4"><span class="n">4</span> Gestión de pagos</a>
-  <a href="#p5"><span class="n">5</span> Profesores</a>
-  <a href="#p6"><span class="n">6</span> Entrenamientos</a>
-  <a href="#p7"><span class="n">7</span> Equipos</a>
-  <a href="#p8"><span class="n">8</span> Fixture y resultados</a>
-  <a href="#p9"><span class="n">9</span> Tabla de posiciones</a>
-  <a href="#p10"><span class="n">10</span> Goleadores</a>
-  <a href="#p11"><span class="n">11</span> Llave</a>
-  <a href="#p12"><span class="n">12</span> Torneos</a>
-  <a href="#p13"><span class="n">13</span> Imágenes para redes</a>
-  <a href="#p14"><span class="n">14</span> Patrocinadores</a>
-  <a href="#p15"><span class="n">15</span> Informes</a>
-  <a href="#p16"><span class="n">16</span> Mi club</a>
-  <a href="#p17"><span class="n">17</span> Ayuda</a>
-</details>
-
-<div class="layout">
-  <nav class="toc">
-    <div class="toc-title">Índice</div>
-    <a href="#p1"><span class="n">1</span> Cómo entrar</a>
-    <a href="#p2"><span class="n">2</span> Inicio</a>
-    <a href="#p3"><span class="n">3</span> Socios</a>
-    <a href="#p4"><span class="n">4</span> Gestión de pagos</a>
-    <a href="#p5"><span class="n">5</span> Profesores</a>
-    <a href="#p6"><span class="n">6</span> Entrenamientos</a>
-    <a href="#p7"><span class="n">7</span> Equipos</a>
-    <a href="#p8"><span class="n">8</span> Fixture</a>
-    <a href="#p9"><span class="n">9</span> Tabla</a>
-    <a href="#p10"><span class="n">10</span> Goleadores</a>
-    <a href="#p11"><span class="n">11</span> Llave</a>
-    <a href="#p12"><span class="n">12</span> Torneos</a>
-    <a href="#p13"><span class="n">13</span> Imágenes</a>
-    <a href="#p14"><span class="n">14</span> Patrocinadores</a>
-    <a href="#p15"><span class="n">15</span> Informes</a>
-    <a href="#p16"><span class="n">16</span> Mi club</a>
-    <a href="#p17"><span class="n">17</span> Ayuda</a>
-  </nav>
-
-  <main class="content">
-
-    <div class="step" id="p1">
-      <div class="step-head"><div class="step-num">1</div><h2>Cómo entrar a tu panel</h2></div>
-      <p>Cuando activamos tu cuenta te enviamos por WhatsApp el link de acceso (<b>club-login.html</b>) junto con tu correo y una clave inicial. Guarda ese link — es la puerta de entrada a todo tu club.</p>
-      <ul>
-        <li>Ingresa tu <b>correo</b> y tu <b>clave</b> y toca "Ingresar".</li>
-        <li>¿Olvidaste tu clave? Toca "¿Olvidaste tu contraseña?" y te llegará un correo para definir una nueva.</li>
-        <li>Puedes entrar desde el celular o el computador — funciona igual en los dos.</li>
-      </ul>
-      <div class="shot"><img src="../img/manual/club-login.png" alt="Pantalla de ingreso del panel del club en BioFutbol"></div>
-    </div>
-
-    <div class="step" id="p2">
-      <div class="step-head"><div class="step-num">2</div><h2>Inicio: tu club de un vistazo</h2></div>
-      <p>Apenas entras, ves lo más importante: cuántos socios tienes, partidos jugados y pendientes, pagos por cobrar, tu próximo entrenamiento y tu próximo partido — con acceso directo a cada módulo desde el mismo lugar.</p>
-      <div class="shot"><img src="../img/manual/inicio.png" alt="Pantalla de inicio del panel del club en BioFutbol"></div>
-      <div class="tip"><i class="fa-solid fa-lightbulb"></i> Los botones "Asistencia" y "Compartir" del inicio te llevan directo a activar la asistencia o a enviar el próximo partido por WhatsApp, sin tener que buscarlos.</div>
-    </div>
-
-    <div class="step" id="p3">
-      <div class="step-head"><div class="step-num">3</div><h2>Socios: tus deportistas al día</h2></div>
-      <p>Aquí registras cada socio o jugador: datos personales, categoría, salud, y el estado de su mensualidad. Toca cualquier socio de la lista para abrir su ficha completa, editar sus datos, ver su carnet digital o crearle su propio acceso.</p>
-      <ul>
-        <li><b>Verde</b>: al día con el pago · <b>Amarillo</b>: por vencer · <b>Rojo</b>: vencido.</li>
-        <li>Desde la ficha ves su estado de pago y su historial de comunicación. Para cobrar, marcar pagado o enviar recordatorios, un botón te lleva directo a <b>Gestión de pagos</b>.</li>
-      </ul>
-      <div class="shot"><img src="../img/manual/socios-lista.png" alt="Lista de socios en el panel del club de BioFutbol"></div>
-    </div>
-
-    <div class="step" id="p4">
-      <div class="step-head"><div class="step-num">4</div><h2>Gestión de pagos: cobra como los grandes clubes</h2></div>
-      <p>Toda la parte financiera del club vive en un solo lugar, separada de lo demás — porque de esto dependen las finanzas de tu club. De un vistazo ves cuánto esperas cobrar este mes, cuántos socios están vencidos, por vencer o becados.</p>
-      <ul>
-        <li><b>Configura el cobro</b>: mensualidad, Nequi y tu link de pago (Wompi, PSE o tarjeta).</li>
-        <li><b>CRM de cobro</b>: los socios se agrupan solos por estado. A quien debe le envías un recordatorio por WhatsApp o correo con un clic; a quien ya pagó le envías el soporte/recibo en PDF por WhatsApp o correo, generado al instante.</li>
-        <li><b>Reporte de cartera</b>: descarga en PDF quién debe, cuánto y hace cuánto está vencido.</li>
-      </ul>
-      <div class="shot"><img src="../img/manual/pagos-crm.png" alt="Gestión de pagos: CRM de cobro en el panel del club de BioFutbol"></div>
-      <div class="tip"><i class="fa-solid fa-lightbulb"></i> WhatsApp es siempre el canal principal para cobrar y confirmar pagos — el correo queda como respaldo cuando el socio no tiene WhatsApp registrado.</div>
-    </div>
-
-    <div class="step" id="p5">
-      <div class="step-head"><div class="step-num">5</div><h2>Profesores: un acceso para cada entrenador</h2></div>
-      <p>Registra a tus entrenadores y asígnale a cada uno las categorías que dirige. Puedes crearle un acceso propio para que entre a su panel, tome asistencia y vea solo a sus alumnos — sin ver nada administrativo del club.</p>
-      <div class="shot"><img src="../img/screenshots/profesores.png" alt="Módulo de profesores en el panel del club de BioFutbol"></div>
-    </div>
-
-    <div class="step" id="p6">
-      <div class="step-head"><div class="step-num">6</div><h2>Entrenamientos: sedes, horarios y asistencia en vivo</h2></div>
-      <p>Configura tus sedes y el horario semanal de cada categoría — eso es lo que ven los padres en su panel. El día del entrenamiento, activa la asistencia: todos quedan presentes por defecto y solo marcas al que falta.</p>
-      <div class="shot"><img src="../img/manual/entrenamientos-asistencia.png" alt="Módulo de entrenamientos y asistencia en vivo en BioFutbol"></div>
-    </div>
-
-    <div class="step" id="p7">
-      <div class="step-head"><div class="step-num">7</div><h2>Equipos: organiza tus categorías</h2></div>
-      <p>Crea un equipo por cada categoría de tu club (Sub-8, Sub-10, Sub-12...) con su escudo. Los equipos son la base del Fixture, la Tabla de posiciones, los Goleadores y la Llave.</p>
-      <div class="shot"><img src="../img/manual/equipos-lista.png" alt="Lista de equipos en el panel del club de BioFutbol"></div>
-    </div>
-
-    <div class="step" id="p8">
-      <div class="step-head"><div class="step-num">8</div><h2>Fixture y resultados</h2></div>
-      <p>Programa cada partido: fecha, hora, cancha y rival. Cuando se juega, registra el resultado, los goleadores y las tarjetas — todo lo demás (tabla, goleadores, llave, disciplina de torneos) se actualiza solo.</p>
-      <div class="shot"><img src="../img/manual/fixture-lista.png" alt="Fixture y partidos en el panel del club de BioFutbol"></div>
-      <div class="tip"><i class="fa-solid fa-lightbulb"></i> Con un clic puedes compartir cualquier partido por WhatsApp con toda la información: fecha, hora, cancha y uniforme.</div>
-    </div>
-
-    <div class="step" id="p9">
-      <div class="step-head"><div class="step-num">9</div><h2>Tabla de posiciones</h2></div>
-      <p>Se calcula sola con cada resultado que registras en el Fixture — cero cálculos a mano. Tus socios la ven también desde su panel.</p>
-      <div class="shot"><img src="../img/manual/tabla-posiciones.png" alt="Tabla de posiciones en el panel del club de BioFutbol"></div>
-    </div>
-
-    <div class="step" id="p10">
-      <div class="step-head"><div class="step-num">10</div><h2>Goleadores</h2></div>
-      <p>La tabla de goleadores se arma sola a partir de los goles que registras en cada partido del Fixture.</p>
-      <div class="shot"><img src="../img/manual/goleadores.png" alt="Tabla de goleadores en el panel del club de BioFutbol"></div>
-    </div>
-
-    <div class="step" id="p11">
-      <div class="step-head"><div class="step-num">11</div><h2>Llave: eliminación directa</h2></div>
-      <p>Elige cuántos equipos entran (potencia de 2), acomódalos en las posiciones y BioFutbol arma el cuadro completo. Ve guardando los resultados de cada cruce y el ganador avanza solo a la siguiente ronda.</p>
-      <div class="shot"><img src="../img/manual/llave.png" alt="Módulo de llave de eliminación directa en BioFutbol"></div>
-    </div>
-
-    <div class="step" id="p12">
-      <div class="step-head"><div class="step-num">12</div><h2>Torneos: inscripciones y control disciplinario</h2></div>
-      <p>Registra cada torneo o campeonato en el que participa tu escuela. Controla qué jugadores ya pagaron su inscripción, y revisa las tarjetas acumuladas por torneo — BioFutbol te avisa solo cuando un jugador queda sancionado.</p>
-      <div class="shot-row">
-        <div class="shot"><img src="../img/manual/torneos-lista.png" alt="Lista de torneos en el panel del club de BioFutbol"></div>
-        <div class="shot"><img src="../img/screenshots/torneos-disciplina.png" alt="Control disciplinario de un torneo en BioFutbol"></div>
-      </div>
-    </div>
-
-    <div class="step" id="p13">
-      <div class="step-head"><div class="step-num">13</div><h2>Imágenes para redes sociales</h2></div>
-      <p>Genera en un clic las artes de tus partidos, la tabla de posiciones, goleadores, cumpleaños y más — con el escudo y los colores de tu club, listas para publicar en WhatsApp e Instagram.</p>
-      <div class="shot"><img src="../img/manual/imagenes-plantillas.png" alt="Plantillas de imágenes para redes sociales en BioFutbol"></div>
-    </div>
-
-    <div class="step" id="p14">
-      <div class="step-head"><div class="step-num">14</div><h2>Patrocinadores</h2></div>
-      <p>Registra los negocios que patrocinan tu club. Sus logos aparecen automáticamente en el carnet digital de los socios y en las imágenes de partidos — visibilidad real para quienes te apoyan.</p>
-      <div class="shot"><img src="../img/manual/patrocinadores-lista.png" alt="Módulo de patrocinadores en el panel del club de BioFutbol"></div>
-    </div>
-
-    <div class="step" id="p15">
-      <div class="step-head"><div class="step-num">15</div><h2>Informes: jugadores, excusas y nutrición</h2></div>
-      <p>Desde Informes generas en PDF: el listado completo de jugadores, constancias deportivas para el colegio o el trabajo, y el reporte de estado nutricional de todo tu club. El reporte de cartera ahora vive en <b>Gestión de pagos</b>.</p>
-      <div class="shot-row">
-        <div class="shot"><img src="../img/screenshots/nutricion-dashboard.png" alt="Reporte de estado nutricional del club en BioFutbol"></div>
-        <div class="shot"><img src="../img/screenshots/excusa-pdf.png" alt="Constancia deportiva en PDF generada con BioFutbol"></div>
-      </div>
-    </div>
-
-    <div class="step" id="p16">
-      <div class="step-head"><div class="step-num">16</div><h2>Mi club: personaliza tu app</h2></div>
-      <p>Sube el escudo de tu club y define tus colores — se refleja al instante en el carnet, las imágenes y el panel de tus socios. Tu mensualidad y tus datos de pago (Nequi, link de pago) ahora se configuran desde <b>Gestión de pagos</b>.</p>
-      <div class="shot"><img src="../img/manual/miclub-personalizacion.png" alt="Personalización del club en BioFutbol"></div>
-    </div>
-
-    <div class="step closing" id="p17">
-      <h2><i class="fa-solid fa-headset"></i> ¿Tienes dudas?</h2>
-      <p>Escríbenos por WhatsApp y te ayudamos a sacarle el máximo provecho a tu app.</p>
-      <a class="btn" href="https://wa.me/573505457420?text=Hola%2C%20tengo%20una%20duda%20sobre%20el%20manual%20de%20BioFutbol" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Escribir por WhatsApp</a>
-    </div>
-
-  </main>
-</div>
-
-<script>
-document.getElementById("btnWhatsapp").addEventListener("click", function () {
-  const mensaje = "Manual de uso del panel del club en BioFutbol, paso a paso con pantallazos:\n" + location.href;
-  window.open("https://wa.me/?text=" + encodeURIComponent(mensaje), "_blank");
-});
-</script>
+<body data-mensaje="Manual del club en BioFutbol, paso a paso y con imágenes:">
+<header class="barra"><div class="caja"><a class="logo" href="../index.html"><svg viewBox="0 0 100 140" aria-hidden="true"><rect x="4" y="4" width="92" height="132" rx="24" fill="#0B1626"/><rect x="16" y="26" width="68" height="90" rx="6" fill="#18A83A"/><path d="M16 71h68" stroke="#fff" stroke-width="3"/><circle cx="50" cy="71" r="15" fill="none" stroke="#fff" stroke-width="3"/></svg>BioFutbol</a>
+<button type="button" class="btn" id="btnWhatsapp" aria-label="Enviar por WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.500a8.500 8.500 0 0 1-12.600 7.400L3 21l2.100-5.400A8.500 8.500 0 1 1 21 11.500Z"/></svg><span>Enviar por WhatsApp</span></button><button type="button" class="btn" id="btnPdf" aria-label="Guardar en PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg><span>Guardar en PDF</span></button></div></header>
+<div class="hero"><div class="caja"><h1>Maneja tu club paso a paso</h1><p>Busca lo que necesitas o toca un tema. Cada uno te dice dónde entrar y qué tocar.</p>
+<form class="busca" role="search"><label for="buscar">¿Qué quieres hacer?</label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="buscar" type="search" autocomplete="off" placeholder="Ejemplo: cobrar, excusa"></form></div></div>
+<main class="caja"><section class="empieza"><h2>Empieza por aquí</h2><p>Con estos cinco pasos tu club queda funcionando.</p><ol class="pasos5"><li><a href="#ingresar">Entra a tu panel</a><span>Con el correo y la clave que te enviamos.</span></li><li><a href="#escudo">Pon tu escudo y colores</a><span>La app toma la imagen de tu club.</span></li><li><a href="#sedes">Crea sedes y horarios</a><span>Las familias los ven en su celular.</span></li><li><a href="#configurar-cobro">Configura el cobro</a><span>Valor y medios de pago.</span></li><li><a href="#matricular">Matricula deportistas</a><span>Envías un enlace y ellos se registran.</span></li></ol></section>
+<div class="cuerpo"><nav class="indice" aria-label="Temas del manual"><a href="#entrar">Entrar</a><a href="#club">Tu club</a><a href="#socios">Socios</a><a href="#pagos">Pagos</a><a href="#entrenamientos">Entrenamientos</a><a href="#partidos">Partidos</a><a href="#comunicacion">Comunicación</a><a href="#informes">Informes</a><a href="#medida">A la medida</a></nav><div>
+<p class="vacio" id="vacio" hidden>No encontramos ese tema. Prueba con otra palabra, como “pago” o “clave”.</p>
+<section class="grupo" id="entrar"><h2>Entrar</h2><div class="lista"><details id="ingresar" data-k="clave login olvide contraseña"><summary>Entrar a tu panel</summary><div class="det"><div><ol><li>Abre el enlace que te enviamos por WhatsApp.</li><li>Escribe tu <b>correo</b> y tu <b>contraseña</b>.</li><li>Toca <b>Ingresar</b>.</li><li>Si no recuerdas la clave, toca <b>¿Olvidaste tu contraseña?</b> y te llega un correo para cambiarla.</li></ol></div><div class="cel"><img src="../img/manual/c-entrar.webp" width="640" height="1247" loading="lazy" alt="Pantalla de ejemplo: entrar a tu panel"></div></div></details><details id="instalar" data-k="instalar descargar icono iphone android pc"><summary>Poner la app en tu celular o computador</summary><div class="det sola"><div><ol><li><b>Android:</b> abre el enlace en Chrome, toca los tres puntos y elige <b>Agregar a la pantalla principal</b> o <b>Instalar app</b>.</li><li><b>iPhone:</b> abre el enlace en Safari, toca <b>Compartir</b> y elige <b>Agregar a inicio</b>.</li><li><b>Computador:</b> en Chrome o Edge, haz clic en el ícono de instalar que sale en la barra de la dirección.</li></ol><p class=nota>Primero entra con tu usuario. Así el ícono queda con el escudo del club.</p></div></div></details><details id="ubicarte" data-k="menu inicio donde esta"><summary>Ubicarte en la app</summary><div class="det"><div><ol><li><b>Inicio</b> te muestra pagos pendientes, el próximo entrenamiento y el próximo partido.</li><li>En el celular, el menú está abajo: <b>Inicio</b>, <b>Socios</b>, <b>Pagos</b> y <b>Partidos</b>.</li><li>En <b>Más</b> encuentras <b>Entrenamientos</b>, <b>Comunicación</b> y <b>Administración</b>.</li><li>Cada menú tiene pestañas arriba. Deslízalas para ver todas.</li></ol></div><div class="cel"><img src="../img/manual/c-inicio.webp" width="640" height="1247" loading="lazy" alt="Pantalla de ejemplo: ubicarte en la app"></div></div></details></div></section>
+<section class="grupo" id="club"><h2>Configura tu club</h2><p>Se hace una sola vez. Lo puedes cambiar cuando quieras.</p><div class="lista"><details id="escudo" data-k="logo personalizar imagen"><summary>Poner tu escudo y tus colores</summary><div class="det"><div><p class="ruta">Entra a <b>Administración › Mi club</b></p><ol><li>Escribe los <b>Datos del club</b> y toca <b>Guardar datos</b>.</li><li>En <b>Escudo del club</b>, sube tu imagen.</li><li>Elige el color principal, el secundario y, si quieres, un tercero.</li><li>El carnet, las imágenes y los paneles toman esos colores.</li></ol></div><div class="cel"><img src="../img/manual/c-escudo.webp" width="640" height="1247" loading="lazy" alt="Pantalla de ejemplo: poner tu escudo y tus colores"></div></div></details><details id="sedes" data-k="cancha dia hora camiseta"><summary>Crear sedes, horarios y uniformes</summary><div class="det"><div><p class="ruta">Entra a <b>Administración › Configuración</b></p><ol><li>En <b>Agregar sede</b>, escribe dónde entrenan y toca <b>Guardar sede</b>.</li><li>En <b>Agregar horario</b>, elige categoría, día, hora y sede. Toca <b>Guardar horario</b>.</li><li>En <b>Agregar uniforme</b>, crea el titular, el alterno y el de portero.</li></ol><p class=nota>Las familias ven este horario en su panel.</p></div><div class="cel"><img src="../img/manual/c-horario.webp" width="640" height="1247" loading="lazy" alt="Pantalla de ejemplo: crear sedes, horarios y uniformes"></div></div></details><details id="categorias" data-k="sub edades grupos"><summary>Cambiar las categorías</summary><div class="det sola"><div><p class="ruta">Entra a <b>Administración › Configuración</b></p><ol><li>En <b>Categorías estándar</b> cambia el nombre o quita las que no usas. Vienen 16, de Sub-6 a Mayores.</li><li>En <b>Categorías personalizadas</b> agrega las tuyas, como Iniciación o Baby.</li></ol></div></div></details><details id="clave" data-k="contraseña seguridad"><summary>Cambiar tu clave</summary><div class="det sola"><div><p class="ruta">Entra a <b>Administración › Mi club</b></p><ol><li>Baja hasta <b>Seguridad de la cuenta</b>.</li><li>Escribe la clave actual y dos veces la nueva.</li><li>Toca <b>Cambiar clave</b>.</li></ol></div></div></details></div></section>
+<section class="grupo" id="socios"><h2>Socios y profesores</h2><div class="lista"><details id="matricular" data-k="inscribir registrar nuevo jugador agregar socio inscripcion"><summary>Matricular deportistas</summary><div class="det"><div><p class="ruta">Entra a <b>Socios › Socios</b></p><ol><li>Toca <b>Enviar link de matrícula por WhatsApp</b>.</li><li>Elige a quién enviarlo: una familia o el grupo del club.</li><li>La familia llena los datos desde su celular.</li><li>El deportista aparece solo en tu lista.</li></ol></div><div class="cel"><img src="../img/manual/c-matricula.webp" width="640" height="1247" loading="lazy" alt="Pantalla de ejemplo: matricular deportistas"></div></div></details><details id="ficha" data-k="editar borrar eliminar carnet peso estatura beca becado hermanos descuento"><summary>Ver y editar la ficha de un deportista</summary><div class="det"><div><p class="ruta">Entra a <b>Socios › Socios</b></p><ol><li>Busca al deportista en <b>Tus socios / jugadores</b> y tócalo.</li><li>Ves su estado de pago, su teléfono y tus notas.</li><li>Toca <b>Ver ficha completa</b> para cambiar datos, foto, salud, crecimiento o carnet.</li><li>Si deja de asistir, cambia su estado a <b>En pausa</b> o <b>Inactivo</b>. Así conservas su historial.</li></ol></div><div class="cel"><img src="../img/manual/c-ficha.webp" width="640" height="1247" loading="lazy" alt="Pantalla de ejemplo: ver y editar la ficha de un deportista"></div></div></details><details id="acceso-familias" data-k="usuario padres clave portal acudiente"><summary>Dar acceso a las familias</summary><div class="det sola"><div><p class="ruta">Entra a <b>Socios › Socios</b></p><ol><li>Busca la tarjeta <b>Acceso para socios ya matriculados</b>.</li><li>Toca <b>Enviar por WhatsApp</b>. Es un solo enlace para todos.</li><li>Cada familia escribe el número de documento del deportista y crea su clave.</li></ol><p class=nota>También puedes crear un acceso uno por uno desde la ficha completa. Envíales el <b>manual para padres</b> desde Administración › Informes.</p></div></div></details><details id="profesores" data-k="entrenador tecnico usuario"><summary>Agregar profesores y darles acceso</summary><div class="det"><div><p class="ruta">Entra a <b>Socios › Profesores</b></p><ol><li>Escribe sus datos y marca las <b>categorías a cargo</b>. Toca <b>Guardar profesor</b>.</li><li>En la lista, toca el lápiz del profesor y ve a <b>Acceso con usuario y clave</b>.</li><li>Toca <b>Crear acceso del profesor</b>.</li><li>Toca <b>Enviar acceso por WhatsApp</b>.</li></ol><p class=nota>El profesor también puede llenar sus datos con el enlace de invitación.</p></div><div class="cel"><img src="../img/manual/c-profesores.webp" width="640" height="1247" loading="lazy" alt="Pantalla de ejemplo: agregar profesores y darles acceso"></div></div></details><details id="panel-profesor" data-k="entrenador permisos"><summary>Qué ve un profesor</summary><div class="det"><div><ol><li>Sus categorías, su horario y sus alumnos.</li><li>La asistencia del entrenamiento.</li><li>Equipos, partidos y torneos, con el botón <b>Ir a lo deportivo</b>.</li><li>No ve cobros ni datos administrativos.</li></ol></div><div class="cel"><img src="../img/manual/c-profepanel.webp" width="640" height="1247" loading="lazy" alt="Pantalla de ejemplo: qué ve un profesor"></div></div></details></div></section>
+<section class="grupo" id="pagos"><h2>Pagos</h2><div class="lista"><details id="configurar-cobro" data-k="pagar nequi daviplata banco mensualidad wompi pse valor"><summary>Configurar cómo te pagan</summary><div class="det"><div><p class="ruta">Entra a <b>Pagos › Cobros</b></p><ol><li>En <b>Cobro a socios</b> escribe el valor de la mensualidad.</li><li>Llena los medios que usas: billetera digital, cuenta bancaria, efectivo o link de pago.</li><li>Toca <b>Guardar cobro</b>.</li></ol><p class=nota>Esos datos salen en los recordatorios y en el panel de cada familia.</p></div><div class="cel"><img src="../img/manual/c-cobro.webp" width="640" height="1247" loading="lazy" alt="Pantalla de ejemplo: configurar cómo te pagan"></div></div></details><details id="cobrar" data-k="recordar mora deuda cartera vencido debe recordatorio correo"><summary>Cobrar por WhatsApp</summary><div class="det"><div><p class="ruta">Entra a <b>Pagos › Cobros</b></p><ol><li>Baja hasta <b>CRM de cobro</b>. Los socios ya están separados en vencidos, por vencer, al día y becados.</li><li>Toca <b>Enviar recordatorios pendientes</b> para cobrar a todos, uno tras otro.</li><li>O toca <b>Recordar por WhatsApp</b> en un solo deportista.</li><li>WhatsApp se abre con el mensaje escrito. Solo lo envías.</li></ol><p class=nota>Los envíos por correo los activa BioFutbol. Si los necesitas, pídelos por WhatsApp.</p></div><div class="cel"><img src="../img/manual/c-crm.webp" width="640" height="1247" loading="lazy" alt="Pantalla de ejemplo: cobrar por whatsapp"></div></div></details><details id="pagado" data-k="pagar pagaron pago recibo soporte comprobante abono"><summary>Registrar un pago y enviar el recibo</summary><div class="det sola"><div><p class="ruta">Entra a <b>Pagos › Cobros</b></p><ol><li>En <b>CRM de cobro</b>, busca al deportista.</li><li>Toca <b>Marcar pagado</b>. Revisa el valor y la fecha, y toca <b>Confirmar pago</b>.</li><li>Toca <b>Enviar soporte por WhatsApp</b> para mandarle el recibo.</li></ol><p class=nota>El deportista pasa a <b>Al día</b> y el pago suma en los reportes.</p></div></div></details><details id="cartera" data-k="mora deuda reporte pdf"><summary>Saber quién debe</summary><div class="det"><div><p class="ruta">Entra a <b>Pagos › Cobros</b></p><ol><li>Mira el <b>Resumen de cartera</b>: lo que esperas cobrar, lo que está en mora y lo que está por vencer.</li><li>Baja a <b>Reporte de cartera</b> y elige el estado o las fechas.</li><li>Toca <b>Generar PDF de cartera</b>.</li></ol></div><div class="cel"><img src="../img/manual/c-cartera.webp" width="640" height="1247" loading="lazy" alt="Pantalla de ejemplo: saber quién debe"></div></div></details><details id="finanzas" data-k="utilidad ingresos arriendo informe financiero"><summary>Registrar gastos y ver la ganancia</summary><div class="det"><div><p class="ruta">Entra a <b>Pagos › Reportes financieros</b></p><ol><li>En <b>Gastos del club</b> escribe el concepto, la categoría y el valor. Toca <b>Registrar gasto</b>.</li><li>Arriba ves ingresos, gastos y utilidad del mes.</li><li>Elige el periodo y toca <b>Generar informe financiero</b> para tener el PDF.</li></ol></div><div class="cel"><img src="../img/manual/c-finanzas.webp" width="640" height="1247" loading="lazy" alt="Pantalla de ejemplo: registrar gastos y ver la ganancia"></div></div></details></div></section>
+<section class="grupo" id="entrenamientos"><h2>Entrenamientos</h2><div class="lista"><details id="asistencia" data-k="lista faltaron presentes"><summary>Tomar asistencia</summary><div class="det"><div><p class="ruta">Entra a <b>Entrenamientos › Entrenamientos</b></p><ol><li>Elige la categoría y toca <b>Activar entrenamiento</b>.</li><li>Todos quedan presentes. Toca solo a los que faltaron.</li><li>Al terminar, toca <b>Finalizar</b>.</li></ol><p class=nota>Los profesores con acceso también la toman desde su celular.</p></div><div class="cel"><img src="../img/manual/c-asistencia.webp" width="640" height="1247" loading="lazy" alt="Pantalla de ejemplo: tomar asistencia"></div></div></details><details id="cancelar" data-k="lluvia festivo extra"><summary>Cancelar o agregar un entrenamiento</summary><div class="det"><div><p class="ruta">Entra a <b>Entrenamientos › Entrenamientos</b></p><ol><li>Para cancelar, elige el horario y la fecha, escribe el motivo y toca <b>Cancelar ese día</b>.</li><li>Para una sesión extra, llena <b>Entrenamiento adicional</b> y toca <b>Agregar entrenamiento adicional</b>.</li><li>Si no entrenan en festivos, desactiva esa opción.</li></ol><p class=nota>El horario de siempre no se borra.</p></div><div class="cel"><img src="../img/manual/c-cancelar.webp" width="640" height="1247" loading="lazy" alt="Pantalla de ejemplo: cancelar o agregar un entrenamiento"></div></div></details></div></section>
+<section class="grupo" id="partidos"><h2>Partidos y torneos</h2><p>Si no ves Equipos, Fixture o Torneos, escríbenos y te los activamos.</p><div class="lista"><details id="equipos" data-k="rival escudo"><summary>Crear equipos</summary><div class="det sola"><div><p class="ruta">Entra a <b>Entrenamientos › Equipos</b></p><ol><li>Escribe el nombre del equipo y su categoría.</li><li>Toca <b>Agregar equipo</b>.</li><li>Agrega también a los rivales, para programar partidos contra ellos.</li></ol></div></div></details><details id="programar" data-k="fixture calendario convocar"><summary>Programar un partido</summary><div class="det"><div><p class="ruta">Entra a <b>Partidos › Fixture</b></p><ol><li>Elige el equipo local, el visitante, la fecha y la hora.</li><li>Si quieres, agrega cancha, mapa, uniforme y torneo.</li><li>Toca <b>Programar partido</b>.</li><li>En el <b>Calendario de partidos</b>, toca <b>Compartir</b> para enviarlo por WhatsApp.</li></ol></div><div class="cel"><img src="../img/manual/c-partido.webp" width="640" height="1247" loading="lazy" alt="Pantalla de ejemplo: programar un partido"></div></div></details><details id="resultado" data-k="marcador goles tarjetas"><summary>Guardar un resultado</summary><div class="det"><div><p class="ruta">Entra a <b>Partidos › Fixture</b></p><ol><li>Busca el partido en el <b>Calendario de partidos</b>.</li><li>Escribe los goles de cada equipo.</li><li>Agrega los goleadores y las tarjetas.</li><li>Toca <b>Guardar resultado</b>.</li></ol><p class=nota>La tabla y los goleadores se actualizan solos.</p></div><div class="cel"><img src="../img/manual/c-resultado.webp" width="640" height="1247" loading="lazy" alt="Pantalla de ejemplo: guardar un resultado"></div></div></details><details id="tabla" data-k="posiciones puntos goleador"><summary>Ver la tabla y los goleadores</summary><div class="det"><div><p class="ruta">Entra a <b>Partidos › Tabla de posiciones</b></p><ol><li>La tabla se calcula con los resultados que guardas.</li><li>Para ver quién lleva más goles, pasa a la pestaña <b>Goleadores</b>.</li></ol></div><div class="cel"><img src="../img/manual/c-tabla.webp" width="640" height="1247" loading="lazy" alt="Pantalla de ejemplo: ver la tabla y los goleadores"></div></div></details><details id="llave" data-k="playoff eliminatoria final semifinal"><summary>Armar una llave de eliminación</summary><div class="det sola"><div><p class="ruta">Entra a <b>Partidos › Llave</b></p><ol><li>Elige cuántos equipos entran: 2, 4, 8 o 16.</li><li>Pon cada equipo en su posición.</li><li>Toca <b>Crear / rehacer llave</b>.</li><li>Guarda el resultado de cada cruce y el ganador avanza.</li></ol><p class=nota>Si rehaces la llave, se borran los resultados que tenía.</p></div></div></details><details id="torneos" data-k="campeonato amarilla roja sancion inscripcion"><summary>Manejar un torneo</summary><div class="det"><div><p class="ruta">Entra a <b>Partidos › Torneos</b></p><ol><li>En <b>Crear torneo</b> escribe nombre, fechas, sede y valor de inscripción. Toca <b>Guardar torneo</b>.</li><li>En <b>Inscripciones al torneo</b> marca quién ya pagó y recuérdale a quien falta.</li><li>En <b>Control disciplinario</b> revisa las tarjetas de cada jugador.</li></ol></div><div class="cel"><img src="../img/manual/c-torneos.webp" width="640" height="1247" loading="lazy" alt="Pantalla de ejemplo: manejar un torneo"></div></div></details></div></section>
+<section class="grupo" id="comunicacion"><h2>Comunicación</h2><div class="lista"><details id="imagenes" data-k="instagram facebook flyer afiche publicar cumpleaños"><summary>Crear una imagen para redes</summary><div class="det"><div><p class="ruta">Entra a <b>Comunicación › Imágenes</b></p><ol><li>Elige qué quieres publicar: jornada, próximo partido, resultado, cumpleaños u otra.</li><li>Elige el partido o el deportista. Los datos se llenan solos.</li><li>Elige el formato: <b>Historia</b> o <b>Cuadrada</b>.</li><li>Toca <b>Generar imagen</b> y luego <b>Compartir</b> o <b>Descargar</b>.</li></ol></div><div class="cel"><img src="../img/manual/c-imagenes.webp" width="640" height="1247" loading="lazy" alt="Pantalla de ejemplo: crear una imagen para redes"></div></div></details><details id="patrocinadores" data-k="aliado negocio logo"><summary>Agregar patrocinadores</summary><div class="det"><div><p class="ruta">Entra a <b>Comunicación › Patrocinadores</b></p><ol><li>Escribe el nombre del negocio, el nivel y su oferta.</li><li>Sube el logo y toca <b>Guardar patrocinador</b>.</li><li>Para anunciarlo, ve a <b>Imágenes</b> y elige <b>Patrocinador / Aliado</b>.</li></ol></div><div class="cel"><img src="../img/manual/c-patro.webp" width="640" height="1247" loading="lazy" alt="Pantalla de ejemplo: agregar patrocinadores"></div></div></details></div></section>
+<section class="grupo" id="informes"><h2>Informes y documentos</h2><div class="lista"><details id="excusa" data-k="colegio permiso carta certificado"><summary>Hacer una excusa o constancia</summary><div class="det"><div><p class="ruta">Entra a <b>Administración › Informes</b></p><ol><li>Elige el deportista, la actividad y la fecha.</li><li>Si quieres, agrega hora, lugar y observaciones.</li><li>Toca <b>Generar excusa (PDF)</b>.</li><li>Toca <b>Enviar por WhatsApp</b> para mandarla a la familia.</li></ol></div><div class="cel"><img src="../img/manual/c-excusa.webp" width="640" height="1247" loading="lazy" alt="Pantalla de ejemplo: hacer una excusa o constancia"></div></div></details><details id="nutricion" data-k="peso estatura imc salud"><summary>Revisar el estado nutricional</summary><div class="det"><div><p class="ruta">Entra a <b>Administración › Informes</b></p><ol><li>Registra peso y estatura en la ficha completa de cada deportista.</li><li>En <b>Estado nutricional del club</b> filtra por categoría.</li><li>Toca <b>Generar PDF del estado nutricional</b>.</li></ol><p class=nota>Es una guía. No reemplaza al médico ni al nutricionista.</p></div><div class="cel"><img src="../img/manual/c-nutri.webp" width="640" height="1247" loading="lazy" alt="Pantalla de ejemplo: revisar el estado nutricional"></div></div></details><details id="jugadores" data-k="lista pdf reporte planilla"><summary>Sacar el listado de jugadores</summary><div class="det sola"><div><p class="ruta">Entra a <b>Administración › Informes</b></p><ol><li>Baja a <b>Reporte de jugadores</b>.</li><li>Filtra por categoría o por fecha de inscripción.</li><li>Toca <b>Generar PDF de jugadores</b>.</li></ol></div></div></details></div></section>
+<section class="grupo" id="medida"><div class="medida"><h2>BioFutbol se ajusta a tu club</h2><p>Cada club o escuela trabaja distinto. Estas funciones no vienen encendidas: las activamos y las adaptamos cuando tu club las pide.</p><div class="fila"><a class="btn am" href="https://wa.me/573505457420?text=Hola%2C%20quiero%20activar%20funciones%20a%20la%20medida%20para%20mi%20club%20en%20BioFutbol" target="_blank" rel="noopener">Pedir una función</a><a class="btn" href="demo.html">Probarlas en la demo</a></div></div><div class="lista"><details id="firmas" data-k="firma digital permiso viaje autorizacion"><summary>Firmar documentos desde el celular</summary><div class="det"><div><p class="ruta">Entra a <b>A tu medida › Documentos</b></p><ol><li>Elige el documento: excusa, constancia, autorización de viaje, normas, convenio de beca o carta libre.</li><li>Firma con el dedo o sube la foto de tu firma.</li><li>Envíalo a la familia para que firme desde su celular.</li><li>Descarga el PDF con las firmas y el escudo.</li></ol></div><div class="cel"><img src="../img/manual/m-firmas.webp" width="640" height="1247" loading="lazy" alt="Pantalla de ejemplo: firmar documentos desde el celular"></div></div></details><details id="nomina" data-k="sueldo salario quincena profesores pagar"><summary>Pagar la nómina</summary><div class="det"><div><p class="ruta">Entra a <b>A tu medida › Nómina</b></p><ol><li>Elige la quincena o el mes.</li><li>En <b>Novedades</b> anota adelantos, extras o descuentos.</li><li>Revisa el total y toca <b>Aprobar nómina</b>.</li><li>Cada pago deja un recibo y suma en los gastos del club.</li></ol></div><div class="cel"><img src="../img/manual/m-nomina.webp" width="640" height="1247" loading="lazy" alt="Pantalla de ejemplo: pagar la nómina"></div></div></details><details id="presupuesto" data-k="tope gastos fijos"><summary>Cuidar el presupuesto</summary><div class="det"><div><p class="ruta">Entra a <b>A tu medida › Presupuesto</b></p><ol><li>Pon un tope para cada categoría con <b>Cambiar los topes</b>.</li><li>Registra los gastos y paga los fijos del mes.</li><li>La app te avisa antes de pasarte.</li></ol></div><div class="cel"><img src="../img/manual/m-presupuesto.webp" width="640" height="1247" loading="lazy" alt="Pantalla de ejemplo: cuidar el presupuesto"></div></div></details><details id="informe-mensual" data-k="calificar desempeño notas boletin"><summary>Enviar el informe mensual</summary><div class="det"><div><p class="ruta">Entra a <b>A tu medida › Informe mensual</b></p><ol><li>Toca <b>Valorar</b> y califica al deportista.</li><li>La asistencia y los partidos se llenan solos.</li><li>Revisa el informe con <b>Ver</b> y envíalo a la familia.</li></ol></div><div class="cel"><img src="../img/manual/m-informe.webp" width="640" height="1247" loading="lazy" alt="Pantalla de ejemplo: enviar el informe mensual"></div></div></details><details id="inscripcion-firma" data-k="matricula ficha"><summary>Inscribir con firma</summary><div class="det"><div><p class="ruta">Entra a <b>A tu medida › Inscripción</b></p><ol><li>La familia llena la ficha y firma desde su celular.</li><li>Tú tocas <b>Revisar</b> y compruebas los datos.</li><li>Al aprobarla, el deportista pasa a tu lista de socios.</li></ol></div><div class="cel"><img src="../img/manual/m-inscripcion.webp" width="640" height="1247" loading="lazy" alt="Pantalla de ejemplo: inscribir con firma"></div></div></details><details id="alineacion" data-k="convocatoria formacion en vivo titular suplente"><summary>Armar la alineación y llevar el partido</summary><div class="det"><div><p class="ruta">Entra a <b>A tu medida › Alineación</b></p><ol><li>Elige la formación y toca un puesto para poner al jugador.</li><li>Toca <b>Enviar la convocatoria</b>.</li><li>El día del partido, toca <b>Iniciar partido</b> y anota goles y tarjetas.</li><li>Toca <b>Compartir el marcador</b> cuando quieras.</li></ol></div><div class="cel"><img src="../img/manual/m-alineacion.webp" width="640" height="1247" loading="lazy" alt="Pantalla de ejemplo: armar la alineación y llevar el partido"></div></div></details><details id="perfiles" data-k="permisos roles coordinador delegado"><summary>Dar permisos por cargo</summary><div class="det"><div><p class="ruta">Entra a <b>A tu medida › Perfiles</b></p><ol><li>Mira qué ve cada cargo: dirección, coordinación, entrenador, delegado y familia.</li><li>Dinos quiénes trabajan en tu club.</li><li>Dejamos a cada persona con acceso solo a lo suyo.</li></ol></div><div class="cel"><img src="../img/manual/m-perfiles.webp" width="640" height="1247" loading="lazy" alt="Pantalla de ejemplo: dar permisos por cargo"></div></div></details><details id="pedir" data-k="personalizar funcion nueva especial"><summary>Pedir algo que solo hace tu club</summary><div class="det"><div><ol><li>Abre la demo y entra a <b>A tu medida › Arma tu app</b>.</li><li>Marca las funciones que quieres y escribe qué más necesitas.</li><li>Toca <b>Pedir mi app a la medida</b>. Nos llega por WhatsApp.</li><li>Te respondemos por ese mismo chat.</li></ol></div><div class="cel"><img src="../img/manual/m-medida.webp" width="640" height="1247" loading="lazy" alt="Pantalla de ejemplo: pedir algo que solo hace tu club"></div></div></details></div></section>
+</div></div></main>
+<footer class="cierre"><div class="caja"><h2>¿Te quedó una duda?</h2><p>Escríbenos y te ayudamos a resolverla.</p><a class="btn am" href="https://wa.me/573505457420?text=Hola%2C%20tengo%20una%20duda%20sobre%20el%20manual%20del%20club%20de%20BioFutbol" target="_blank" rel="noopener">Escribir por WhatsApp</a><small>Las imágenes son de la demo, con personas y datos ficticios. En tu panel los botones están en el mismo lugar, pero cambian los colores y el escudo.</small></div></footer>
+<script src="js/manual.js"></script>
 </body>
 </html>

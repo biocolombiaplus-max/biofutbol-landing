@@ -52,4 +52,7 @@
 
 @media(max-width:400px){
   .carnet-card{width:335px;height:532px;transform-origin:top center}
+  /* La tarjeta es más baja: se encoge el encabezado para que el estado no tape la categoría. */
+  .carnet-hdr{height:142px}.carnet-body{top:142px}
+  .carnet-photo{width:92px;height:92px}
 }

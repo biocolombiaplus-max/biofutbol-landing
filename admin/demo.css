@@ -81,7 +81,7 @@ h2,h3,.ht-name,.club-hdr-name,.stat .n,.hero-stat .n,.ch-title,.ch-stat b{font-f
 .md-marcador{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;text-align:center;background:var(--noche);color:#fff;border-radius:16px;padding:18px 12px}.md-marcador strong{display:block;font:800 3.2rem/1 var(--t);margin-top:6px}.md-marcador span{font-size:.95rem}.md-reloj{background:var(--am);color:var(--tinta);font:800 1.1rem var(--t);font-variant-numeric:tabular-nums;border-radius:8px;padding:6px 10px}
 .md-eventos{list-style:none;margin:16px 0}.md-eventos li{padding:10px 0;border-top:1px solid var(--card-b)}.md-eventos b{color:var(--campo);display:inline-block;min-width:34px}
 .md-perfil h3{font-size:1.5rem}.md-perfil h4{font-weight:700;margin-bottom:8px}.md-perfil ul{list-style:none}.md-perfil li{display:flex;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--card-b)}.md-perfil li i{color:#12A150;width:18px}.md-perfil .no li,.md-perfil .no li i{color:var(--gray-d)}
-.md-modal{position:fixed;inset:0;z-index:9990;background:#03140bb3;display:grid;place-items:center;padding:20px;font-size:1rem}.md-hoja{background:#fff;border-radius:22px;width:min(480px,100%);max-height:calc(100dvh - 40px);display:flex;flex-direction:column;overflow:hidden}.md-hoja.ancha{width:min(680px,100%)}
+.md-modal{position:fixed;inset:0;z-index:9998;background:#03140bb3;display:grid;place-items:center;padding:20px;font-size:1rem}.md-hoja{background:#fff;border-radius:22px;width:min(480px,100%);max-height:calc(100dvh - 40px);display:flex;flex-direction:column;overflow:hidden}.md-hoja.ancha{width:min(680px,100%)}
 .md-hoja-cab{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 14px 12px 24px}.md-hoja-cab h3{font-size:1.3rem;line-height:1.2}.md-x{border:0;background:var(--card2);width:44px;height:44px;border-radius:12px;font-size:1.1rem;cursor:pointer;color:var(--tinta)}.md-hoja-cuerpo{overflow:auto;padding:6px 24px 24px}
 .md-acciones{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.md-acciones .btn{flex:1 1 auto}
 .md-papel{border:1px solid var(--card-b2);border-radius:14px;padding:24px;line-height:1.6}.md-papel header{display:flex;gap:14px;align-items:center;border-bottom:3px solid var(--campo);padding-bottom:14px;margin-bottom:18px}.md-papel svg{width:32px;height:45px}.md-papel header b{display:block;font:800 1.1rem var(--t)}.md-papel header span{color:var(--gray);font-size:.92rem}.md-papel h4{font:800 1.25rem var(--t);margin-bottom:10px}.md-papel p{margin-bottom:12px}
@@ -108,3 +108,9 @@ h2,h3,.ht-name,.club-hdr-name,.stat .n,.hero-stat .n,.ch-title,.ch-stat b{font-f
 }
 @media(prefers-reduced-motion:reduce){.ad-banner .ad-track-inner{animation:none}}
 .next-training-card{margin-top:12px!important}.tabs{gap:2px}.tab-btn{padding:10px 13px}
+
+/* Listas y plantillas: íconos planos */
+.club-hdr{flex:1;min-width:0}.club-hdr-name{text-wrap:balance}
+.pat-logo-empty:not([style*="background"]),.cumple-card .pat-logo-empty,.tpl-card-ico{background:var(--menta)!important;color:var(--campo)!important;box-shadow:none!important}.tpl-card-ico i{color:var(--campo)!important}
+@media(max-width:760px){.topbar .user-email{display:none}.club-hdr{width:auto!important}.top-actions{width:auto!important;flex:none!important;margin:0!important}.club-hdr>div{min-width:0}.club-hdr-name{font-size:1.12rem}}
+.ch-stat{padding:10px}.ch-stat b{font-size:clamp(1rem,4.3vw,1.4rem)!important;white-space:nowrap}

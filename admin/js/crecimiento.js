@@ -31,7 +31,7 @@ function crecDibujarLinea(canvas, puntos, opts) {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, cssW, alto);
 
-  const padL = 40, padR = 12, padT = 18, padB = 24;
+  const padL = 40, padR = 34, padT = 18, padB = 24;
   const plotW = cssW - padL - padR;
   const plotH = alto - padT - padB;
 
