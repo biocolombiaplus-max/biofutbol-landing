@@ -158,6 +158,10 @@ footer{background:var(--noche);color:#fff;padding-block:34px;border-top:1px soli
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 img[src*="club-heroes"]{clip-path:circle(47%)}
 @media(max-width:640px){#p-profesores .escena>img,#p-torneos .escena>img{margin-bottom:26px}#p-profesores .escena,#p-torneos .escena{height:auto}}
+.medida{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px clamp(24px,5vw,72px);align-items:center;margin-top:14px;border-radius:20px;padding:clamp(22px,3vw,36px);background:repeating-linear-gradient(90deg,var(--campo) 0 110px,var(--campo2) 110px 220px)}.medida h3{font-size:clamp(24px,2.500vw,32px);font-weight:800;font-stretch:118%}.medida div>p{margin-top:8px}
+.pide label{font-weight:600;display:block;margin-bottom:8px}.fila{display:flex;gap:10px}.fila input{flex:1;height:60px;border:0;border-radius:12px;background:#fff;color:var(--tinta);padding:0 18px;font:800 26px var(--t);font-stretch:112%}.fila input::placeholder{color:#6B7F74;font-weight:600;font-size:20px}.fila .btn{min-height:60px}.medida #medidaNota{font-size:15px;min-height:1.55em}
+.plan.sirve{box-shadow:0 0 0 4px var(--noche),0 0 0 8px var(--am)}
+@media(max-width:760px){.medida{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){.fila{flex-direction:column}.fila input{flex:none;width:100%}}
 </style>
 <!-- Meta Pixel Code -->
 <script>
@@ -257,6 +261,10 @@ fbq('track', 'PageView');
   <div class="opciones"><div class="seg" id="priceCountryPills" role="group" aria-label="País"><button type="button" class="price-pill on" data-pais="CO">Colombia</button><button type="button" class="price-pill" data-pais="VE">Venezuela</button><button type="button" class="price-pill" data-pais="EC">Ecuador</button><button type="button" class="price-pill" data-pais="MX">México</button><button type="button" class="price-pill" data-pais="OTRO">Otro país</button></div>
     <div class="seg" id="priceBillingToggle" role="group" aria-label="Forma de pago"><button type="button" class="price-pill on" data-billing="mensual">Mensual</button><button type="button" class="price-pill" data-billing="anual">Anual, 2 meses gratis</button></div></div>
   <div id="priceCardsWrap"></div>
+  <form class="medida" id="planMedida" novalidate>
+    <div><h3>Personalizado</h3><p>¿Tu club tiene más de <span class="tope">800</span> deportistas o varias sedes? Escribe cuántos son y te armamos un plan a tu medida.</p></div>
+    <div class="pide"><label for="medidaNum">Número de deportistas</label><div class="fila"><input id="medidaNum" type="text" inputmode="numeric" autocomplete="off" maxlength="7" placeholder="Ej: 1.200" aria-describedby="medidaNota"><a class="btn am gr" id="medidaBtn" href="https://wa.me/573505457420" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg><span>Cotizar</span></a></div><p id="medidaNota" role="status"></p></div>
+  </form>
   <ul class="incluye"><li><svg class="i" aria-hidden="true"><use href="#i-si"/></svg>App con tu escudo y tus colores</li><li><svg class="i" aria-hidden="true"><use href="#i-si"/></svg>Matrículas y cobros automáticos</li><li><svg class="i" aria-hidden="true"><use href="#i-si"/></svg>Comunicación por WhatsApp</li><li><svg class="i" aria-hidden="true"><use href="#i-si"/></svg>Implementación y capacitación gratis</li><li><svg class="i" aria-hidden="true"><use href="#i-si"/></svg>Soporte con personas reales</li><li><svg class="i" aria-hidden="true"><use href="#i-si"/></svg>Sin contrato de permanencia</li></ul>
   <p class="nota" id="priceFootnote">El valor es fijo dentro de tu rango: no cobramos por cada deportista adicional. Pago seguro con ePayco o transferencia.</p>
 </div></section>
@@ -380,7 +388,8 @@ if (location.search.indexOf("pago=exitoso") !== -1) {
 
 // ── Planes ── valor fijo por rango; el anual equivale a 10 meses.
 (function () {
-  var RANGOS = [['Básico', 'Hasta 100 deportistas'], ['Esencial', '101 a 200 deportistas'], ['Avanzado', '201 a 400 deportistas'], ['Premium', 'Más de 401 deportistas']];
+  var TOPE = [100, 200, 400, 800]; // hasta cuántos deportistas cubre cada plan; más que el último, plan personalizado
+  var RANGOS = [['Básico', 'Hasta 100 deportistas'], ['Esencial', '101 a 200 deportistas'], ['Avanzado', '201 a 400 deportistas'], ['Premium', '401 a ' + TOPE[3] + ' deportistas']];
   var VALOR = { CO: [79000, 139000, 180000, 240000], USD: [25, 45, 60, 80] };
   var NOMBRE = { CO: 'Colombia', VE: 'Venezuela', EC: 'Ecuador', MX: 'México', OTRO: 'tu país' };
   var pais = 'CO', pago = 'mensual';
@@ -401,8 +410,27 @@ if (location.search.indexOf("pago=exitoso") !== -1) {
     var b = e.target.closest('[data-plan]');
     if (b) pagarConEpayco(b.dataset.plan, +b.dataset.monto, pais === 'CO' ? 'cop' : 'usd', EPAYCO_PAIS_CODIGO[pais], pago);
   });
+  // Plan personalizado: el mensaje de WhatsApp sale con el número escrito.
+  var num = $('medidaNum'), btn = $('medidaBtn'), nota = $('medidaNota');
+  function medida() {
+    var n = +num.value.replace(/\D/g, ''), i = TOPE.findIndex(function (t) { return n <= t; }), plan = n > 0 && i >= 0 ? RANGOS[i][0] : '';
+    num.value = n ? n.toLocaleString('es-CO', { useGrouping: 'always' }) : '';
+    nota.textContent = plan ? 'Con ' + n + ' deportistas te sirve el plan ' + plan + '.' : n ? 'Te respondemos por WhatsApp con el valor para ' + num.value + ' deportistas.' : '';
+    btn.lastElementChild.textContent = plan ? 'Ver plan ' + plan : 'Cotizar';
+    todos('.plan').forEach(function (p, k) { p.classList.toggle('sirve', !!plan && k === i); });
+    btn.href = plan ? '#priceCardsWrap' : 'https://wa.me/573505457420?text=' + encodeURIComponent('Hola, quiero cotizar el plan personalizado de BioFutbol. Mi club' + (pais === 'OTRO' ? '' : ' está en ' + NOMBRE[pais] + ' y') + ' tiene ' + num.value + ' deportistas. Prefiero pago ' + pago + '.');
+    btn.target = plan ? '' : '_blank';
+    return n;
+  }
+  num.addEventListener('input', medida);
+  btn.addEventListener('click', function (e) {
+    if (!medida()) { e.preventDefault(); e.stopPropagation(); nota.textContent = 'Escribe cuántos deportistas tiene tu club.'; num.focus(); }
+    else if (btn.getAttribute('href')[0] === '#') { e.preventDefault(); document.querySelector('.plan.sirve').scrollIntoView({ block: 'center' }); }
+  });
+  $('planMedida').addEventListener('submit', function (e) { e.preventDefault(); btn.click(); });
+  todos('.tope').forEach(function (t) { t.textContent = TOPE[3]; });
   function marcar(id, k, v) { todos('.price-pill', $(id)).forEach(function (b) { b.classList.toggle('on', b.dataset[k] === v); b.setAttribute('aria-pressed', b.dataset[k] === v); }); }
-  function poner() { marcar('priceCountryPills', 'pais', pais); marcar('priceBillingToggle', 'billing', pago); pintar(); }
+  function poner() { marcar('priceCountryPills', 'pais', pais); marcar('priceBillingToggle', 'billing', pago); pintar(); medida(); }
   $('priceCountryPills').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; pais = b.dataset.pais; try { localStorage.setItem('bf_pais', pais); } catch (x) {} poner(); });
   $('priceBillingToggle').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { pago = b.dataset.billing; poner(); } });
   // El país sale de lo que eligió antes o de la zona horaria del equipo; se cambia en los planes.
