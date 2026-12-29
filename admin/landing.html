@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>Imágenes de la landing | Panel BioFutbol</title>
 <meta name="robots" content="noindex, nofollow">
@@ -27,6 +27,13 @@
 .trust-logo-add:hover{border-color:var(--green);color:var(--green-d)}
 .trust-logo-add i{font-size:1.1rem}
 </style>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="BioFutbol">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0B6B37">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="vidrio.css?v=1">
 </head>
 <body data-titulo="Imágenes de la página">
 <div class="container">
@@ -407,5 +414,6 @@ function mostrarExito(msg) {
   setTimeout(function () { box.style.display = "none"; }, 3500);
 }
 </script>
+<script src="js/pantalla.js?v=1"></script>
 </body>
 </html>

@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>Crear mi acceso | BioFutbol</title>
 <meta name="description" content="Crea tu usuario y clave para entrar a tu panel de deportista.">
@@ -22,6 +22,13 @@
 .step.activo{display:block}
 </style>
 <link rel="stylesheet" href="panel.css?v=4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="BioFutbol">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0B6B37">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="vidrio.css?v=1">
 </head>
 <body>
 <div class="auth-shell">
@@ -303,5 +310,6 @@ document.getElementById("formCrear").addEventListener("submit", function (e) {
 });
 </script>
 <script src="js/ver-clave.js?v=1"></script>
+<script src="js/pantalla.js?v=1"></script>
 </body>
 </html>

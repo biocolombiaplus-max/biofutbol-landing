@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>Precios | Panel BioFutbol</title>
 <meta name="robots" content="noindex, nofollow">
@@ -21,6 +21,13 @@
 .pr-club .pr-nota{color:var(--green-d);font-weight:700}.pr-bot{display:flex;gap:8px;min-width:210px}.card>p{color:var(--gray);font-size:.88rem;margin-bottom:14px}
 @media(max-width:760px){.pr-fila{grid-template-columns:1fr 1fr}.pr-fila>div:first-child{grid-column:1/-1}.pr-club{grid-template-columns:1fr}.pr-bot:empty{display:none}.pr-dinero input{font-size:16px}#prBuscar{width:100%;font-size:16px}}
 </style>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="BioFutbol">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0B6B37">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="vidrio.css?v=1">
 </head>
 <body data-titulo="Precios">
 <div class="container">
@@ -149,5 +156,6 @@ $("prClubes").addEventListener("click", function (e) {
   }).catch(function (err) { b.disabled = false; fallo(err); });
 });
 </script>
+<script src="js/pantalla.js?v=1"></script>
 </body>
 </html>

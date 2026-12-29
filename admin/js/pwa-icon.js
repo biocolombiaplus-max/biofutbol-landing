@@ -85,9 +85,10 @@ function pwaAplicarIconoClub(club, startUrl) {
     const manifest = {
       name: (club.clubNombre || "BioFutbol") + " · BioFutbol",
       short_name: (club.clubNombre || "BioFutbol").slice(0, 16),
-      start_url: startUrl,
-      scope: "./",
+      start_url: new URL(startUrl, location.href).href,
+      scope: new URL("./", location.href).href,
       display: "standalone",
+      display_override: ["fullscreen", "standalone"],
       background_color: "#0B1626",
       theme_color: "#0B1626",
       icons: [

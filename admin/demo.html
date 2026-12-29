@@ -2,14 +2,14 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>Demo — Panel del club | BioFutbol</title>
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:title" content="BioFutbol — Demo del panel">
 <meta property="og:description" content="Recorre el panel completo de BioFutbol con datos de ejemplo: asistencia en vivo, torneos, profesores, imágenes para redes y mucho más.">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0B1626">
+<meta name="theme-color" content="#0B6B37">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -466,6 +466,8 @@ body{padding-top:env(safe-area-inset-top)}
 </style>
 <link rel="stylesheet" href="panel.css?v=4">
 <link rel="stylesheet" href="ficha.css?v=1">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="vidrio.css?v=1">
 </head>
 <body>
 <div class="demo-banner">
@@ -1709,7 +1711,7 @@ body{padding-top:env(safe-area-inset-top)}
 <script src="js/cobros.js"></script>
 <script src="js/config-club.js"></script>
 <script src="js/audit.js"></script>
-<script src="js/pwa-icon.js"></script>
+<script src="js/pwa-icon.js?v=2"></script>
 <script src="js/cobros-demo-wa.js"></script>
 <script>
 window.BIOAGENTE_FAQ = [
@@ -1891,7 +1893,7 @@ document.getElementById("btnReferirWhatsapp").addEventListener("click", function
 // Para que cuando el club "agregue a inicio" desde su celular, salga el
 // escudo de SU club (no el logo genérico de BioFutbol) — con un acabado
 // premium (fondo con la identidad de BioFutbol + resplandor con el color
-// del club). El generador compartido vive en js/pwa-icon.js.
+// del club). El generador compartido vive en js/pwa-icon.js?v=2.
 function aplicarIconoDelClub(cliente) {
   pwaAplicarIconoClub(cliente, "./club-panel.html");
 }
@@ -5508,5 +5510,6 @@ setTimeout(function () { tourMostrarBienvenida(); }, 900);
 <script src="js/firmas.js"></script>
 <script src="js/demo-medida.js"></script>
 <script src="js/ver-clave.js?v=1"></script>
+<script src="js/pantalla.js?v=1"></script>
 </body>
 </html>
