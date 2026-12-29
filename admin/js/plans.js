@@ -7,8 +7,8 @@
 const PLANES = {
   basico: { label: "Básico, hasta 100 deportistas", hasta: 100, cop: 79000, usd: 25 },
   esencial: { label: "Esencial, 101 a 200 deportistas", hasta: 200, cop: 139000, usd: 45 },
-  avanzado: { label: "Avanzado, 201 a 400 deportistas", hasta: 400, cop: 180000, usd: 60 },
-  premium: { label: "Premium, 401 a 800 deportistas", hasta: 800, cop: 240000, usd: 80 },
+  avanzado: { label: "Avanzado, 201 a 400 deportistas", hasta: 400, cop: 240000, usd: 70 },
+  premium: { label: "Premium, 401 a 800 deportistas", hasta: 800, cop: 450000, usd: 130 },
   personalizado: { label: "Personalizado, más de 800 deportistas", hasta: Infinity, cop: 0, usd: 0 }
 };
 
