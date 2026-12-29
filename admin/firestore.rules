@@ -37,6 +37,28 @@ service cloud.firestore {
         get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.get("rol", "") != "comercial";
     }
 
+    // Una persona de ventas solo ve los clubes que tiene asignados y los que
+    // están en venta (porVender). Los demás clientes son del propietario.
+    function equipoLee() {
+      return esPropietario() || (esSuperAdmin() &&
+        (resource.data.comercial == request.auth.uid || resource.data.porVender == true));
+    }
+    function equipoDeja() {
+      return esPropietario() || (esSuperAdmin() &&
+        (request.resource.data.comercial == request.auth.uid || request.resource.data.porVender == true));
+    }
+    // Lo mismo, para lo que cuelga de un club.
+    function atiende(d) {
+      return esSuperAdmin() && (d.get("comercial", "") == request.auth.uid || d.get("porVender", false) == true);
+    }
+    function equipoDelClub(clienteId) {
+      return esPropietario() || atiende(get(/databases/$(database)/documents/clientes/$(clienteId)).data);
+    }
+    // La venta crea el club y su marca al mismo tiempo.
+    function equipoDelClubAlGuardar(clienteId) {
+      return esPropietario() || atiende(getAfter(/databases/$(database)/documents/clientes/$(clienteId)).data);
+    }
+
     function esDuenoDelClub(clienteId) {
       return request.auth != null &&
         get(/databases/$(database)/documents/clientes/$(clienteId)).data.authUid == request.auth.uid;
@@ -62,20 +84,21 @@ service cloud.firestore {
     match /clientes/{clienteId} {
       // El precio lo pone solo BioFutbol: ni el registro público ni el club
       // pueden escribir su plan acordado, su precio o su suspensión.
-      allow create: if esSuperAdmin() || !request.resource.data.keys().hasAny(
-        ["precioClub", "mensualidadPlan", "deportistasPautados", "valorPorDeportista"]);
+      allow create: if equipoDeja() || !request.resource.data.keys().hasAny(
+        ["precioClub", "mensualidadPlan", "deportistasPautados", "valorPorDeportista", "comercial", "vendidoPor"]);
       // Un profesor también puede leer el documento completo de su club:
       // requireClub() (club-panel.html) lo necesita para mostrarle equipos,
       // fixture y torneos (colores, módulos activos, categorías...), igual
       // que ya puede escribir en esas mismas colecciones.
-      allow read: if esSuperAdmin() ||
+      allow read: if equipoLee() ||
         (request.auth != null && resource.data.authUid == request.auth.uid) ||
         esProfesorDelClub(clienteId);
-      allow update: if esSuperAdmin() ||
+      allow update: if (equipoLee() && equipoDeja()) ||
         (request.auth != null && resource.data.authUid == request.auth.uid &&
          !request.resource.data.diff(resource.data).affectedKeys().hasAny(["accesoSuspendido", "plan", "precioClub",
            "mensualidadPlan", "planNegociadoActivo", "deportistasPautados", "valorPorDeportista",
-           "estado", "pagos", "proximoPago", "monedaPago"]));
+           "estado", "pagos", "proximoPago", "monedaPago",
+           "comercial", "comercialNombre", "comercialDesde", "vendidoPor", "porVender"]));
       allow delete: if esPropietario();
     }
 
@@ -87,11 +110,11 @@ service cloud.firestore {
     // leen si su club está suspendido, así que solo el súper-admin lo toca).
     match /clientes/{clienteId}/publico/{docId} {
       allow read: if true;
-      allow create: if esSuperAdmin() || esDuenoDelClub(clienteId);
-      allow update: if esSuperAdmin() ||
+      allow create: if equipoDelClubAlGuardar(clienteId) || esDuenoDelClub(clienteId);
+      allow update: if equipoDelClubAlGuardar(clienteId) ||
         (esDuenoDelClub(clienteId) &&
          request.resource.data.get("accesoSuspendido", false) == resource.data.get("accesoSuspendido", false));
-      allow delete: if esSuperAdmin() || esDuenoDelClub(clienteId);
+      allow delete: if equipoDelClubAlGuardar(clienteId) || esDuenoDelClub(clienteId);
     }
 
     // Autoservicio de acceso (admin/socio-acceso.html): un deportista que ya
@@ -120,8 +143,8 @@ service cloud.firestore {
       // Los profesores también pueden listar y actualizar (necesitan ver a
       // sus alumnos y, al finalizar la asistencia, sumar sus estadísticas de
       // entrenamientosAsistidos/Programados) — pero no borrar.
-      allow list, update: if esSuperAdmin() || esDuenoDelClub(clienteId) || esProfesorDelClub(clienteId) || puedeAutoreclamarSocio();
-      allow delete: if esSuperAdmin() || esDuenoDelClub(clienteId);
+      allow list, update: if equipoDelClub(clienteId) || esDuenoDelClub(clienteId) || esProfesorDelClub(clienteId) || puedeAutoreclamarSocio();
+      allow delete: if equipoDelClub(clienteId) || esDuenoDelClub(clienteId);
     }
 
     // Índice liviano documento -> socio, solo para que registro-socio.html
@@ -138,7 +161,7 @@ service cloud.firestore {
       // documento, en vez de quedar bloqueada para siempre con un "ya estás
       // registrado" sin que exista ningún socio real detrás. Nunca permite
       // tocar un índice que sí apunta a un socio real.
-      allow update, delete: if esSuperAdmin() || esDuenoDelClub(clienteId) ||
+      allow update, delete: if equipoDelClub(clienteId) || esDuenoDelClub(clienteId) ||
         (resource != null && !exists(/databases/$(database)/documents/clientes/$(clienteId)/socios/$(resource.data.socioId)));
     }
 
@@ -147,7 +170,7 @@ service cloud.firestore {
     // hinchas y familias), escritura solo del súper-admin o el club dueño.
     match /clientes/{clienteId}/modulos/{docId} {
       allow read: if true;
-      allow write: if esSuperAdmin() || esDuenoDelClub(clienteId);
+      allow write: if equipoDelClub(clienteId) || esDuenoDelClub(clienteId);
     }
     // Equipos y partidos (fixture): además del dueño, un profesor del club
     // también puede crearlos/editarlos — es lo deportivo del día a día
@@ -156,52 +179,52 @@ service cloud.firestore {
     // que siguen siendo solo del dueño.
     match /clientes/{clienteId}/equipos/{docId} {
       allow read: if true;
-      allow write: if esSuperAdmin() || esDuenoDelClub(clienteId) || esProfesorDelClub(clienteId);
+      allow write: if equipoDelClub(clienteId) || esDuenoDelClub(clienteId) || esProfesorDelClub(clienteId);
     }
     match /clientes/{clienteId}/partidos/{docId} {
       allow read: if true;
-      allow write: if esSuperAdmin() || esDuenoDelClub(clienteId) || esProfesorDelClub(clienteId);
+      allow write: if equipoDelClub(clienteId) || esDuenoDelClub(clienteId) || esProfesorDelClub(clienteId);
     }
     match /clientes/{clienteId}/llave/{docId} {
       allow read: if true;
-      allow write: if esSuperAdmin() || esDuenoDelClub(clienteId);
+      allow write: if equipoDelClub(clienteId) || esDuenoDelClub(clienteId);
     }
     match /clientes/{clienteId}/patrocinadores/{docId} {
       allow read: if true;
-      allow write: if esSuperAdmin() || esDuenoDelClub(clienteId);
+      allow write: if equipoDelClub(clienteId) || esDuenoDelClub(clienteId);
     }
     // Gastos del club: información financiera interna, a diferencia de
     // patrocinadores/equipos/etc. no es pública — solo el súper-admin o el
     // propio club dueño pueden leerla y editarla.
     match /clientes/{clienteId}/gastos/{docId} {
-      allow read, write: if esSuperAdmin() || esDuenoDelClub(clienteId);
+      allow read, write: if equipoDelClub(clienteId) || esDuenoDelClub(clienteId);
     }
     match /clientes/{clienteId}/sedes/{docId} {
       allow read: if true;
-      allow write: if esSuperAdmin() || esDuenoDelClub(clienteId);
+      allow write: if equipoDelClub(clienteId) || esDuenoDelClub(clienteId);
     }
     match /clientes/{clienteId}/horarios/{docId} {
       allow read: if true;
-      allow write: if esSuperAdmin() || esDuenoDelClub(clienteId);
+      allow write: if equipoDelClub(clienteId) || esDuenoDelClub(clienteId);
     }
     match /clientes/{clienteId}/excepciones/{docId} {
       allow read: if true;
-      allow write: if esSuperAdmin() || esDuenoDelClub(clienteId);
+      allow write: if equipoDelClub(clienteId) || esDuenoDelClub(clienteId);
     }
     match /clientes/{clienteId}/uniformes/{docId} {
       allow read: if true;
-      allow write: if esSuperAdmin() || esDuenoDelClub(clienteId);
+      allow write: if equipoDelClub(clienteId) || esDuenoDelClub(clienteId);
     }
     match /clientes/{clienteId}/entrenamientos/{docId} {
       allow read: if true;
-      allow write: if esSuperAdmin() || esDuenoDelClub(clienteId) || esProfesorDelClub(clienteId);
+      allow write: if equipoDelClub(clienteId) || esDuenoDelClub(clienteId) || esProfesorDelClub(clienteId);
     }
     match /clientes/{clienteId}/profesores/{docId} {
       allow read: if true;
       // Un profesor puede autorregistrarse desde registro-profesor.html sin
       // necesitar sesión — igual que el autorregistro de socios.
       allow create: if true;
-      allow update, delete: if esSuperAdmin() || esDuenoDelClub(clienteId);
+      allow update, delete: if equipoDelClub(clienteId) || esDuenoDelClub(clienteId);
     }
     // Torneos: un profesor también puede crear el torneo, ver/editar su
     // información y registrar resultados y tarjetas (eso último ocurre en
@@ -209,11 +232,11 @@ service cloud.firestore {
     // exclusivas del dueño del club.
     match /clientes/{clienteId}/torneos/{docId} {
       allow read: if true;
-      allow write: if esSuperAdmin() || esDuenoDelClub(clienteId) || esProfesorDelClub(clienteId);
+      allow write: if equipoDelClub(clienteId) || esDuenoDelClub(clienteId) || esProfesorDelClub(clienteId);
     }
     match /clientes/{clienteId}/torneos/{torneoId}/inscripciones/{socioId} {
       allow read: if true;
-      allow write: if esSuperAdmin() || esDuenoDelClub(clienteId);
+      allow write: if equipoDelClub(clienteId) || esDuenoDelClub(clienteId);
     }
 
     // ── Gestión del club: documentos con firma, nómina e informe mensual ──
@@ -296,16 +319,16 @@ service cloud.firestore {
 
     match /sociosIndex/{uid} {
       allow read: if request.auth != null && request.auth.uid == uid;
-      allow create: if esSuperAdmin() || esDuenoDelClub(request.resource.data.clienteId) || puedeAutoreclamarSociosIndex(uid);
-      allow update: if esSuperAdmin() || esDuenoDelClub(request.resource.data.clienteId) || puedeAutoreclamarSociosIndex(uid);
-      allow delete: if esSuperAdmin() || (resource != null && esDuenoDelClub(resource.data.clienteId));
+      allow create: if equipoDelClub(request.resource.data.clienteId) || esDuenoDelClub(request.resource.data.clienteId) || puedeAutoreclamarSociosIndex(uid);
+      allow update: if equipoDelClub(request.resource.data.clienteId) || esDuenoDelClub(request.resource.data.clienteId) || puedeAutoreclamarSociosIndex(uid);
+      allow delete: if esPropietario() || (resource != null && (equipoDelClub(resource.data.clienteId) || esDuenoDelClub(resource.data.clienteId)));
     }
 
     // Mismo índice, pero para profesores/entrenadores.
     match /profesoresIndex/{uid} {
       allow read: if request.auth != null && request.auth.uid == uid;
-      allow create, update: if esSuperAdmin() || esDuenoDelClub(request.resource.data.clienteId);
-      allow delete: if esSuperAdmin() || (resource != null && esDuenoDelClub(resource.data.clienteId));
+      allow create, update: if equipoDelClub(request.resource.data.clienteId) || esDuenoDelClub(request.resource.data.clienteId);
+      allow delete: if esPropietario() || (resource != null && (equipoDelClub(resource.data.clienteId) || esDuenoDelClub(resource.data.clienteId)));
     }
 
     // Auditoría: la leen solo los propietarios de BioFutbol. Cualquier sesión
@@ -348,10 +371,20 @@ service cloud.firestore {
         (antes.get("ultimoEnvio", timestamp.value(0)) > request.time - duration.value(15, "m") &&
           d.get("paso", 0) == antes.get("paso", 0) - 1);
     }
+    // El equipo de ventas ve a quien pidió cotización en la página (acepta), lo
+    // que está en venta y lo suyo. Lo demás es del propietario.
+    function ventasLee() {
+      return esPropietario() || (esSuperAdmin() && (resource.data.acepta == true ||
+        resource.data.venta == true || resource.data.comercial == request.auth.uid));
+    }
+    function ventasDeja() {
+      return esPropietario() || (esSuperAdmin() && (request.resource.data.acepta == true ||
+        request.resource.data.venta == true || request.resource.data.comercial == request.auth.uid));
+    }
     match /prospectos/{docId} {
-      allow create: if esSuperAdmin() || solicitudValida();
-      allow read: if esSuperAdmin();
-      allow update: if esSuperAdmin() && esperaRespetada();
+      allow create: if ventasDeja() || solicitudValida();
+      allow read: if ventasLee();
+      allow update: if ventasLee() && ventasDeja() && esperaRespetada();
       allow delete: if esPropietario();
     }
     // Ritmo, firma y textos propios de los mensajes de venta.
@@ -363,7 +396,8 @@ service cloud.firestore {
     // Cotizaciones comerciales enviadas a clubes interesados: uso interno
     // exclusivo del súper-admin (herramienta de ventas, no del club).
     match /cotizaciones/{docId} {
-      allow read, write: if esSuperAdmin();
+      allow read, update, delete: if esPropietario() || (esSuperAdmin() && resource.data.creadoPor == request.auth.token.email);
+      allow create: if esPropietario() || (esSuperAdmin() && request.resource.data.creadoPor == request.auth.token.email);
     }
 
     // Gastos propios de BioFutbol/Biomarketing (publicidad, servidores,

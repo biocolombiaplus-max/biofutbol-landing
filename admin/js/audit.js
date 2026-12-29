@@ -381,11 +381,57 @@ function cerrarSesionProfesor() {
 // pago y devuelve los datos que también se guardan en el club.
 function datosComerciales(c, pago, recupera) {
   const u = auth.currentUser, a = window.ADMIN || {}, club = {};
-  pago.por = u.uid;
+  pago.por = u.uid; club.porVender = false; // ya es cliente: sale de lo que ve todo el equipo
   if (c.proximoPago) pago.corte = c.proximoPago;
   if (a.rol !== "comercial") return club;
   const primero = !(c.pagos || []).length;
   if (primero && !c.vendidoPor && (!c.comercial || c.comercial === u.uid)) club.vendidoPor = u.uid;
-  if ((primero || recupera) && !c.comercial) { club.comercial = u.uid; club.comercialNombre = a.nombre || ""; club.comercialDesde = pago.fecha; }
+  if ((primero || recupera || c.porVender) && !c.comercial) { club.comercial = u.uid; club.comercialNombre = a.nombre || ""; club.comercialDesde = pago.fecha; }
   return club;
+}
+
+// ── Qué clubes ve cada quien ──
+// El propietario ve todos. Una persona de ventas ve los que tiene asignados y los
+// que están en venta (porVender). Las reglas de Firebase exigen lo mismo.
+function esComercial() { return (window.ADMIN || {}).rol === "comercial"; }
+function consultasDe(coleccion, filtros) {
+  const c = db.collection(coleccion);
+  return esComercial() ? filtros.map(function (f) { return c.where(f[0], "==", f[1]); }) : [c];
+}
+function consultasClubes() { return consultasDe("clientes", [["comercial", auth.currentUser.uid], ["porVender", true]]); }
+function consultasProspectos() { return consultasDe("prospectos", [["acepta", true], ["venta", true], ["comercial", auth.currentUser.uid]]); }
+function unirDocs(partes) {
+  const m = {};
+  partes.forEach(function (s) { s.docs.forEach(function (d) { m[d.id] = Object.assign({}, d.data({ serverTimestamps: "estimate" }), { id: d.id }); }); });
+  return Object.keys(m).map(function (k) { return m[k]; });
+}
+function escucharUnidos(consultas, listo, falla) {
+  const partes = [];
+  consultas.forEach(function (q, i) { q.onSnapshot(function (s) { partes[i] = s; if (consultas.every(function (_, k) { return partes[k]; })) listo(unirDocs(partes)); }, falla); });
+}
+function escucharClubes(listo, falla) { escucharUnidos(consultasClubes(), listo, falla); }
+function escucharProspectos(listo, falla) { escucharUnidos(consultasProspectos(), listo, falla); }
+function leerClubes() { return Promise.all(consultasClubes().map(function (q) { return q.get(); })).then(unirDocs); }
+
+// Los clubes y prospectos anteriores no dicen si están en venta. La primera vez que
+// entra el propietario se marca cada uno: quien ya pagó, o ya usa la app, es suyo.
+let marcando = false;
+function marcarEnVenta(clubes, docs) {
+  if (marcando || !window.ADMIN || esComercial()) return;
+  const cambios = [], porId = {}, porTel = {}, num = function (t) { return String(t || "").replace(/\D/g, ""); };
+  clubes.forEach(function (c) {
+    let v = c.porVender;
+    if (v === undefined) { v = !(c.pagos || []).length && !c.authUid && c.estado !== "activo"; cambios.push(["clientes", c.id, { porVender: v }]); }
+    porId[c.id] = { v: v, c: c }; if (num(c.repTelefono)) porTel[num(c.repTelefono)] = c;
+  });
+  docs.forEach(function (d) {
+    const suyo = d.id.indexOf("cli_") === 0 ? porId[d.id.slice(4)] : null, x = {};
+    if (d.venta === undefined && !d.acepta) { x.venta = d.id.indexOf("cli_") === 0 ? !!(suyo && suyo.v) : !d.clienteId; if (suyo && suyo.c.comercial) x.comercial = suyo.c.comercial; }
+    if (!d.clienteId && d.id.indexOf("cli_") !== 0 && porTel[num(d.telefono)]) x.clienteId = porTel[num(d.telefono)].id;
+    if (Object.keys(x).length) cambios.push(["prospectos", d.id, x]);
+  });
+  if (!cambios.length) return;
+  marcando = true;
+  const lote = db.batch(); cambios.slice(0, 400).forEach(function (x) { lote.update(db.collection(x[0]).doc(x[1]), x[2]); });
+  lote.commit().then(function () { marcando = false; }).catch(function (e) { console.warn("No se marcaron los clubes en venta:", e.message); });
 }

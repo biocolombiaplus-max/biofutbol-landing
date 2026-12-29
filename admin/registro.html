@@ -209,6 +209,7 @@ document.getElementById("regForm").addEventListener("submit", function (e) {
     notas: document.getElementById("notas").value.trim(),
     estado: "pendiente",
     pagos: [],
+    porVender: true,
     fechaRegistro: firebase.firestore.FieldValue.serverTimestamp()
   };
 

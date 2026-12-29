@@ -74,15 +74,15 @@
   </div>
 </div>
 
-<script src="js/central.js?v=2"></script>
+<script src="js/central.js?v=3"></script>
 <script src="https://www.gstatic.com/firebasejs/10.13.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.13.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.13.1/firebase-firestore-compat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script src="js/firebase-config.js"></script>
 <script src="js/plans.js?v=2"></script>
-<script src="js/audit.js?v=3"></script>
-<script src="js/embudo.js?v=1"></script>
+<script src="js/audit.js?v=4"></script>
+<script src="js/embudo.js?v=2"></script>
 <script>
 const WHATSAPP_COBRO_NUM = "573505457420";
 let TODOS = [];
@@ -96,9 +96,8 @@ requireSuperAdmin().then(function (user) {
 });
 
 function escucharClientes() {
-  db.collection("clientes").orderBy("clubNombre").onSnapshot(function (snap) {
-    TODOS = [];
-    snap.forEach(function (doc) { TODOS.push(Object.assign({ id: doc.id }, doc.data())); });
+  escucharClubes(function (l) {
+    TODOS = l.sort(function (a, b) { return String(a.clubNombre || "").localeCompare(String(b.clubNombre || "")); });
     const activos = TODOS.filter(function (c) { return esClientePagando(c) && c.estado !== "inactivo"; });
     pintarPipeline(activos);
     enviarRecordatoriosAutomaticos(activos);

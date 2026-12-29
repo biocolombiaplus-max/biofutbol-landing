@@ -343,7 +343,7 @@
   </div>
 </div>
 
-<script src="js/central.js?v=2"></script>
+<script src="js/central.js?v=3"></script>
 <script src="https://www.gstatic.com/firebasejs/10.13.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.13.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.13.1/firebase-firestore-compat.js"></script>
@@ -354,7 +354,7 @@
 <script src="js/cloudinary-config.js"></script>
 <script src="js/plans.js?v=2"></script>
 <script src="js/paises.js"></script>
-<script src="js/audit.js?v=3"></script>
+<script src="js/audit.js?v=4"></script>
 <script src="js/contract.js"></script>
 <script src="js/recibo.js"></script>
 <script>
@@ -541,12 +541,15 @@ function recalcularPlanNegociado() {
 // (para aplicarle a este mismo club el 10% de descuento acumulado).
 function poblarSelectReferidoPor() {
   const sel = document.getElementById("referidoPor");
-  db.collection("clientes").get().then(function (snap) {
+  leerClubes().then(function (clubes) {
     const opciones = [];
-    snap.forEach(function (doc) {
-      if (doc.id === clienteId) return;
-      opciones.push({ id: doc.id, nombre: doc.data().clubNombre || "(sin nombre)" });
+    clubes.forEach(function (c) {
+      if (c.id === clienteId) return;
+      opciones.push({ id: c.id, nombre: c.clubNombre || "(sin nombre)" });
     });
+    // Si lo refirió un club que esta persona no atiende, se conserva sin mostrar cuál es.
+    const r = clienteActual && clienteActual.referidoPor;
+    if (r && !opciones.some(function (o) { return o.id === r; })) opciones.push({ id: r, nombre: "Otro club" });
     opciones.sort(function (a, b) { return a.nombre.localeCompare(b.nombre); });
     opciones.forEach(function (o) {
       const opt = document.createElement("option");
@@ -559,9 +562,9 @@ function poblarSelectReferidoPor() {
 
 function cargarReferidosActivos() {
   if (!clienteId) return;
-  db.collection("clientes").where("referidoPor", "==", clienteId).get().then(function (snap) {
+  leerClubes().then(function (clubes) {
     let count = 0;
-    snap.forEach(function (doc) { if ((doc.data().estado || "") === "activo") count++; });
+    clubes.forEach(function (c) { if (c.referidoPor === clienteId && (c.estado || "") === "activo") count++; });
     referidosActivosCount = count;
     recalcularPlanNegociado();
   });
@@ -1262,6 +1265,7 @@ document.getElementById("btnGuardar").addEventListener("click", function () {
   if (esNuevo) {
     data.fechaRegistro = firebase.firestore.FieldValue.serverTimestamp();
     data.pagos = [];
+    data.porVender = esComercial();
     data.modulosActivos = { equipos: true };
     db.collection("clientes").add(data).then(function (ref) {
       clienteActual = { id: ref.id };

@@ -82,13 +82,18 @@ function hojaQuienAtiende(c) {
     const g = s.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); }).filter(function (x) { return x.activo !== false || x.id === c.comercial; });
     if (!g.length) return avisar("Todavía no hay nadie en el equipo comercial.", "Crear", function () { location.href = "equipo.html"; });
     const op = function (id, t) { return '<label><input type="radio" name="qa" value="' + escH(id) + '"' + ((c.comercial || "") === id ? " checked" : "") + "> " + escH(t) + "</label>"; };
-    const d = hoja("Quién atiende este club", '<p class="ct-txt">Los pagos de <b>' + escH(c.clubNombre) + '</b> desde hoy aparecen en BIOfactura a nombre de esa persona, para su comisión.</p><fieldset class="ct-op"><legend>¿Quién lo atiende?</legend>' + op("", "Nadie del equipo, lo atiendo yo") + g.map(function (x) { return op(x.id, x.nombre || x.correo); }).join("") + '</fieldset><label class="ct-si"><input type="checkbox" id="qaV"' + (c.vendidoPor ? " checked" : "") + '> <span>También consiguió este cliente<small>El primer pago del club le cuenta como venta nueva.</small></span></label><div class="ct-bot"><button type="button" class="btn btn-ghost" data-no>Cancelar</button><button type="button" class="btn btn-primary" data-si>Guardar</button></div>');
+    const d = hoja("Quién atiende este club", '<p class="ct-txt">Los pagos de <b>' + escH(c.clubNombre) + '</b> desde hoy aparecen en BIOfactura a nombre de esa persona, para su comisión. Solo esa persona y tú ven el club.</p><fieldset class="ct-op"><legend>¿Quién lo atiende?</legend>' + op("", "Nadie del equipo, lo atiendo yo") + g.map(function (x) { return op(x.id, x.nombre || x.correo); }).join("") + '</fieldset><label class="ct-si"><input type="checkbox" id="qaV"' + (c.vendidoPor ? " checked" : "") + '> <span>También consiguió este cliente<small>El primer pago del club le cuenta como venta nueva.</small></span></label><div class="ct-bot"><button type="button" class="btn btn-ghost" data-no>Cancelar</button><button type="button" class="btn btn-primary" data-si>Guardar</button></div>');
     d.querySelector("[data-no]").onclick = function () { d.close(); };
     d.querySelector("[data-si]").onclick = function () {
       const id = d.querySelector("[name=qa]:checked").value, x = g.find(function (y) { return y.id === id; }), no = firebase.firestore.FieldValue.delete();
       const cambios = { comercial: x ? id : no, comercialNombre: x ? x.nombre || "" : no, vendidoPor: x && d.querySelector("#qaV").checked ? id : no };
       if (!x) cambios.comercialDesde = no; else if (c.comercial !== id) cambios.comercialDesde = firebase.firestore.Timestamp.now();
-      db.collection("clientes").doc(c.id).update(cambios).then(function () { registrarAuditoria("Club asignado a " + (x ? x.nombre : "nadie"), c.id, c.clubNombre); d.close(); avisar("Guardado."); }).catch(function (e) { avisar("No se pudo guardar: " + e.message, 0, 0, true); });
+      const cr = db.collection("prospectos").doc("cli_" + c.id); if (x) cambios.porVender = false;
+      cr.get().catch(function () { return { exists: false }; }).then(function (y) {
+        const l = db.batch(); l.update(db.collection("clientes").doc(c.id), cambios);
+        if (y.exists) l.update(cr, { comercial: x ? id : null, venta: false });
+        return l.commit();
+      }).then(function () { registrarAuditoria("Club asignado a " + (x ? x.nombre : "nadie"), c.id, c.clubNombre); d.close(); avisar("Guardado."); }).catch(function (e) { avisar("No se pudo guardar: " + e.message, 0, 0, true); });
     };
   }).catch(function (e) { avisar("No se pudo cargar el equipo: " + e.message, 0, 0, true); });
 }

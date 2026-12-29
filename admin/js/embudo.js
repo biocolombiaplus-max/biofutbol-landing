@@ -49,13 +49,14 @@ function soloNumeros(t) { return String(t || "").replace(/\D/g, ""); }
 function clubPagando(c) { return Array.isArray(c.pagos) && c.pagos.length > 0 && c.estado !== "inactivo"; }
 
 // Arma la lista del embudo. docs: prospectos; clubes: clientes.
-function armarEmbudo(docs, clubes) {
+// deVentas: la mira una persona de ventas, que no ve los clubes del propietario.
+function armarEmbudo(docs, clubes, deVentas) {
   const porId = {}, porTel = {}, lista = [], usados = {}, grupos = {};
   clubes.forEach(function (c) { porId[c.id] = c; const t = soloNumeros(c.repTelefono); if (t && (!porTel[t] || clubPagando(c))) porTel[t] = c; });
   docs.forEach(function (d) {
     const suyo = d.id.indexOf("cli_") === 0 ? d.id.slice(4) : d.clienteId, tel = soloNumeros(d.telefono);
     const c = suyo ? porId[suyo] : porTel[tel];
-    if (suyo && !c) { if (d.id.indexOf("cli_") === 0) return; } // el club se borró
+    if (suyo && !c && (deVentas || d.id.indexOf("cli_") === 0)) return; // el club se borró
     const k = c ? "c" + c.id : tel ? "t" + tel : "d" + d.id;
     (grupos[k] = grupos[k] || { club: c, docs: [] }).docs.push(d);
   });
@@ -102,6 +103,9 @@ function textoMensaje(p, paso, ajustes, asesor) {
 function primerNombre(n) { const x = String(n || "").trim().split(/\s+/)[0] || ""; return x ? x[0].toUpperCase() + x.slice(1).toLowerCase() : ""; }
 function cuantosPorEscribir(lista, ajustes) { const ya = Date.now(); return lista.filter(function (p) { const s = loQueSigue(p, ajustes); return s && s.cuando <= ya; }).length; }
 
+// Quién más ve la gestión de este club o prospecto, según de quién sea.
+function alcance(c) { return c && c.id ? { venta: c.porVender === true, comercial: c.comercial || null } : { venta: true }; }
+
 // Pasa al embudo un club que dejó de pagar. Vuelve solo a la lista de clientes
 // cuando se le confirme un pago (eso lo deja en estado "activo").
 function pasarAlEmbudo(c, motivo, suspender, por) {
@@ -109,9 +113,9 @@ function pasarAlEmbudo(c, motivo, suspender, por) {
   const cambios = { estado: "inactivo" };
   if (suspender) { cambios.accesoSuspendido = true; b.set(ref.collection("publico").doc("marca"), { accesoSuspendido: true }, { merge: true }); }
   b.update(ref, cambios);
-  b.set(db.collection("prospectos").doc("cli_" + c.id), {
+  b.set(db.collection("prospectos").doc("cli_" + c.id), Object.assign(alcance(c), {
     clienteId: c.id, tipo: "volver", etapa: "nuevo", paso: 0, noEscribir: false, proximo: null, cerradoEl: null, creado: ya, cambio: ya,
     historial: firebase.firestore.FieldValue.arrayUnion({ f: ya, q: "etapa", t: "Pasó al embudo: " + motivo, por: por })
-  }, { merge: true });
+  }), { merge: true });
   return b.commit().then(function () { registrarAuditoria("Club pasado al embudo de ventas", c.id, c.clubNombre, motivo); });
 }

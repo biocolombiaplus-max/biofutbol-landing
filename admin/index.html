@@ -63,7 +63,7 @@
   </div>
 </div>
 
-<script src="js/central.js?v=2"></script>
+<script src="js/central.js?v=3"></script>
 <script src="https://www.gstatic.com/firebasejs/10.13.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.13.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.13.1/firebase-firestore-compat.js"></script>
@@ -73,11 +73,11 @@
 <script src="js/cloudinary-config.js"></script>
 <script src="js/plans.js?v=2"></script>
 <script src="js/paises.js"></script>
-<script src="js/audit.js?v=3"></script>
+<script src="js/audit.js?v=4"></script>
 <script src="js/recibo.js"></script>
-<script src="js/embudo.js?v=1"></script>
+<script src="js/embudo.js?v=2"></script>
 <script>
-let TODOS = [], PROSPECTOS = [], AJUSTES = {}, FILTRO = "todos";
+let HAY = 0, TODOS = [], PROSPECTOS = [], AJUSTES = {}, FILTRO = "todos";
 let SOCIOS_COUNT = {};
 
 function mostrarError(msg) { avisar(msg, 0, 0, true); }
@@ -87,13 +87,13 @@ requireSuperAdmin().then(function (user) {
   document.getElementById("userLabel").textContent = quienSoy();
   escucharClientes();
   db.collection("ventas").doc("ajustes").get().then(function (d) { AJUSTES = d.data() || {}; }).catch(function () {});
-  db.collection("prospectos").onSnapshot(function (s) { PROSPECTOS = s.docs.map(function (d) { return Object.assign({}, d.data(), { id: d.id }); }); pintarVentas(); }, function () { pintarVentas(); });
+  escucharProspectos(function (l) { PROSPECTOS = l; HAY |= 1; pintarVentas(); if (HAY === 3) marcarEnVenta(TODOS, PROSPECTOS); }, function () { pintarVentas(); });
 });
 
 function escucharClientes() {
-  db.collection("clientes").orderBy("fechaRegistro", "desc").onSnapshot(function (snap) {
-    TODOS = [];
-    snap.forEach(function (doc) { TODOS.push(Object.assign({ id: doc.id }, doc.data())); });
+  escucharClubes(function (l) {
+    TODOS = l.sort(function (a, b) { return ms(b.fechaRegistro) - ms(a.fechaRegistro); }); HAY |= 2;
+    if (HAY === 3) marcarEnVenta(TODOS, PROSPECTOS);
     pintarStats(); pintarLista(); pintarVentas();
     cargarConteosSocios();
   }, function (err) {
@@ -125,7 +125,7 @@ function pintarStats() {
 
 // Quien no paga vive en el embudo de ventas; aquí solo se avisa cuántos hay.
 function pintarVentas() {
-  const l = armarEmbudo(PROSPECTOS, TODOS), v = l.filter(function (p) { return p.etapa !== "ganado" && p.etapa !== "perdido"; }).length, h = cuantosPorEscribir(l, AJUSTES);
+  const l = armarEmbudo(PROSPECTOS, TODOS, esComercial()), v = l.filter(function (p) { return p.etapa !== "ganado" && p.etapa !== "perdido"; }).length, h = cuantosPorEscribir(l, AJUSTES);
   ponerAviso("ventas", h);
   document.getElementById("heroVentas").hidden = !v;
   document.getElementById("hvTit").textContent = h ? "Hoy " + (h === 1 ? "hay 1 mensaje" : "hay " + h + " mensajes") + " de venta por enviar" : "Estás al día con los mensajes de venta";
