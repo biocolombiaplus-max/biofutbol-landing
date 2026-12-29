@@ -18,10 +18,25 @@ function requireAuth() {
 // falla (típicamente: las reglas de Firestore no están publicadas todavía),
 // en vez de dejar la página cargando para siempre, muestra una pantalla que
 // explica exactamente qué falta.
-function requireSuperAdmin() {
+//
+// Un asesor comercial (admins/{uid}.rol === "comercial") entra a clientes,
+// cobros y cotizaciones. Las páginas del propietario llaman
+// requireSuperAdmin(true) y lo devuelven al inicio; los enlaces marcados con
+// data-propietario se ocultan para él. Las reglas de Firestore son las que
+// de verdad protegen los datos.
+function requireSuperAdmin(soloPropietario) {
   return requireAuth().then(function (user) {
     return db.collection("admins").doc(user.uid).get().then(function (doc) {
-      if (doc.exists) return user;
+      if (doc.exists) {
+        if (doc.data().rol === "comercial") {
+          if (soloPropietario) {
+            window.location.href = "index.html";
+            return Promise.reject(new Error("bloqueado"));
+          }
+          document.querySelectorAll("[data-propietario]").forEach(function (el) { el.remove(); });
+        }
+        return user;
+      }
       // No es súper-admin: puede que sea la cuenta de un club que entró por
       // la página equivocada (login.html en vez de club-login.html). Si
       // tiene un club a su nombre, lo mandamos derecho a su panel en vez de

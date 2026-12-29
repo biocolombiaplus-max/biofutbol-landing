@@ -17,6 +17,14 @@ service cloud.firestore {
         exists(/databases/$(database)/documents/admins/$(request.auth.uid));
     }
 
+    // Un asesor comercial está en /admins con rol "comercial": atiende
+    // clientes, cobros y cotizaciones, pero no entra a las finanzas ni a la
+    // auditoría, no cambia la página pública y no elimina clubes.
+    function esPropietario() {
+      return esSuperAdmin() &&
+        get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.get("rol", "") != "comercial";
+    }
+
     function esDuenoDelClub(clienteId) {
       return request.auth != null &&
         get(/databases/$(database)/documents/clientes/$(clienteId)).data.authUid == request.auth.uid;
@@ -51,7 +59,7 @@ service cloud.firestore {
       allow update: if esSuperAdmin() ||
         (request.auth != null && resource.data.authUid == request.auth.uid &&
          request.resource.data.get("accesoSuspendido", false) == resource.data.get("accesoSuspendido", false));
-      allow delete: if esSuperAdmin();
+      allow delete: if esPropietario();
     }
 
     // Marca pública del club (nombre, escudo, colores) — sin datos
@@ -223,10 +231,12 @@ service cloud.firestore {
       allow delete: if esSuperAdmin() || (resource != null && esDuenoDelClub(resource.data.clienteId));
     }
 
-    // Auditoría: solo admins autenticados (súper-admin o club) pueden leer
-    // o escribir, nunca editar/borrar lo ya registrado.
+    // Auditoría: la leen solo los propietarios de BioFutbol. Cualquier sesión
+    // puede registrar, pero únicamente a su propio nombre. Nadie edita ni
+    // borra lo ya registrado.
     match /auditoria/{entryId} {
-      allow read, create: if request.auth != null;
+      allow read: if esPropietario();
+      allow create: if request.auth != null && request.resource.data.adminEmail == request.auth.token.email;
       allow update, delete: if false;
     }
 
@@ -234,7 +244,7 @@ service cloud.firestore {
     // leer (la landing la consulta sin login), solo el súper-admin edita.
     match /config/{docId} {
       allow read: if true;
-      allow write: if esSuperAdmin();
+      allow write: if esPropietario();
     }
 
     // Cotizaciones comerciales enviadas a clubes interesados: uso interno
@@ -248,7 +258,7 @@ service cloud.firestore {
     // nada que ver con las finanzas de ningún club, así que es exclusivo
     // del súper-admin.
     match /finanzasBio/{docId} {
-      allow read, write: if esSuperAdmin();
+      allow read, write: if esPropietario();
     }
   }
 }

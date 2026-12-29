@@ -62,7 +62,7 @@
 let TODOS = [];
 const clienteFiltro = new URLSearchParams(location.search).get("cliente");
 
-requireSuperAdmin().then(function (user) {
+requireSuperAdmin(true).then(function (user) {
   document.getElementById("userLabel").textContent = nombreAdmin(user.email) + " (" + user.email + ")";
   escuchar();
 });

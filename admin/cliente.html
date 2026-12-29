@@ -342,7 +342,7 @@
 
       <div class="card">
         <h3><i class="fa-solid fa-clock-rotate-left"></i> Auditoría</h3>
-        <a id="auditLink" href="#" class="btn btn-ghost btn-block btn-sm"><i class="fa-solid fa-list"></i> Ver historial de este cliente</a>
+        <a data-propietario id="auditLink" href="#" class="btn btn-ghost btn-block btn-sm"><i class="fa-solid fa-list"></i> Ver historial de este cliente</a>
       </div>
     </div>
   </div>
@@ -655,7 +655,8 @@ function cargarCliente() {
     if (clienteActual.plan) marcarPlanSeleccionado(clienteActual.plan);
 
     document.getElementById("sidebar").style.display = "block";
-    document.getElementById("auditLink").href = "auditoria.html?cliente=" + clienteActual.id;
+    const auditLink = document.getElementById("auditLink"); // el asesor comercial no lo tiene
+    if (auditLink) auditLink.href = "auditoria.html?cliente=" + clienteActual.id;
     if (clienteActual.proximoPago) {
       const d = clienteActual.proximoPago.toDate();
       document.getElementById("proximoPago").value = d.toISOString().slice(0, 10);

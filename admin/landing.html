@@ -240,7 +240,7 @@
 <script>
 const SLOTS = ["hero", "pain", "features", "matchday", "tabla", "goleadores", "valla", "live", "carnet", "sponsors", "cta"];
 
-requireSuperAdmin().then(function (user) {
+requireSuperAdmin(true).then(function (user) {
   document.getElementById("userLabel").textContent = nombreAdmin(user.email) + " (" + user.email + ")";
   cargarImagenes();
   cargarAnuncio();

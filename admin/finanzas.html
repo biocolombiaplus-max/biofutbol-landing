@@ -121,7 +121,7 @@
 let CLIENTES = [];
 let GASTOS = [];
 
-requireSuperAdmin().then(function (user) {
+requireSuperAdmin(true).then(function (user) {
   document.getElementById("userLabel").textContent = nombreAdmin(user.email) + " (" + user.email + ")";
   escucharClientes();
   escucharGastosBio();

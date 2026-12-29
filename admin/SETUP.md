@@ -19,21 +19,30 @@ Dentro del proyecto, en el menú lateral:
 
 En **Authentication → Users → "Add user"**, crea exactamente estos dos:
 
-| Correo | Contraseña |
-|---|---|
-| `admin1@biofutbol.app` | `88262856` (Juan Carlos) |
-| `admin2@biofutbol.app` | `1127052812` (Nicol) |
+- `admin1@biofutbol.app` (Juan Carlos)
+- `admin2@biofutbol.app` (Nicol)
+
+Ponle a cada uno una **clave larga y propia**: nunca la cédula, el teléfono ni una fecha. No la escribas en este archivo ni en ninguna parte del repositorio, porque es público. Para cambiarla: Authentication → el usuario → "Reset password".
 
 En el panel, cada uno inicia sesión escribiendo solo `admin1` o `admin2` (sin el `@biofutbol.app`, el sistema lo agrega solo).
 
-> Nota: usar la cédula como contraseña es cómodo para empezar, pero es una clave fácil de adivinar por alguien que conozca a la persona. Cuando puedan, les recomiendo cambiarla desde Authentication → el usuario → "Reset password".
+### 3.1. Dar permiso a cada cuenta
+
+En **Firestore Database → Datos**, colección **admins**, crea un documento por cuenta. El ID del documento es el UID que aparece en Authentication.
+
+| Quién | Campo `rol` | Qué puede hacer |
+|---|---|---|
+| Dueños | sin campo `rol` | Todo |
+| Asesor comercial | `comercial` | Clientes, cobros, cotizaciones, simulador y manuales. No ve finanzas ni auditoría, no cambia las imágenes de la página y no elimina clubes |
+
+Para retirar a un asesor, borra su documento en **admins** y desactiva su usuario en Authentication.
 
 ## 4. Configurar las reglas de seguridad
 
 - **Firestore Database → Reglas**: pega el contenido de `admin/firestore.rules` (ya está en el repositorio) y publica.
 - **Storage → Reglas**: pega el contenido de `admin/storage.rules` y publica.
 
-Esto asegura que: cualquiera puede *enviar* el formulario público de registro, pero solo ustedes dos (con sesión iniciada) pueden ver, editar o borrar datos de clientes, y solo ustedes pueden generar contratos.
+Esto asegura que: cualquiera puede *enviar* el formulario público de registro, pero solo las cuentas de la colección `admins` pueden ver, editar o borrar datos de clientes, y solo ustedes pueden generar contratos.
 
 ## 5. Conectar el panel a tu proyecto
 
@@ -79,7 +88,7 @@ Mientras `EMAILJS_TEMPLATE_ID_SOCIO` quede sin configurar, la tarjeta de recorda
 ## 7. Probar
 
 1. Abre `https://biocolombiaplus-max.github.io/biofutbol-landing/admin/login.html`
-2. Entra con `admin1` / `88262856`.
+2. Entra con `admin1` y la clave que le pusiste.
 3. Crea un cliente de prueba, genera el contrato, y prueba el botón de WhatsApp.
 4. Revisa `auditoria.html` — debe aparecer cada acción que hiciste.
 
