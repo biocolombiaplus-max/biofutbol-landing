@@ -13,9 +13,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="BioFutbol">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..800&family=Figtree:wght@400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <link rel="stylesheet" href="admin.css?v=20260916">
+<link rel="stylesheet" href="partidos.css">
 <style>
 /* viewport-fit=cover (meta arriba) hace que env(safe-area-inset-*) deje de
    valer siempre 0 en iPhone con notch/Dynamic Island — este padding evita
@@ -115,24 +116,11 @@ body{padding-top:env(safe-area-inset-top)}
 .team-row:last-child{border-bottom:none}
 .team-row .tn{font-weight:700;font-size:.9rem}
 .team-row .tc{font-size:.74rem;color:var(--gray)}
-.match-card{background:var(--card2);border:1px solid var(--card-b2);border-radius:12px;padding:14px 16px;margin-bottom:10px}
-.match-teams{display:flex;align-items:center;justify-content:center;gap:14px;font-weight:800;font-size:.94rem;text-align:center}
-.match-teams .side{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.match-score{display:flex;align-items:center;gap:6px}
-.match-score input{width:42px;text-align:center;background:var(--card);border:1px solid var(--card-b2);color:var(--white);border-radius:8px;padding:6px 0;font-weight:800}
-.match-meta{text-align:center;font-size:.72rem;color:var(--gray-d);margin-top:8px}
-.match-actions{display:flex;justify-content:center;gap:8px;margin-top:10px}
 .tabla-wrap{overflow-x:auto}
 .tabla-wrap table{min-width:560px}
 .goles-list{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
 .goles-chip{background:var(--card);border:1px solid var(--card-b2);border-radius:999px;padding:4px 10px;font-size:.72rem;font-weight:700;display:flex;align-items:center;gap:6px}
 .goles-chip button{background:none;border:none;color:var(--red);cursor:pointer;font-size:.7rem;padding:0}
-.goles-add-row{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;justify-content:center}
-.goles-add-row select,.goles-add-row input{background:var(--card2);border:1px solid var(--card-b2);color:var(--white);border-radius:8px;padding:6px 8px;font-size:.76rem}
-.goles-add-row input[type="text"]{flex:1;min-width:100px}
-.goles-add-row input[type="number"]{width:52px}
-.goles-chip.am{border-color:rgba(255,201,51,.4)}
-.goles-chip.ro{background:rgba(255,92,92,.08);border-color:rgba(255,92,92,.5)}
 .disc-row{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:14px;background:#fff;border:1px solid var(--card-b);box-shadow:0 2px 8px rgba(11,22,38,.05);margin-bottom:10px}
 .disc-row:last-child{margin-bottom:0}
 .disc-row .dr-ico{width:40px;height:40px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.92rem;background:linear-gradient(145deg,var(--green-l),var(--green-d));box-shadow:0 6px 14px -4px rgba(24,168,58,.4)}
@@ -433,6 +421,7 @@ body{padding-top:env(safe-area-inset-top)}
 .pay-method-toggle input{width:20px;height:20px;accent-color:var(--green-l);flex-shrink:0}
 .pay-method-toggle span{font-weight:700;font-size:.86rem}
 </style>
+<link rel="stylesheet" href="panel.css?v=2">
 </head>
 <body>
 <div class="ad-banner" id="adBanner">
@@ -496,7 +485,7 @@ body{padding-top:env(safe-area-inset-top)}
       <div class="tabs">
         <button class="tab-btn on" data-tab="inicio" data-group="inicio"><i class="fa-solid fa-house"></i> Inicio</button>
         <button class="tab-btn" data-tab="socios" data-group="socios"><i class="fa-solid fa-users"></i> Socios</button>
-        <button class="tab-btn" data-tab="profesores" data-group="socios"><i class="fa-solid fa-whistle"></i> Profesores</button>
+        <button class="tab-btn" data-tab="profesores" data-group="socios"><i class="fa-solid fa-user-tie"></i> Profesores</button>
         <button class="tab-btn" data-tab="cobros" data-group="pagos"><i class="fa-solid fa-sack-dollar"></i> Cobros</button>
         <button class="tab-btn" data-tab="finanzas" data-group="pagos"><i class="fa-solid fa-scale-balanced"></i> Reportes financieros</button>
         <button class="tab-btn" data-tab="imagenes" data-group="comunicacion"><i class="fa-solid fa-image"></i> Imágenes</button>
@@ -548,7 +537,7 @@ body{padding-top:env(safe-area-inset-top)}
       </div>
 
       <details class="more-foryou">
-        <summary><i class="fa-solid fa-sparkles"></i> Más para ti <i class="fa-solid fa-chevron-down chev"></i></summary>
+        <summary><i class="fa-solid fa-star"></i> Más para ti <i class="fa-solid fa-chevron-down chev"></i></summary>
         <div class="more-foryou-body">
           <div class="refer-banner" id="referBanner">
             <button type="button" class="refer-banner-close" id="referBannerClose" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
@@ -736,7 +725,7 @@ body{padding-top:env(safe-area-inset-top)}
         </div>
       </div>
       <div class="card">
-        <h3><i class="fa-solid fa-whistle"></i> <span id="profFormTitulo">Agregar profesor / entrenador</span></h3>
+        <h3><i class="fa-solid fa-flag"></i> <span id="profFormTitulo">Agregar profesor / entrenador</span></h3>
         <p style="font-size:.8rem;color:var(--gray);margin-bottom:16px">Cada profesor puede tener su propio acceso para tomar asistencia y ver solo a los alumnos de las categorías que le asignes.</p>
         <div class="field"><label>Nombre completo</label><input type="text" id="profNombre" placeholder="Ej: Andrés Gómez"></div>
         <div class="field-row">
@@ -1656,6 +1645,8 @@ body{padding-top:env(safe-area-inset-top)}
 <script src="js/festivos.js"></script>
 <script src="js/imagenes.js"></script>
 <script src="js/avatar.js"></script>
+<script src="js/tema.js"></script>
+<script src="js/partidos.js"></script>
 <script src="js/audit.js"></script>
 <script src="js/pwa-icon.js"></script>
 <script>
@@ -1788,19 +1779,6 @@ function refrescarSelectsCategorias() {
   });
 }
 
-// Reskin del panel completo con los colores de este club: como admin.css
-// construye botones, pestañas y badges a partir de estas 3 variables, con
-// solo cambiarlas todo el panel adopta la identidad del club automáticamente.
-function aplicarTemaDelClub(cliente) {
-  const root = document.documentElement.style;
-  if (cliente.colorPrimario) {
-    root.setProperty("--green", cliente.colorPrimario);
-    root.setProperty("--green-l", tonoClaro(cliente.colorPrimario, 0.32));
-    root.setProperty("--cta-shadow", "0 10px 26px " + imgRgba(cliente.colorPrimario, .4));
-  }
-  if (cliente.colorSecundario) root.setProperty("--green-d", cliente.colorSecundario);
-  if (cliente.colorTerciario) root.setProperty("--gold", cliente.colorTerciario);
-}
 function tonoClaro(hex, amt) {
   const c = imgHexToRgb(hex);
   const r = Math.round(c.r + (255 - c.r) * amt);
@@ -1992,6 +1970,7 @@ function escucharEquipos() {
     EQUIPOS = [];
     snap.forEach(function (d) { EQUIPOS.push(Object.assign({ id: d.id }, d.data())); });
     pintarEquipos();
+    pintarPartidos();
     pintarSelectsPartido();
     pintarInicio();
     renderLlaveSeeds();
@@ -2133,7 +2112,7 @@ function pintarEquipos() {
   if (!EQUIPOS.length) { box.innerHTML = '<p class="empty">Todavía no has agregado equipos.</p>'; return; }
   box.innerHTML = EQUIPOS.map(function (e) {
     return '<div class="team-row">' +
-      '<img class="team-logo" src="' + (e.logoUrl || avatarJerseyDataUrl(clubActual, "")) + '" alt="" onclick="document.getElementById(\'eqLogoInput-' + e.id + '\').click()">' +
+      '<img class="team-logo escudo" src="' + esc(escudoEquipo(e)) + '" alt="" onclick="document.getElementById(\'eqLogoInput-' + e.id + '\').click()">' +
       '<input type="file" accept="image/*" id="eqLogoInput-' + e.id + '" style="display:none" onchange="subirLogoEquipo(\'' + e.id + '\', this.files[0])">' +
       '<div style="flex:1;min-width:0"><div class="tn">' + esc(e.nombre) + '</div>' +
       (e.categoria ? '<div class="tc">' + esc(e.categoria) + '</div>' : '') + '</div>' +
@@ -2197,56 +2176,6 @@ function escucharPartidos() {
 function nombreEquipo(id) {
   const e = EQUIPOS.find(function (x) { return x.id === id; });
   return e ? e.nombre : "—";
-}
-
-function pintarPartidos() {
-  const box = document.getElementById("listaPartidos");
-  if (!PARTIDOS.length) { box.innerHTML = '<p class="empty">Todavía no has programado partidos.</p>'; return; }
-  box.innerHTML = PARTIDOS.map(function (p) {
-    const fechaTxt = p.fecha ? formatFechaSimple(p.fecha) : "Sin fecha";
-    const torneoTxt = p.torneoId ? nombreTorneo(p.torneoId) : "";
-    if (p.jugado) {
-      const goleadores = p.goleadores || [];
-      const chips = goleadores.map(function (g, i) {
-        return '<span class="goles-chip">' + esc(g.nombre) + (g.goles > 1 ? ' (' + g.goles + ')' : '') + ' · ' + esc(nombreEquipo(g.equipoId)) +
-          ' <button onclick="quitarGoleador(\'' + p.id + '\',' + i + ')"><i class="fa-solid fa-xmark"></i></button></span>';
-      }).join("");
-      const tarjetas = p.tarjetas || [];
-      const chipsTarjetas = tarjetas.map(function (t, i) {
-        return '<span class="goles-chip ' + (t.tipo === "roja" ? "ro" : "am") + '"><i class="fa-solid fa-square"></i> ' + esc(t.nombre) + ' · ' + esc(nombreEquipo(t.equipoId)) +
-          ' <button onclick="quitarTarjeta(\'' + p.id + '\',' + i + ')"><i class="fa-solid fa-xmark"></i></button></span>';
-      }).join("");
-      return '<div class="match-card"><div class="match-teams">' +
-        '<span class="side">' + esc(nombreEquipo(p.local)) + '</span>' +
-        '<span class="match-score"><b>' + p.golesLocal + '</b> - <b>' + p.golesVisitante + '</b></span>' +
-        '<span class="side">' + esc(nombreEquipo(p.visitante)) + '</span></div>' +
-        '<div class="match-meta">' + fechaTxt + (p.cancha ? " · " + esc(p.cancha) : "") + (torneoTxt ? ' · <i class="fa-solid fa-trophy"></i> ' + esc(torneoTxt) : "") + '</div>' +
-        (chips ? '<div class="goles-list">' + chips + '</div>' : "") +
-        '<div class="goles-add-row">' +
-        '<select id="gEq-' + p.id + '"><option value="' + p.local + '">' + esc(nombreEquipo(p.local)) + '</option><option value="' + p.visitante + '">' + esc(nombreEquipo(p.visitante)) + '</option></select>' +
-        '<input type="text" id="gNom-' + p.id + '" placeholder="Goleador">' +
-        '<input type="number" id="gCant-' + p.id + '" min="1" value="1">' +
-        '<button type="button" class="btn btn-ghost btn-sm" onclick="agregarGoleador(\'' + p.id + '\')"><i class="fa-solid fa-plus"></i></button>' +
-        '</div>' +
-        (chipsTarjetas ? '<div class="goles-list">' + chipsTarjetas + '</div>' : "") +
-        '<div class="goles-add-row">' +
-        '<select id="tEq-' + p.id + '"><option value="' + p.local + '">' + esc(nombreEquipo(p.local)) + '</option><option value="' + p.visitante + '">' + esc(nombreEquipo(p.visitante)) + '</option></select>' +
-        '<input type="text" id="tNom-' + p.id + '" placeholder="Jugador">' +
-        '<select id="tTipo-' + p.id + '" style="width:88px"><option value="amarilla">Amarilla</option><option value="roja">Roja</option></select>' +
-        '<button type="button" class="btn btn-ghost btn-sm" onclick="agregarTarjeta(\'' + p.id + '\')"><i class="fa-solid fa-square"></i></button>' +
-        '</div>' +
-        '<div class="match-actions"><button class="btn btn-ghost btn-sm" onclick="borrarPartido(\'' + p.id + '\')"><i class="fa-solid fa-trash"></i> Borrar</button></div></div>';
-    }
-    return '<div class="match-card"><div class="match-teams">' +
-      '<span class="side">' + esc(nombreEquipo(p.local)) + '</span>' +
-      '<span class="match-score"><input type="number" min="0" id="gl-' + p.id + '"> - <input type="number" min="0" id="gv-' + p.id + '"></span>' +
-      '<span class="side">' + esc(nombreEquipo(p.visitante)) + '</span></div>' +
-      '<div class="match-meta">' + fechaTxt + (p.hora ? " · " + formatoHora12(p.hora) : "") + (p.cancha ? " · " + esc(p.cancha) : "") + (torneoTxt ? ' · <i class="fa-solid fa-trophy"></i> ' + esc(torneoTxt) : "") + '</div>' +
-      '<div class="match-actions">' +
-      '<button class="btn btn-primary btn-sm" onclick="marcarResultado(\'' + p.id + '\')"><i class="fa-solid fa-check"></i> Guardar resultado</button>' +
-      '<button class="btn btn-ghost btn-sm" onclick="compartirPartido(\'' + p.id + '\')"><i class="fa-brands fa-whatsapp"></i> Compartir</button>' +
-      '<button class="btn btn-ghost btn-sm" onclick="borrarPartido(\'' + p.id + '\')"><i class="fa-solid fa-trash"></i></button></div></div>';
-  }).join("");
 }
 
 function formatFechaSimple(ts) {
@@ -2404,6 +2333,7 @@ function escucharTorneos() {
   db.collection("clientes").doc(clubActual.id).collection("torneos").onSnapshot(function (snap) {
     TORNEOS = [];
     snap.forEach(function (d) { TORNEOS.push(Object.assign({ id: d.id }, d.data())); });
+    pintarPartidos();
     pintarTorneos();
     pintarSelectTorneos();
     pintarDisciplina();
@@ -2548,7 +2478,7 @@ function pintarProfesores() {
   box.innerHTML = PROFESORES.map(function (p) {
     const cats = (p.categorias || []).length ? (p.categorias || []).join(" · ") : "Sin categorías asignadas";
     return '<div class="pat-card">' +
-      (p.fotoUrl ? '<img class="pat-logo" src="' + p.fotoUrl + '" style="border-radius:50%;object-fit:cover">' : '<div class="pat-logo-empty"><i class="fa-solid fa-whistle"></i></div>') +
+      (p.fotoUrl ? '<img class="pat-logo" src="' + p.fotoUrl + '" style="border-radius:50%;object-fit:cover">' : '<div class="pat-logo-empty"><i class="fa-solid fa-user-tie"></i></div>') +
       '<div class="pat-info"><div class="pat-name">' + esc(p.nombre) + '</div>' +
       '<div class="pat-meta">' + esc(cats) + '</div>' +
       (p.authUid ? '<span class="pill ok" style="margin-top:5px">Con acceso</span>' : '<span class="pill muted" style="margin-top:5px">Sin acceso todavía</span>') +
@@ -2814,41 +2744,12 @@ document.getElementById("btnAgregarPartido").addEventListener("click", function 
   }).catch(function (err) { mostrarError("No se pudo programar: " + err.message); });
 });
 
-function marcarResultado(id) {
-  const gl = Number(document.getElementById("gl-" + id).value);
-  const gv = Number(document.getElementById("gv-" + id).value);
-  if (isNaN(gl) || isNaN(gv) || gl < 0 || gv < 0) { mostrarError("Ingresa un marcador válido para ambos equipos."); return; }
-  db.collection("clientes").doc(clubActual.id).collection("partidos").doc(id).update({
-    golesLocal: gl, golesVisitante: gv, jugado: true
-  }).then(function () { mostrarExito("Resultado guardado."); }).catch(function (err) { mostrarError("No se pudo guardar: " + err.message); });
-}
-
-function agregarGoleador(partidoId) {
-  const equipoId = document.getElementById("gEq-" + partidoId).value;
-  const nombre = document.getElementById("gNom-" + partidoId).value.trim();
-  const goles = Number(document.getElementById("gCant-" + partidoId).value) || 1;
-  if (!nombre) { mostrarError("Escribe el nombre del goleador."); return; }
-  db.collection("clientes").doc(clubActual.id).collection("partidos").doc(partidoId).update({
-    goleadores: firebase.firestore.FieldValue.arrayUnion({ nombre: nombre, equipoId: equipoId, goles: goles })
-  }).then(function () { mostrarExito("Goleador agregado."); }).catch(function (err) { mostrarError("No se pudo agregar: " + err.message); });
-}
-
 function quitarGoleador(partidoId, index) {
   const p = PARTIDOS.find(function (x) { return x.id === partidoId; });
   if (!p || !p.goleadores) return;
   const nuevos = p.goleadores.slice();
   nuevos.splice(index, 1);
   db.collection("clientes").doc(clubActual.id).collection("partidos").doc(partidoId).update({ goleadores: nuevos });
-}
-
-function agregarTarjeta(partidoId) {
-  const equipoId = document.getElementById("tEq-" + partidoId).value;
-  const nombre = document.getElementById("tNom-" + partidoId).value.trim();
-  const tipo = document.getElementById("tTipo-" + partidoId).value;
-  if (!nombre) { mostrarError("Escribe el nombre del jugador."); return; }
-  db.collection("clientes").doc(clubActual.id).collection("partidos").doc(partidoId).update({
-    tarjetas: firebase.firestore.FieldValue.arrayUnion({ nombre: nombre, equipoId: equipoId, tipo: tipo })
-  }).then(function () { mostrarExito("Tarjeta registrada."); }).catch(function (err) { mostrarError("No se pudo agregar: " + err.message); });
 }
 
 function quitarTarjeta(partidoId, index) {
@@ -3085,7 +2986,7 @@ function borrarPartido(id) {
 function calcularTabla() {
   const stats = {};
   EQUIPOS.forEach(function (e) {
-    stats[e.id] = { nombre: e.nombre, pj: 0, g: 0, e: 0, p: 0, gf: 0, gc: 0 };
+    stats[e.id] = { id: e.id, nombre: e.nombre, pj: 0, g: 0, e: 0, p: 0, gf: 0, gc: 0 };
   });
   PARTIDOS.filter(function (p) { return p.jugado; }).forEach(function (p) {
     const L = stats[p.local], V = stats[p.visitante];
@@ -3109,7 +3010,7 @@ function pintarTabla() {
   const tbody = document.getElementById("tablaBody");
   if (!filas.length) { tbody.innerHTML = '<tr><td colspan="10" class="empty">Agrega equipos para ver la tabla.</td></tr>'; return; }
   tbody.innerHTML = filas.map(function (s, i) {
-    return '<tr><td>' + (i + 1) + '</td><td><strong>' + esc(s.nombre) + '</strong></td><td>' + s.pj + '</td><td>' + s.g + '</td><td>' + s.e + '</td><td>' + s.p + '</td><td>' + s.gf + '</td><td>' + s.gc + '</td><td>' + s.dg + '</td><td><strong>' + s.pts + '</strong></td></tr>';
+    return '<tr><td>' + (i + 1) + '</td><td><div class="tabla-eq">' + escudoImg(s.id, "") + '<strong>' + esc(s.nombre) + '</strong></div></td><td>' + s.pj + '</td><td>' + s.g + '</td><td>' + s.e + '</td><td>' + s.p + '</td><td>' + s.gf + '</td><td>' + s.gc + '</td><td>' + s.dg + '</td><td><strong>' + s.pts + '</strong></td></tr>';
   }).join("");
 }
 
@@ -3568,7 +3469,7 @@ const CATEGORIAS_GASTO = [
   { value: "Nómina y honorarios", icon: "fa-user-tie" },
   { value: "Arriendo y sede", icon: "fa-building" },
   { value: "Implementos y uniformes", icon: "fa-shirt" },
-  { value: "Arbitraje y torneos", icon: "fa-whistle" },
+  { value: "Arbitraje y torneos", icon: "fa-flag" },
   { value: "Transporte", icon: "fa-bus" },
   { value: "Servicios públicos", icon: "fa-bolt" },
   { value: "Marketing y publicidad", icon: "fa-bullhorn" },

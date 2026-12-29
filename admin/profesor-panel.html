@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="BioFutbol">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..800&family=Figtree:wght@400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <link rel="stylesheet" href="admin.css?v=20260916">
 <style>
@@ -64,6 +64,7 @@ body{background:radial-gradient(900px 480px at 50% -10%,rgba(24,168,58,.16),tran
 @keyframes asistPulse{0%,100%{opacity:1}50%{opacity:.3}}
 .ad-row{gap:14px}.ad-row span:last-child{text-align:right}.ar-info .cat-chip,.ar-info>span,.dr-info>span{margin-right:7px}
 </style>
+<link rel="stylesheet" href="panel.css?v=2">
 </head>
 <body>
 <div class="wrap" id="wrap" style="display:none">
@@ -73,8 +74,7 @@ body{background:radial-gradient(900px 480px at 50% -10%,rgba(24,168,58,.16),tran
       <img id="clubLogoImg" style="display:none">
       <svg id="clubLogoDefault" width="34" height="42" viewBox="0 0 100 140"><rect x="4" y="4" width="92" height="132" rx="24" fill="#0B1626" stroke="#18A83A" stroke-width="5"/><rect x="16" y="26" width="68" height="90" rx="6" fill="#18A83A"/><line x1="16" y1="71" x2="84" y2="71" stroke="#fff" stroke-width="2.4" opacity=".85"/><circle cx="50" cy="71" r="15" fill="none" stroke="#fff" stroke-width="2.4" opacity=".85"/></svg>
     </div>
-    <div class="name" id="clubNombreTxt">Bio<b>Futbol</b></div>
-    <p class="tag" id="profNombreTag">Profesor</p>
+    <div><div class="name" id="clubNombreTxt">BioFutbol</div><p class="tag" id="profNombreTag">Profesor</p></div>
   </div>
 
   <div class="pcard">
@@ -140,6 +140,7 @@ body{background:radial-gradient(900px 480px at 50% -10%,rgba(24,168,58,.16),tran
 <script src="js/horarios.js"></script>
 <script src="js/festivos.js"></script>
 <script src="js/avatar.js"></script>
+<script src="js/tema.js"></script>
 <script src="js/audit.js"></script>
 <script src="js/pwa-icon.js"></script>
 <script>
@@ -176,12 +177,8 @@ requireAccesoProfesor().then(function (r) {
   clubActual = r.club || {};
   document.getElementById("wrap").style.display = "block";
   pwaAplicarIconoClub(clubActual, "./profesor-panel.html");
-  document.getElementById("clubNombreTxt").textContent = clubActual.clubNombre || "BioFutbol";
-  if (clubActual.logoUrl) {
-    document.getElementById("clubLogoImg").src = clubActual.logoUrl;
-    document.getElementById("clubLogoImg").style.display = "block";
-    document.getElementById("clubLogoDefault").style.display = "none";
-  }
+  aplicarTemaDelClub(clubActual);
+  pintarCabeceraClub(clubActual);
   document.getElementById("profNombreTag").textContent = "Profesor · " + (profesorActual.nombre || "");
   document.title = (profesorActual.nombre || "Profesor") + " | Panel del profesor - BioFutbol";
 

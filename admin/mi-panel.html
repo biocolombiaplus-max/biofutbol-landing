@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="BioFutbol">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..800&family=Figtree:wght@400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <link rel="stylesheet" href="admin.css?v=20260916">
 <link rel="stylesheet" href="carnet.css">
@@ -143,14 +143,14 @@ details.creco-detalle summary{cursor:pointer;font-size:.78rem;font-weight:700;co
 .mp-panel{display:none}
 .mp-panel.on{display:block}
 </style>
+<link rel="stylesheet" href="panel.css?v=2">
 </head>
 <body>
 <div class="wrap" id="wrap" style="display:none">
   <div class="topbar-socio"><a href="#" id="btnSalir"><i class="fa-solid fa-right-from-bracket"></i> Salir</a></div>
   <div class="phead">
-    <svg width="34" height="42" viewBox="0 0 100 140"><rect x="4" y="4" width="92" height="132" rx="24" fill="#0B1626" stroke="#18A83A" stroke-width="5"/><rect x="16" y="26" width="68" height="90" rx="6" fill="#18A83A"/><line x1="16" y1="71" x2="84" y2="71" stroke="#fff" stroke-width="2.4" opacity=".85"/><circle cx="50" cy="71" r="15" fill="none" stroke="#fff" stroke-width="2.4" opacity=".85"/></svg>
-    <div class="name">Bio<b>Futbol</b></div>
-    <p class="tag">Mi panel</p>
+    <div class="club-logo-ring"><img id="clubLogoImg" alt="" style="display:none"><svg id="clubLogoDefault" width="34" height="42" viewBox="0 0 100 140"><rect x="4" y="4" width="92" height="132" rx="24" fill="#0B1626" stroke="#18A83A" stroke-width="5"/><rect x="16" y="26" width="68" height="90" rx="6" fill="#18A83A"/><line x1="16" y1="71" x2="84" y2="71" stroke="#fff" stroke-width="2.4" opacity=".85"/><circle cx="50" cy="71" r="15" fill="none" stroke="#fff" stroke-width="2.4" opacity=".85"/></svg></div>
+    <div><div class="name" id="clubNombreTxt">BioFutbol</div><p class="tag">Mi panel</p></div>
   </div>
 
   <div class="cumple-banner" id="cumpleBanner" style="display:none">
@@ -299,6 +299,7 @@ details.creco-detalle summary{cursor:pointer;font-size:.78rem;font-weight:700;co
 <script src="js/horarios.js"></script>
 <script src="js/festivos.js"></script>
 <script src="js/avatar.js"></script>
+<script src="js/tema.js"></script>
 <script src="js/carnet.js"></script>
 <script src="js/audit.js"></script>
 <script src="js/pwa-icon.js"></script>
@@ -456,6 +457,8 @@ function pintarOtrosPagos(socio, club) {
 }
 
 function pintar(socio, club) {
+  aplicarTemaDelClub(club);
+  pintarCabeceraClub(club);
   document.getElementById("fraseMotivacional").textContent = fraseMotivacionalDelDia();
   carnetRender(document.getElementById("carnetContainer"), socio, club, location.href, "portal");
   pintarCumpleanos(socio, club);
@@ -521,7 +524,7 @@ function pintar(socio, club) {
       document.getElementById("imcValor").textContent = imc.toFixed(1);
     }
     document.getElementById("crecoGraficas").style.display = "block";
-    crecPintarGraficas(document.getElementById("chartPeso"), document.getElementById("chartEstatura"), arr, (club && club.colorPrimario) || "#18A83A", (club && club.colorTerciario) || "#FFC933");
+    crecPintarGraficas(document.getElementById("chartPeso"), document.getElementById("chartEstatura"), arr, temaLinea((club || {}).colorPrimario, "#0B6B37"), temaLinea((club || {}).colorTerciario, "#D99A00"));
     crecPintarRecomendaciones(document.getElementById("crecoRecomendaciones"), edad, arr);
   } else if (esMenor) {
     document.getElementById("crecimientoCard").style.display = "block";

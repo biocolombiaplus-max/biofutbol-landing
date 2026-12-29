@@ -13,7 +13,7 @@
   btn.id = "bioagenteBtn";
   btn.className = "bioagente-fab";
   btn.setAttribute("aria-label", "Bioagente — ayuda rápida");
-  btn.innerHTML = '<i class="fa-solid fa-comment-dots"></i><span class="bioagente-spark"><i class="fa-solid fa-sparkles"></i></span>';
+  btn.innerHTML = '<i class="fa-solid fa-comment-dots"></i><span class="bioagente-spark"><i class="fa-solid fa-star"></i></span>';
 
   const panel = document.createElement("div");
   panel.id = "bioagentePanel";

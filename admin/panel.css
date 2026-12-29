@@ -2,14 +2,14 @@
    Va después de admin.css y de los estilos de demo.html. Misma identidad de la
    página principal: verde cancha, amarillo, Archivo para títulos y Figtree. */
 :root{--campo:#0B6B37;--campo2:#0D743D;--noche:#06301A;--am:#FFD21E;--tinta:#0A2114;--linea:#D5E2DA;--menta:#EAF5EE;--t:Archivo,"Arial Black",Arial,sans-serif;
-  --bg:#F5F9F6;--card2:#EEF5F0;--card-b:#DDE8E1;--card-b2:#CFDDD5;--white:#0A2114;--gray:#4C6156;--gray-d:#5F7468;--gold-text:#7A5600;--shadow:none;--cta-shadow:none}
+  --bg:#F5F9F6;--card2:#EEF5F0;--card-b:#DDE8E1;--card-b2:#CFDDD5;--white:#0A2114;--gray:#4C6156;--gray-d:#5F7468;--gold-text:#7A5600;--green-d:#0B6B37;--red:#C62F35;--shadow:none;--cta-shadow:none}
 body{font-family:Figtree,system-ui,sans-serif;font-size:16px;line-height:1.5}
 :focus-visible{outline:3px solid #0B6B37;outline-offset:2px}
 h2,h3,.ht-name,.club-hdr-name,.stat .n,.hero-stat .n,.ch-title,.ch-stat b{font-family:var(--t);font-stretch:110%;font-weight:800!important;letter-spacing:-.015em}
 .section-label,.club-hdr-sub,.hero-top .ht-sub,.hero-stat .l,.next-training-card .nt-title,.ch-stat span,.stat .l,th,.badge-admin{text-transform:none!important;letter-spacing:0!important;font-weight:600!important;font-size:.86rem!important;color:var(--gray)!important}
 .section-label{font:800 1.15rem var(--t)!important;font-stretch:110%!important;color:var(--tinta)!important}.section-label i{display:none}
 .card,.modal-card{border-radius:18px;border-color:var(--card-b);box-shadow:none}.card h3{font-size:1.12rem}.card h3>i{color:var(--campo)}
-.card p,.field label,.field small,.team-row .tc,.match-meta{font-size:.92rem!important;line-height:1.5}
+.card p,.field label,.field small,.team-row .tc{font-size:.92rem!important;line-height:1.5}
 .btn{border-radius:12px;min-height:44px;font-weight:700;font-size:.95rem;white-space:normal}.btn-sm{min-height:40px;font-size:.9rem;border-radius:10px}
 .btn-primary,.ch-cta{background:var(--green-d)!important;color:#fff!important;box-shadow:none!important}.btn-primary:hover{background:#095A2E!important;transform:none}
 .field input,.field select,.field textarea,.search-input{background:#fff;font-size:1rem;min-height:46px;border-radius:12px}
@@ -114,3 +114,30 @@ h2,h3,.ht-name,.club-hdr-name,.stat .n,.hero-stat .n,.ch-title,.ch-stat b{font-f
 .pat-logo-empty:not([style*="background"]),.cumple-card .pat-logo-empty,.tpl-card-ico{background:var(--menta)!important;color:var(--campo)!important;box-shadow:none!important}.tpl-card-ico i{color:var(--campo)!important}
 @media(max-width:760px){.topbar .user-email{display:none}.club-hdr{width:auto!important}.top-actions{width:auto!important;flex:none!important;margin:0!important}.club-hdr>div{min-width:0}.club-hdr-name{font-size:1.12rem}}
 .ch-stat{padding:10px}.ch-stat b{font-size:clamp(1rem,4.3vw,1.4rem)!important;white-space:nowrap}
+
+/* ── Paneles del deportista y del profesor ── */
+.phead{position:relative;flex-direction:row!important;text-align:left!important;gap:14px!important;padding:20px;border-radius:20px;color:#fff;background:repeating-linear-gradient(90deg,var(--campo) 0 70px,var(--campo2) 70px 140px);margin-bottom:18px!important}
+.phead .club-logo-ring{width:60px;height:60px;border-radius:50%;border:3px solid var(--am);background:#fff;box-shadow:none;margin:0;flex:none;display:flex;align-items:center;justify-content:center;overflow:hidden}.phead .club-logo-ring img{width:100%;height:100%;object-fit:contain}
+.phead .club-logo-ring~div{min-width:0;padding-right:48px}.phead .name{font:800 1.3rem/1.15 var(--t)!important;font-stretch:110%;letter-spacing:-.015em;text-wrap:balance}.phead .name b{color:inherit!important}.phead .tag{color:#E3F1E8!important;text-transform:none!important;letter-spacing:0!important;font-size:.95rem!important;font-weight:500!important;margin-top:3px}
+.topbar-socio{position:relative;height:0;padding:0!important;z-index:2}.topbar-socio a{position:absolute;top:28px;right:16px;width:44px;height:44px;border-radius:12px;background:#ffffff1f;color:#fff!important;justify-content:center;gap:0!important;font-size:0!important}.topbar-socio a i{font-size:1rem}
+.pcard{border-radius:18px;padding:20px}.pcard h3{font-size:1.15rem}.pcard h3 i{background:none!important;box-shadow:none!important;color:var(--campo)!important;width:auto;height:auto;font-size:1rem}.pcard>p:not(.empty){font-size:.95rem!important;line-height:1.5}
+.pcard .k{font-size:.88rem!important;text-transform:none!important;letter-spacing:0!important;font-weight:500!important}.profile-grid{font-size:1rem;gap:14px 16px}.profile-grid .v{font-weight:600}
+.growth-table{font-size:.95rem}.growth-table th,.creco-chart-label{font-size:.88rem;text-transform:none;letter-spacing:0;font-weight:600}
+.tips-list,.creco-item p,.recipe-row,.mora-card p,.motiv-card p,.otros-horarios,.next-training-card .nt-sub{font-size:.95rem}.creco-item b,.mora-card h3{font-size:1.02rem}.creco-item ul,.disclaimer,details.creco-detalle summary{font-size:.9rem}
+.creco-doc>i,.creco-ok>i{background:var(--menta);color:var(--campo)}.imc-badge{color:var(--campo);font-family:var(--t);font-weight:800}
+#pagoCard{background:#fff;border:2px solid var(--campo);animation:none}#pagoCard::after,.cumple-banner::after{display:none}#pagoCard h3{color:inherit}#pagoCard .btn-primary{background:var(--campo)}
+.motiv-card{background:var(--menta);border:0}.motiv-card i{color:var(--campo)}.motiv-card p{font-style:normal;font-weight:600}
+.pcard .next-training-card{border:0!important;margin:0!important;padding:0}.cumple-banner{background:var(--noche);box-shadow:none}.cumple-banner .cumple-title{font-family:var(--t);font-weight:800;text-shadow:none}
+.mora-card{border-radius:18px}
+.mp-tab{font-weight:600;font-size:1rem}.mp-tab.on{background:var(--campo);color:#fff}
+.alum-row .ar-info b,.disc-row .dr-info b{font-size:1rem;font-weight:700}.alum-row .ar-info small,.disc-row .dr-info small,.asist-chip span,.alum-detalle{font-size:.92rem}.asist-chip{min-height:48px;background:#fff}.asist-chip.presente{border-color:var(--campo);background:var(--menta)}.asist-chip.presente .check{background:var(--campo);border-color:var(--campo);color:#fff}.asist-contador{font:800 1.15rem var(--t)}.asist-live-dot{animation:none}
+@media(max-width:760px){.mp-tab{font-size:.78rem}.mp-tab.on{background:none;color:var(--campo)}}
+
+/* ── Ingresos y registros ── */
+.auth-shell{min-height:100dvh;background:repeating-linear-gradient(90deg,var(--campo) 0 90px,var(--campo2) 90px 180px)}
+.auth-card{border:0;border-radius:24px;box-shadow:0 24px 60px #03200f59}.auth-logo .name{font:800 1.6rem/1.1 var(--t);font-stretch:112%;letter-spacing:-.02em}.auth-logo .name b{color:var(--campo)}.auth-logo p{font-size:1rem}
+.auth-card .center-note{font-size:.95rem!important;line-height:1.5}.auth-card .center-note a{color:var(--campo)}.who-note,.consent label{font-size:.92rem!important}.who-note{background:var(--menta);border:0}
+.back-link{font-size:.95rem;min-height:44px}.uni-row-nombre,.pago-row-valor{font-size:1rem}.uni-row-fecha,.uni-row-nums,.pago-row-fecha,.pago-row-meta,.pago-row-motivo{font-size:.88rem}.pago-row-btn{width:42px;height:42px}
+.status-row{font-size:.95rem;gap:12px}
+.tpl-pill.on{background:var(--campo)!important;color:#fff!important;border-color:var(--campo)!important}
+.refer-banner{background:var(--menta)!important;border:0!important;box-shadow:none!important;animation:none!important}.refer-banner::before,.refer-banner::after{display:none!important}.refer-banner-title,.refer-banner-sub,.refer-banner-note{color:var(--tinta)!important}.refer-banner-close{background:#fff!important;color:var(--tinta)!important}.refer-banner-tag{background:none!important;border:0!important;padding:0!important;font-size:.88rem!important}.refer-banner-ico{background:#fff!important;color:var(--campo)!important;box-shadow:none!important}.refer-banner-tag,.refer-banner b{color:var(--campo)!important;text-transform:none!important;letter-spacing:0!important}.refer-banner-cta{background:var(--campo)!important;color:#fff!important;border-radius:12px!important;box-shadow:none!important;animation:none!important}
