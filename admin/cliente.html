@@ -107,7 +107,7 @@
 
       <div class="card">
         <h3><i class="fa-solid fa-sack-dollar"></i> Cobro a este club</h3>
-        <p style="font-size:.8rem;color:var(--gray);margin-bottom:14px">El club paga el precio de su plan, el mismo de la página. Activa la casilla solo si acordaste con este club un precio especial por deportista.</p>
+        <p style="font-size:.8rem;color:var(--gray);margin-bottom:14px">El club paga el precio de su plan. Si acordaste otro valor fijo, escríbelo aquí abajo. Activa la casilla solo si le cobras por deportista.</p>
         <label style="display:flex;align-items:center;gap:10px;cursor:pointer;margin-bottom:14px">
           <input type="checkbox" id="planNegociadoActivo" style="width:20px;height:20px;accent-color:var(--green-l);flex-shrink:0">
           <span style="font-weight:700;font-size:.86rem">Este club tiene un precio especial por deportista</span>
@@ -123,7 +123,7 @@
           <div class="status-row" id="pnExcedenteRow" style="display:none"><span class="k">Excedente sobre lo pautado</span><span id="pnExcedente" class="pill warn">—</span></div>
         </div>
         <div>
-          <div class="field" id="mensualidadPlanBox" style="display:none"><label id="mensualidadPlanLabel">Mensualidad acordada</label><input type="number" id="mensualidadPlan" min="0" step="1000" placeholder="Ej: 350000"></div>
+          <div class="field" id="mensualidadPlanBox" style="display:none"><label id="mensualidadPlanLabel">Mensualidad acordada</label><input type="number" id="mensualidadPlan" min="0" step="any"><small id="mensualidadPlanNota"></small></div>
           <div class="status-row" id="pnReferidosRow" style="display:none"><span class="k">Descuento por referidos (<span id="pnReferidosCount">0</span> activo/s)</span><span id="pnReferidosDesc" class="pill ok">-10%</span></div>
           <div class="status-row" style="margin-top:6px;border-top:1px solid var(--card-b2);padding-top:10px"><span class="k" style="font-weight:800">Total a cobrar al mes</span><span id="pnTotal" class="pill ok" style="font-size:.9rem">—</span></div>
           <button type="button" class="btn btn-ghost btn-sm btn-block" id="btnUsarValorPautado" style="margin-top:12px"><i class="fa-solid fa-arrow-down"></i> Usar este valor en "Valor recibido"</button>
@@ -132,7 +132,7 @@
 
         <div style="margin-top:18px;padding-top:18px;border-top:1px solid var(--card-b2)">
           <h4 style="font-size:.86rem;font-weight:800;margin-bottom:4px"><i class="fa-solid fa-tags"></i> Plan</h4>
-          <p style="font-size:.76rem;color:var(--gray-d);margin-bottom:12px">Son los mismos precios de la página. Al escribir el número de deportistas se marca el que corresponde.</p>
+          <p style="font-size:.76rem;color:var(--gray-d);margin-bottom:12px">Al escribir el número de deportistas se marca el que corresponde.</p>
           <p id="planAnteriorNota" style="display:none;font-size:.8rem;font-weight:700;color:var(--gold-text);margin-bottom:12px"></p>
           <div class="plan-grid" id="planGrid"></div>
         </div>
@@ -359,7 +359,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script src="js/firebase-config.js"></script>
 <script src="js/cloudinary-config.js"></script>
-<script src="js/plans.js"></script>
+<script src="js/plans.js?v=2"></script>
 <script src="js/paises.js"></script>
 <script src="js/audit.js"></script>
 <script src="js/contract.js"></script>
@@ -460,6 +460,8 @@ function pintarPlanGrid() {
   });
 }
 
+document.addEventListener("precios", function () { pintarPlanGrid(); recalcularPlanNegociado(); });
+
 function marcarPlanSeleccionado(planKey) {
   const grid = document.getElementById("planGrid");
   grid.querySelectorAll(".plan-opt").forEach(function (o) { o.classList.remove("on"); });
@@ -493,7 +495,8 @@ function datosDeCobro() {
   return {
     clubPais: document.getElementById("clubPais").value,
     plan: planEl ? planEl.value : null,
-    mensualidadPlan: Number(document.getElementById("mensualidadPlan").value) || 0,
+    mensualidadPlan: planEl && planEl.value === "personalizado" ? Number(document.getElementById("mensualidadPlan").value) || 0 : 0,
+    precioClub: planEl && planEl.value !== "personalizado" ? Number(document.getElementById("mensualidadPlan").value) || 0 : 0,
     planNegociadoActivo: document.getElementById("planNegociadoActivo").checked,
     deportistasPautados: Number(document.getElementById("deportistasPautados").value) || 0,
     valorPorDeportista: Number(document.getElementById("valorPorDeportista").value) || 0
@@ -514,8 +517,11 @@ document.getElementById("monedaPago").addEventListener("change", recalcularPlanN
 function recalcularPlanNegociado() {
   const d = datosDeCobro(), especial = d.planNegociadoActivo;
   document.getElementById("planNegociadoBox").style.display = especial ? "block" : "none";
-  document.getElementById("mensualidadPlanBox").style.display = !especial && d.plan === "personalizado" ? "block" : "none";
-  document.getElementById("mensualidadPlanLabel").textContent = "Mensualidad acordada (" + monedaPagoSugerida(d.clubPais) + ")";
+  document.getElementById("mensualidadPlanBox").style.display = !especial && d.plan ? "block" : "none";
+  const delPlan = precioPlan(d.plan, d.clubPais);
+  document.getElementById("mensualidadPlanLabel").textContent = "Lo que paga este club al mes (" + monedaPagoSugerida(d.clubPais) + ")";
+  document.getElementById("mensualidadPlan").placeholder = delPlan ? String(delPlan) : "Escribe la mensualidad acordada";
+  document.getElementById("mensualidadPlanNota").textContent = !delPlan ? "El plan personalizado no tiene precio fijo." : d.precioClub ? "Precio propio de este club. El del plan es " + formatPrecio(delPlan, d.clubPais) + ". Borra el valor para volver al del plan." : "Vacío: paga el precio del plan, " + formatPrecio(delPlan, d.clubPais) + ".";
 
   const excedente = Math.max(0, conteoRealSocios - d.deportistasPautados);
   const conteoPill = document.getElementById("pnConteoReal");
@@ -620,7 +626,7 @@ function cargarCliente() {
     document.getElementById("repEmail").value = clienteActual.repEmail || "";
     document.getElementById("numSocios").value = clienteActual.numSocios || "";
     document.getElementById("planNegociadoActivo").checked = tienePrecioEspecial(clienteActual);
-    document.getElementById("mensualidadPlan").value = clienteActual.mensualidadPlan || "";
+    document.getElementById("mensualidadPlan").value = (planClaveDeClub(clienteActual) === "personalizado" ? clienteActual.mensualidadPlan : clienteActual.precioClub) || "";
     document.getElementById("deportistasPautados").value = clienteActual.deportistasPautados || "";
     document.getElementById("valorPorDeportista").value = clienteActual.valorPorDeportista || "";
     poblarSelectReferidoPor();
@@ -962,7 +968,8 @@ function leerFormulario() {
     repTelefono: leerTelefonoDeInput(document.getElementById("repTelWrap")),
     plan: planEl ? planEl.value : null,
     numSocios: Number(document.getElementById("numSocios").value) || 0,
-    mensualidadPlan: Number(document.getElementById("mensualidadPlan").value) || 0,
+    mensualidadPlan: planEl && planEl.value === "personalizado" ? Number(document.getElementById("mensualidadPlan").value) || 0 : 0,
+    precioClub: planEl && planEl.value !== "personalizado" ? Number(document.getElementById("mensualidadPlan").value) || 0 : 0,
     planNegociadoActivo: document.getElementById("planNegociadoActivo").checked,
     deportistasPautados: document.getElementById("planNegociadoActivo").checked ? (Number(document.getElementById("deportistasPautados").value) || 0) : 0,
     valorPorDeportista: document.getElementById("planNegociadoActivo").checked ? (Number(document.getElementById("valorPorDeportista").value) || 0) : 0,

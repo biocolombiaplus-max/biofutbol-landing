@@ -1728,7 +1728,7 @@ body{padding-top:env(safe-area-inset-top)}
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="js/plans.js"></script>
+<script src="js/plans.js?v=2"></script>
 <script src="js/paises.js"></script>
 <script src="js/demo-mock.js"></script>
 <script src="js/demo-seed.js"></script>
@@ -2145,6 +2145,7 @@ function pintarPlanPagina(card) {
 // negociado, y si el club ya creció por encima de ese mínimo, se le
 // informa con un mensaje positivo — no es un problema, es crecimiento —
 // y se explica que el excedente se factura al mismo valor pautado.
+document.addEventListener("precios", function () { if (clubActual) pintarPlanPautado(); });
 function pintarPlanPautado() {
   const card = document.getElementById("planPautadoCard");
   if (!tienePrecioEspecial(clubActual)) { pintarPlanPagina(card); return; }

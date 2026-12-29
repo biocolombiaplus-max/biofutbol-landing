@@ -1,7 +1,7 @@
-// ÚNICA lista de precios de BioFutbol. La usan el registro, el cotizador, el
-// contrato, los cobros y el panel del club. La página pública (index.html,
-// VALOR, RANGOS y TOPE) muestra estos mismos valores: si cambia un precio,
-// se cambia en los dos sitios.
+// Precios de BioFutbol. Se cambian en precios.html (superadministrador) y se
+// guardan en config/planes; de ahí los toman el registro, el cotizador, el
+// contrato, los cobros, el panel del club y la página pública. Los de aquí son
+// los de partida, por si todavía no se ha guardado ninguno.
 // Valor fijo al mes dentro del rango, implementación gratis y pago anual con
 // 2 meses gratis. cop: Colombia. usd: cualquier otro país.
 const PLANES = {
@@ -11,6 +11,18 @@ const PLANES = {
   premium: { label: "Premium, 401 a 800 deportistas", hasta: 800, cop: 450000, usd: 130 },
   personalizado: { label: "Personalizado, más de 800 deportistas", hasta: Infinity, cop: 0, usd: 0 }
 };
+
+// Al llegar los precios guardados se avisa con el evento "precios" para repintar.
+function aplicarPrecios(d) {
+  Object.keys(PLANES).forEach(function (k) { ["cop", "usd"].forEach(function (m) { const n = d && d[k] && Number(d[k][m]); if (n > 0) PLANES[k][m] = n; }); });
+}
+try { aplicarPrecios(JSON.parse(localStorage.getItem("bf_precios"))); } catch (e) { /* sin copia guardada */ }
+const PRECIOS_LISTOS = Promise.resolve().then(function () { return db.collection("config").doc("planes").get(); }).then(function (doc) {
+  if (!doc.exists) return;
+  aplicarPrecios(doc.data());
+  try { localStorage.setItem("bf_precios", JSON.stringify(doc.data())); } catch (e) { /* navegación privada */ }
+  document.dispatchEvent(new Event("precios"));
+}).catch(function (err) { console.warn("No se pudieron leer los precios guardados:", err && err.message); });
 
 // Llaves de planes que ya no se venden, para clubes registrados con ellas.
 const PLANES_ANTERIORES = {
@@ -64,11 +76,11 @@ function tienePrecioEspecial(c) {
 function paisDelPrecio(c) { return tienePrecioEspecial(c) ? "Colombia" : c.clubPais; }
 
 // Lo que paga un club al mes, antes de descuentos por referidos: su precio
-// especial, la mensualidad acordada del plan personalizado o el precio del plan.
+// especial, la mensualidad acordada con ese club (precioClub) o el precio del plan.
 function mensualidadDeClub(c, deportistas) {
   if (tienePrecioEspecial(c)) return Math.max(Number(c.deportistasPautados), Number(deportistas) || 0) * Number(c.valorPorDeportista);
   const clave = planClaveDeClub(c);
-  return clave === "personalizado" ? Number(c.mensualidadPlan) || 0 : precioPlan(clave, c.clubPais);
+  return clave === "personalizado" ? Number(c.mensualidadPlan) || 0 : Number(c.precioClub) || precioPlan(clave, c.clubPais);
 }
 
 function formatFecha(ts) {

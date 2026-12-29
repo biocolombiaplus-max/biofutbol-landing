@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>Precios | Panel BioFutbol</title>
+<meta name="robots" content="noindex, nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="admin.css?v=20260916">
+<style>
+.pr-fila{display:grid;grid-template-columns:minmax(0,1.5fr) 1fr 1fr;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--card-b2)}
+.pr-fila b,.pr-club b{display:block}.pr-fila small,.pr-club small{color:var(--gray);font-size:.84rem}
+.pr-dinero{display:flex;align-items:center;gap:8px;background:var(--card2);border:1px solid var(--card-b2);border-radius:10px;padding:0 12px}.pr-dinero:focus-within{border-color:var(--green)}
+.pr-dinero span{color:var(--gray);font-size:.84rem;font-weight:700}.pr-dinero input{flex:1;min-width:0;width:100%;border:0;background:none;color:var(--white);font:700 1rem inherit;font-family:inherit;padding:12px 0;outline:none}
+.pr-quien{border:0;margin:18px 0}.pr-quien legend{font-weight:800;margin-bottom:8px}.pr-quien label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;cursor:pointer;font-size:.92rem}.pr-quien input{width:20px;height:20px;accent-color:var(--green);flex:none}
+.pr-club{display:grid;grid-template-columns:minmax(0,1fr) 210px auto;gap:8px 14px;align-items:center;padding:16px 0;border-bottom:1px solid var(--card-b2)}
+.pr-club .pr-nota{color:var(--green-d);font-weight:700}.pr-bot{display:flex;gap:8px;min-width:210px}.card>p{color:var(--gray);font-size:.88rem;margin-bottom:14px}
+@media(max-width:760px){.pr-fila{grid-template-columns:1fr 1fr}.pr-fila>div:first-child{grid-column:1/-1}.pr-club{grid-template-columns:1fr}.pr-bot:empty{display:none}.pr-dinero input{font-size:16px}#prBuscar{width:100%;font-size:16px}}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="topbar">
+    <div class="logo"><span class="bio">Bio</span>Futbol <span class="badge-admin">Panel administrativo</span></div>
+    <div class="top-actions">
+      <span class="user-email" id="userLabel"></span>
+      <button class="btn btn-ghost btn-sm" onclick="cerrarSesion()"><i class="fa-solid fa-right-from-bracket"></i> Salir</button>
+    </div>
+  </div>
+  <a href="index.html" class="back-link" style="margin-top:22px"><i class="fa-solid fa-arrow-left"></i> Volver al panel</a>
+  <div class="section-head" style="margin-top:0"><h2>Precios</h2></div>
+  <div class="success-box" id="successBox"></div>
+  <div class="error-box" id="errorBox"></div>
+
+  <form class="card" id="prPlanes" style="margin-bottom:20px">
+    <h3><i class="fa-solid fa-tags"></i> Precio de los planes</h3>
+    <p>Cambian en la página, el pago en línea, el registro, las cotizaciones y los contratos nuevos.</p>
+    <div id="prLista"></div>
+    <fieldset class="pr-quien">
+      <legend>¿A quién le cambia el precio?</legend>
+      <label><input type="radio" name="quien" value="nuevos" checked> <span>Solo a los clubes nuevos. Los actuales conservan lo que pagan hoy.</span></label>
+      <label><input type="radio" name="quien" value="todos"> <span>A todos. También a los clubes actuales que pagan el precio del plan.</span></label>
+    </fieldset>
+    <button class="btn btn-primary" id="prGuardar" disabled><i class="fa-solid fa-floppy-disk"></i> Guardar precios</button>
+  </form>
+
+  <div class="card">
+    <h3><i class="fa-solid fa-shield-halved"></i> Lo que paga cada club</h3>
+    <p>Escribe otro valor para dejarle a un club su propio precio. Sale así en sus cobros, su contrato y su panel.</p>
+    <input type="search" class="search-input" id="prBuscar" placeholder="Buscar club" aria-label="Buscar club">
+    <div id="prClubes"><p class="empty">Cargando...</p></div>
+  </div>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.13.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.1/firebase-firestore-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/plans.js?v=2"></script>
+<script src="js/audit.js"></script>
+<script>
+const $ = function (id) { return document.getElementById(id); }, VENDIDOS = Object.keys(PLANES).filter(function (k) { return k !== "personalizado"; });
+const esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (m) { return "&#" + m.charCodeAt(0) + ";"; }); };
+const num = function (v) { return Number(String(v).replace(/\D/g, "")) || 0; }, puntos = function (n) { return n ? Number(n).toLocaleString("es-CO", { useGrouping: "always" }) : ""; };
+// En dólares puede haber centavos: 99,5.
+const leer = function (i) { return i.dataset.usd === undefined ? num(i.value) : Number(i.value.replace(/[^\d.,]/g, "").replace(",", ".")) || 0; };
+let CLUBES = [], avisoT;
+function avisar(id, t) { ["successBox", "errorBox"].forEach(function (x) { $(x).style.display = "none"; }); $(id).textContent = t; $(id).style.display = "block"; clearTimeout(avisoT); avisoT = setTimeout(function () { $(id).style.display = "none"; }, 5000); }
+const fallo = function (err) { avisar("errorBox", "No se pudo guardar. " + (err && err.code === "permission-denied" ? "Falta publicar las reglas de Firestore." : (err && err.message) || "")); };
+
+requireSuperAdmin(true).then(function (user) {
+  $("userLabel").textContent = nombreAdmin(user.email);
+  return PRECIOS_LISTOS.then(function () {
+    pintarPlanes();
+    return db.collection("clientes").get();
+  }).then(function (snap) {
+    CLUBES = []; snap.forEach(function (d) { CLUBES.push(Object.assign({ id: d.id }, d.data())); });
+    CLUBES.sort(function (a, b) { return (a.clubNombre || "").localeCompare(b.clubNombre || ""); });
+    pintarClubes();
+  }).catch(function (err) { $("prClubes").innerHTML = '<p class="empty">No se pudieron leer los clubes. Revisa tu conexión y recarga.</p>'; console.error(err); });
+});
+
+// ── Planes ──
+function pintarPlanes() {
+  $("prLista").innerHTML = VENDIDOS.map(function (k) {
+    const p = PLANES[k], n = p.label.split(", "), campo = function (m, t) { return '<label class="pr-dinero"><span>' + t + '</span><input inputmode="numeric" data-k="' + k + '" data-m="' + m + '" value="' + puntos(p[m]) + '" aria-label="' + n[0] + " en " + (m === "cop" ? "pesos" : "dólares") + '"></label>'; };
+    return '<div class="pr-fila"><div><b>' + n[0] + "</b><small>" + n[1] + "</small></div>" + campo("cop", "COP $") + campo("usd", "USD $") + "</div>";
+  }).join("");
+  $("prGuardar").disabled = true;
+}
+function leerPlanes() { const d = {}; document.querySelectorAll("#prLista input").forEach(function (i) { (d[i.dataset.k] = d[i.dataset.k] || {})[i.dataset.m] = num(i.value); }); return d; }
+$("prLista").addEventListener("input", function (e) { e.target.value = puntos(num(e.target.value)); const d = leerPlanes(); $("prGuardar").disabled = !VENDIDOS.some(function (k) { return d[k].cop !== PLANES[k].cop || d[k].usd !== PLANES[k].usd; }); });
+// Los que hoy pagan el precio de un plan que cambia.
+function afectados(d) { return CLUBES.filter(function (c) { const k = planClaveDeClub(c), m = esColombiaPais(c.clubPais) ? "cop" : "usd"; return d[k] && !tienePrecioEspecial(c) && !Number(c.precioClub) && d[k][m] !== PLANES[k][m]; }); }
+$("prPlanes").addEventListener("submit", function (e) {
+  e.preventDefault();
+  const d = leerPlanes(), todos = document.querySelector('[name="quien"]:checked').value === "todos";
+  if (VENDIDOS.some(function (k) { return !d[k].cop || !d[k].usd; })) { avisar("errorBox", "Todos los planes necesitan precio en pesos y en dólares."); return; }
+  $("prGuardar").disabled = true;
+  // Se leen de nuevo para no pisar un cambio hecho mientras la página estaba abierta.
+  db.collection("clientes").get({ source: "server" }).then(function (snap) {
+    CLUBES = []; snap.forEach(function (x) { CLUBES.push(Object.assign({ id: x.id }, x.data())); });
+    CLUBES.sort(function (a, b) { return (a.clubNombre || "").localeCompare(b.clubNombre || ""); });
+    const l = afectados(d), n = l.length === 1 ? "1 club actual" : l.length + " clubes actuales";
+    if (l.length > 450) throw new Error("Son demasiados clubes para un solo cambio.");
+    if (!confirm("¿Guardar los precios nuevos? " + (!l.length ? "Ningún club actual cambia." : todos ? "También le cambia el precio a " + n + "." : n + (l.length === 1 ? " conserva" : " conservan") + " el precio de hoy."))) { $("prGuardar").disabled = false; return; }
+    const b = db.batch(), viejos = l.map(function (c) { return mensualidadDeClub(c, 0); });
+    b.set(db.collection("config").doc("planes"), d);
+    if (!todos) l.forEach(function (c, i) { b.update(db.collection("clientes").doc(c.id), { precioClub: viejos[i] }); });
+    return b.commit().then(function () {
+      if (!todos) l.forEach(function (c, i) { c.precioClub = viejos[i]; });
+      aplicarPrecios(d); try { localStorage.setItem("bf_precios", JSON.stringify(d)); } catch (x) { /* navegación privada */ }
+      registrarAuditoria("Precios de los planes cambiados", null, null, VENDIDOS.map(function (k) { return k + ": " + formatCOP(d[k].cop) + ", " + d[k].usd + " USD"; }).join(". ") + (todos ? ". Para todos" : ". Solo clubes nuevos"));
+      pintarPlanes(); pintarClubes(); avisar("successBox", "Precios guardados. Ya salen en la página.");
+    });
+  }).catch(function (err) { $("prGuardar").disabled = false; fallo(err); });
+});
+
+// ── Clubes ──
+function pintarClubes() {
+  const q = $("prBuscar").value.toLowerCase().trim(), l = CLUBES.filter(function (c) { return (c.clubNombre || "").toLowerCase().indexOf(q) !== -1; });
+  $("prClubes").innerHTML = l.map(filaClub).join("") || '<p class="empty">' + (CLUBES.length ? "Ningún club con ese nombre." : "Todavía no hay clubes.") + "</p>";
+}
+function filaClub(c) {
+    const k = planClaveDeClub(c), pais = c.clubPais, del = precioPlan(k, pais), ult = (c.pagos || [])[(c.pagos || []).length - 1], nombre = "<b>" + esc(c.clubNombre || "Sin nombre") + "</b>";
+    const pago = ult && ult.valor ? ". Último pago: $" + puntos(Math.round(ult.valor)) + (ult.moneda && ult.moneda !== "COP" ? " " + esc(ult.moneda) : "") : "";
+    if (tienePrecioEspecial(c) || !k) return '<div class="pr-club"><div>' + nombre + "<small>" + (k ? "Paga " + formatCOP(c.valorPorDeportista) + " por deportista, mínimo " + c.deportistasPautados : "Todavía no tiene plan") + pago + '</small></div><b>' + (k ? formatCOP(mensualidadDeClub(c, 0)) + " al mes" : "") + '</b><div class="pr-bot"><a class="btn btn-ghost btn-sm" href="cliente.html?id=' + c.id + '">Abrir ficha</a></div></div>';
+    const propio = Number(k === "personalizado" ? c.mensualidadPlan : c.precioClub) || 0;
+    return '<div class="pr-club" data-id="' + c.id + '"><div>' + nombre + "<small>" + PLANES[k].label.split(", ")[0] + (del ? ", " + formatPrecio(del, pais) : "") + pago + "</small>" + (propio && del ? '<small class="pr-nota">Tiene precio propio</small>' : "") + '</div><label class="pr-dinero"><span>' + (esColombiaPais(pais) ? "COP $" : "USD $") + '</span><input inputmode="' + (esColombiaPais(pais) ? 'numeric" value="' + puntos(mensualidadDeClub(c, 0)) : 'decimal" data-usd value="' + (String(mensualidadDeClub(c, 0) || "").replace(".", ","))) + '" aria-label="Lo que paga ' + esc(c.clubNombre) + ' al mes"></label><div class="pr-bot">' + (propio && del ? '<button type="button" class="btn btn-ghost btn-sm" data-plan>Usar el del plan</button>' : "") + "</div></div>";
+}
+$("prBuscar").addEventListener("input", pintarClubes);
+const clubDe = function (e) { const f = e.target.closest("[data-id]"); return f && { f: f, c: CLUBES.find(function (x) { return x.id === f.dataset.id; }) }; };
+$("prClubes").addEventListener("input", function (e) {
+  const x = clubDe(e); if (!x) return; if (e.target.dataset.usd === undefined) e.target.value = puntos(num(e.target.value));
+  if (!x.f.querySelector("[data-guardar]")) x.f.querySelector(".pr-bot").insertAdjacentHTML("afterbegin", '<button type="button" class="btn btn-primary btn-sm" data-guardar>Guardar</button>');
+});
+$("prClubes").addEventListener("keydown", function (e) { if (e.key === "Enter") { const x = clubDe(e), b = x && x.f.querySelector("[data-guardar]"); if (b) b.click(); } });
+$("prClubes").addEventListener("click", function (e) {
+  const b = e.target.closest("[data-guardar],[data-plan]"); if (!b) return;
+  const x = clubDe(e), c = x.c, k = planClaveDeClub(c), del = precioPlan(k, c.clubPais), v = "plan" in b.dataset ? 0 : leer(x.f.querySelector("input"));
+  if (!v && !("plan" in b.dataset)) { avisar("errorBox", "Escribe cuánto paga el club."); return; }
+  const antes = mensualidadDeClub(c, 0), data = k === "personalizado" ? { mensualidadPlan: v } : { precioClub: v === del ? 0 : v };
+  b.disabled = true;
+  db.collection("clientes").doc(c.id).update(data).then(function () {
+    Object.assign(c, data);
+    const ahora = formatPrecio(mensualidadDeClub(c, 0), c.clubPais);
+    registrarAuditoria("Precio del club cambiado", c.id, c.clubNombre, formatPrecio(antes, c.clubPais) + " a " + ahora);
+    // Solo esta fila: otra puede tener un valor a medio escribir.
+    x.f.outerHTML = filaClub(c);
+    avisar("successBox", c.clubNombre + " queda en " + ahora + " al mes.");
+  }).catch(function (err) { b.disabled = false; fallo(err); });
+});
+</script>
+</body>
+</html>

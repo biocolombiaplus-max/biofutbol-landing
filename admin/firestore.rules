@@ -48,7 +48,10 @@ service cloud.firestore {
     // dueño pudiera tocarlo, podría reactivarse solo escribiendo
     // directamente a Firestore sin pasar por la interfaz.
     match /clientes/{clienteId} {
-      allow create: if true;
+      // El precio lo pone solo BioFutbol: ni el registro público ni el club
+      // pueden escribir su plan acordado, su precio o su suspensión.
+      allow create: if esSuperAdmin() || !request.resource.data.keys().hasAny(
+        ["precioClub", "mensualidadPlan", "deportistasPautados", "valorPorDeportista"]);
       // Un profesor también puede leer el documento completo de su club:
       // requireClub() (club-panel.html) lo necesita para mostrarle equipos,
       // fixture y torneos (colores, módulos activos, categorías...), igual
@@ -58,7 +61,8 @@ service cloud.firestore {
         esProfesorDelClub(clienteId);
       allow update: if esSuperAdmin() ||
         (request.auth != null && resource.data.authUid == request.auth.uid &&
-         request.resource.data.get("accesoSuspendido", false) == resource.data.get("accesoSuspendido", false));
+         !request.resource.data.diff(resource.data).affectedKeys().hasAny(["accesoSuspendido", "plan", "precioClub",
+           "mensualidadPlan", "planNegociadoActivo", "deportistasPautados", "valorPorDeportista"]));
       allow delete: if esPropietario();
     }
 
