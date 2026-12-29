@@ -24,6 +24,20 @@ const PLANES_INTL = {
   intl_mas500: { label: "Más de 500 deportistas", mensualUSD: 120 }
 };
 
+// Precios publicados en la página (VALOR y TOPE en index.html): valor fijo al mes,
+// implementación gratis y pago anual con 2 meses gratis. Los usa el cotizador.
+// Con más de 800 deportistas el precio es personalizado y se escribe a mano.
+const PLANES_PAGINA = [
+  { nombre: "Básico", hasta: 100, label: "Básico, hasta 100 deportistas", cop: 79000, usd: 25 },
+  { nombre: "Esencial", hasta: 200, label: "Esencial, 101 a 200 deportistas", cop: 139000, usd: 45 },
+  { nombre: "Avanzado", hasta: 400, label: "Avanzado, 201 a 400 deportistas", cop: 180000, usd: 60 },
+  { nombre: "Premium", hasta: 800, label: "Premium, 401 a 800 deportistas", cop: 240000, usd: 80 }
+];
+function planPagina(numSocios, pais) {
+  const p = PLANES_PAGINA.find(function (x) { return (Number(numSocios) || 0) <= x.hasta; });
+  return p ? { label: p.label, mensual: esColombiaPais(pais) ? p.cop : p.usd } : null;
+}
+
 // Los dos catálogos juntos, para cuando solo se necesita mostrar el label
 // de un plan ya guardado (sin importar el catálogo al que pertenezca).
 const PLANES_TODOS = Object.assign({}, PLANES, PLANES_INTL);

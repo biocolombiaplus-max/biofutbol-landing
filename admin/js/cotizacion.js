@@ -10,9 +10,7 @@ function generarCotizacionPDF(datos) {
   return new Promise(function (resolve) {
     const { jsPDF } = window.jspdf;
     const doc = new jsPDF({ unit: "pt", format: "a4" });
-    const esColombia = esColombiaPais(datos.pais);
-    const claveplan = planClavePorNumSocios(datos.numSocios, datos.pais);
-    const plan = catalogoPlanes(datos.pais)[claveplan];
+    const plan = planPagina(datos.numSocios, datos.pais);
     const margin = 54;
     const pageWidth = doc.internal.pageSize.getWidth();
     const pageHeight = doc.internal.pageSize.getHeight();
@@ -229,17 +227,11 @@ function generarCotizacionPDF(datos) {
           ["Implementación (pago único)", cotImplTexto(datos.implementacionPersonalizada, datos.pais)],
           ["Mensualidad fija", cotValorTexto(datos.mensualPersonalizado, datos.pais)]
         ]
-        : esColombia
-        ? [
-          ["Plan sugerido", plan.label],
-          ["Implementación inicial (pago único)", formatCOP(plan.implementacion)],
-          ["Mensualidad por socio/deportista activo", formatCOP(plan.mensual)],
-          ["Total mensual estimado (" + (Number(datos.numSocios) || 0) + " deportistas)", formatCOP(plan.mensual * (Number(datos.numSocios) || 0))]
-        ]
         : [
           ["Plan sugerido", plan.label],
-          ["Mensualidad fija (sin importar el número de deportistas)", planPrecioMensualTexto(plan, datos.pais)],
-          ["Implementación inicial", "Sin costo"]
+          ["Implementación y capacitación", "Sin costo"],
+          ["Pago anual (2 meses gratis)", cotValorTexto(plan.mensual * 10, datos.pais)],
+          ["Mensualidad fija", cotValorTexto(plan.mensual, datos.pais)]
         ];
       const boxH = filas.length * 22 + 16;
       checkPageBreak(boxH + 40);
@@ -259,15 +251,6 @@ function generarCotizacionPDF(datos) {
         fy += 22;
       });
       y += boxH + 12;
-      if (!esColombia && !datos.mensualPersonalizado) {
-        doc.setFont("helvetica", "italic");
-        doc.setFontSize(8.4);
-        doc.setTextColor(120, 120, 120);
-        const nota = doc.splitTextToSize("Precio de lanzamiento, válido para los primeros clubes de tu país que se registren en BioFutbol.", usableWidth);
-        checkPageBreak(nota.length * 11 + 6);
-        doc.text(nota, margin, y);
-        y += nota.length * 11 + 6;
-      }
     })();
 
     // ── Llamado a la acción ──
