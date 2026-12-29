@@ -1,46 +1,22 @@
-// Planes de BioFutbol — deben coincidir siempre con los precios publicados en la landing.
-// Catálogo para Colombia: precio por socio/mes en pesos + implementación
-// única. Se mantiene la llave "mas1000" por compatibilidad con clientes ya
-// guardados con ese plan, aunque el rango real ahora arranca en 501.
+// ÚNICA lista de precios de BioFutbol. La usan el registro, el cotizador, el
+// contrato, los cobros y el panel del club. La página pública (index.html,
+// VALOR, RANGOS y TOPE) muestra estos mismos valores: si cambia un precio,
+// se cambia en los dos sitios.
+// Valor fijo al mes dentro del rango, implementación gratis y pago anual con
+// 2 meses gratis. cop: Colombia. usd: cualquier otro país.
 const PLANES = {
-  hasta100: { label: "Hasta 100 socios", implementacion: 350000, mensual: 2500 },
-  "101-200": { label: "101 a 200 socios", implementacion: 450000, mensual: 2000 },
-  "201-500": { label: "201 a 500 socios", implementacion: 490000, mensual: 1500 },
-  mas1000: { label: "Más de 500 socios", implementacion: 750000, mensual: 1000 }
+  basico: { label: "Básico, hasta 100 deportistas", hasta: 100, cop: 79000, usd: 25 },
+  esencial: { label: "Esencial, 101 a 200 deportistas", hasta: 200, cop: 139000, usd: 45 },
+  avanzado: { label: "Avanzado, 201 a 400 deportistas", hasta: 400, cop: 180000, usd: 60 },
+  premium: { label: "Premium, 401 a 800 deportistas", hasta: 800, cop: 240000, usd: 80 },
+  personalizado: { label: "Personalizado, más de 800 deportistas", hasta: Infinity, cop: 0, usd: 0 }
 };
 
-// Catálogo para clubes fuera de Colombia: valor FIJO mensual en dólares (no
-// se multiplica por socios, ni lleva implementación). Es un precio de
-// lanzamiento, pensado para los primeros 10 clubes internacionales — pero
-// el sistema no bloquea a nadie después de esos 10, solo lo muestra como
-// referencia en el panel del súper-admin (ver contadorClubesIntl en
-// cliente.html). Llaves con prefijo "intl_" para que nunca choquen con las
-// de PLANES, aunque un club cambie de país después de elegir plan.
-const PLANES_INTL = {
-  intl_hasta50: { label: "Hasta 50 deportistas", mensualUSD: 30 },
-  intl_51_100: { label: "51 a 100 deportistas", mensualUSD: 50 },
-  intl_101_200: { label: "101 a 200 deportistas", mensualUSD: 70 },
-  intl_201_500: { label: "201 a 500 deportistas", mensualUSD: 95 },
-  intl_mas500: { label: "Más de 500 deportistas", mensualUSD: 120 }
+// Llaves de planes que ya no se venden, para clubes registrados con ellas.
+const PLANES_ANTERIORES = {
+  hasta100: "basico", "101-200": "esencial", "201-500": "avanzado", mas1000: "premium",
+  intl_hasta50: "basico", intl_51_100: "basico", intl_101_200: "esencial", intl_201_500: "avanzado", intl_mas500: "premium"
 };
-
-// Precios publicados en la página (VALOR y TOPE en index.html): valor fijo al mes,
-// implementación gratis y pago anual con 2 meses gratis. Los usa el cotizador.
-// Con más de 800 deportistas el precio es personalizado y se escribe a mano.
-const PLANES_PAGINA = [
-  { nombre: "Básico", hasta: 100, label: "Básico, hasta 100 deportistas", cop: 79000, usd: 25 },
-  { nombre: "Esencial", hasta: 200, label: "Esencial, 101 a 200 deportistas", cop: 139000, usd: 45 },
-  { nombre: "Avanzado", hasta: 400, label: "Avanzado, 201 a 400 deportistas", cop: 180000, usd: 60 },
-  { nombre: "Premium", hasta: 800, label: "Premium, 401 a 800 deportistas", cop: 240000, usd: 80 }
-];
-function planPagina(numSocios, pais) {
-  const p = PLANES_PAGINA.find(function (x) { return (Number(numSocios) || 0) <= x.hasta; });
-  return p ? { label: p.label, mensual: esColombiaPais(pais) ? p.cop : p.usd } : null;
-}
-
-// Los dos catálogos juntos, para cuando solo se necesita mostrar el label
-// de un plan ya guardado (sin importar el catálogo al que pertenezca).
-const PLANES_TODOS = Object.assign({}, PLANES, PLANES_INTL);
 
 function formatCOP(n) {
   return "$" + Number(n || 0).toLocaleString("es-CO");
@@ -50,42 +26,49 @@ function esColombiaPais(pais) {
   return !pais || pais === "Colombia";
 }
 
-// El catálogo de planes que corresponde a un país: PLANES (Colombia, COP,
-// por socio) o PLANES_INTL (resto de países, USD, fijo).
-function catalogoPlanes(pais) {
-  return esColombiaPais(pais) ? PLANES : PLANES_INTL;
-}
-
-// Sugiere la llave del plan que corresponde a un número de socios/deportistas,
-// dentro del catálogo del país (Colombia por rango de socios, resto del mundo
-// por rango de deportistas) — usado por ejemplo para sugerir plan al cotizar.
-function planClavePorNumSocios(numSocios, pais) {
+// El plan que corresponde a un número de deportistas.
+function planClavePorNumSocios(numSocios) {
   const n = Number(numSocios) || 0;
-  if (esColombiaPais(pais)) {
-    if (n <= 100) return "hasta100";
-    if (n <= 200) return "101-200";
-    if (n <= 500) return "201-500";
-    return "mas1000";
-  }
-  if (n <= 50) return "intl_hasta50";
-  if (n <= 100) return "intl_51_100";
-  if (n <= 200) return "intl_101_200";
-  if (n <= 500) return "intl_201_500";
-  return "intl_mas500";
+  return Object.keys(PLANES).find(function (k) { return n <= PLANES[k].hasta; });
 }
 
-// Texto del valor mensual de un plan, según el país del club: en Colombia
-// sigue siendo un valor fijo por socio en pesos; en cualquier otro país es
-// un valor FIJO total al mes en dólares (no se multiplica por socios), con
-// el equivalente aproximado en la moneda local si aplica.
-function planPrecioMensualTexto(plan, pais) {
-  if (esColombiaPais(pais)) return formatCOP(plan.mensual) + "/socio/mes";
-  let texto = "$" + plan.mensualUSD + " USD/mes";
-  if (typeof monedaDePais === "function" && typeof equivalenteUsdEnMoneda === "function") {
-    const equiv = equivalenteUsdEnMoneda(plan.mensualUSD, monedaDePais(pais));
-    if (equiv) texto += " (aprox. " + equiv + ")";
-  }
-  return texto;
+// La llave del plan de un club. Si tiene un plan que ya no se vende, le
+// corresponde el de su número de deportistas.
+function planClaveDeClub(c) {
+  if (PLANES[c.plan]) return c.plan;
+  if (Number(c.numSocios) > 0) return planClavePorNumSocios(c.numSocios);
+  return PLANES_ANTERIORES[c.plan] || null;
+}
+
+function precioPlan(clave, pais) {
+  const p = PLANES[clave];
+  return p ? (esColombiaPais(pais) ? p.cop : p.usd) : 0;
+}
+
+// $79.000 en Colombia, $25 USD en los demás países.
+function formatPrecio(n, pais) {
+  return esColombiaPais(pais) ? formatCOP(n) : "$" + Number(n || 0).toLocaleString("es-CO") + " USD";
+}
+
+function planPrecioMensualTexto(clave, pais) {
+  const n = precioPlan(clave, pais);
+  return n ? formatPrecio(n, pais) + " al mes" : "Precio a tu medida";
+}
+
+// Un club con precio especial: valor por deportista con un mínimo pautado.
+function tienePrecioEspecial(c) {
+  return c.planNegociadoActivo !== false && Number(c.deportistasPautados) > 0 && Number(c.valorPorDeportista) > 0;
+}
+
+// El precio especial siempre se escribe en pesos; los planes, según el país.
+function paisDelPrecio(c) { return tienePrecioEspecial(c) ? "Colombia" : c.clubPais; }
+
+// Lo que paga un club al mes, antes de descuentos por referidos: su precio
+// especial, la mensualidad acordada del plan personalizado o el precio del plan.
+function mensualidadDeClub(c, deportistas) {
+  if (tienePrecioEspecial(c)) return Math.max(Number(c.deportistasPautados), Number(deportistas) || 0) * Number(c.valorPorDeportista);
+  const clave = planClaveDeClub(c);
+  return clave === "personalizado" ? Number(c.mensualidadPlan) || 0 : precioPlan(clave, c.clubPais);
 }
 
 function formatFecha(ts) {

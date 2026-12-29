@@ -6,7 +6,10 @@ function generarContratoPDF(cliente) {
     const { jsPDF } = window.jspdf;
     const doc = new jsPDF({ unit: "pt", format: "a4" });
     const esColombia = esColombiaPais(cliente.clubPais);
-    const plan = PLANES_TODOS[cliente.plan] || { label: "—", implementacion: 0, mensual: 0, mensualUSD: 0 };
+    const especial = tienePrecioEspecial(cliente);
+    const plan = { label: especial ? "Precio especial por deportista" : (PLANES[planClaveDeClub(cliente)] || { label: "—" }).label };
+    const mensual = mensualidadDeClub(cliente, 0);
+    const precio = function (n) { return formatPrecio(n, paisDelPrecio(cliente)); };
     const margin = 54;
     const pageWidth = doc.internal.pageSize.getWidth();
     const pageHeight = doc.internal.pageSize.getHeight();
@@ -120,15 +123,14 @@ function generarContratoPDF(cliente) {
     );
 
     (function () {
-      const filas = esColombia
-        ? [
-          ["Implementación inicial (pago único)", formatCOP(plan.implementacion)],
-          ["Mensualidad por socio/deportista activo", formatCOP(plan.mensual)],
-          [(cliente.numSocios || 0) + " socios registrados a la fecha de firma — total mensual estimado", formatCOP(plan.mensual * (cliente.numSocios || 0))]
-        ]
-        : [
-          ["Mensualidad fija (sin importar el número de socios/deportistas)", planPrecioMensualTexto(plan, cliente.clubPais)]
-        ];
+      const filas = [["Implementación y capacitación", "Sin costo"]];
+      if (especial) {
+        filas.push(["Valor mensual por deportista activo", precio(cliente.valorPorDeportista)]);
+        filas.push(["Mensualidad mínima (" + cliente.deportistasPautados + " deportistas)", precio(mensual)]);
+      } else {
+        filas.push(["Pago anual, opcional (2 meses gratis)", precio(mensual * 10)]);
+        filas.push(["Mensualidad fija", precio(mensual)]);
+      }
       const boxH = filas.length * 22 + 16;
       checkPageBreak(boxH + 10);
       doc.setFillColor(244, 249, 246);
@@ -150,15 +152,15 @@ function generarContratoPDF(cliente) {
     })();
 
     paragraph(
-      esColombia
-        ? "Este valor se ajustará automáticamente según el número real de socios activos cada mes, de acuerdo con lo registrado en la plataforma."
-        : "Este es un valor fijo mensual que no cambia según el número de socios o deportistas activos que tenga el club dentro del rango de su plan. Es un precio de lanzamiento para los primeros clubes de fuera de Colombia que se registren en BioFutbol."
+      especial
+        ? "La mensualidad se calcula cada mes según los deportistas activos registrados en la plataforma, sin bajar de la mensualidad mínima."
+        : "Este es un valor fijo: no cambia por cada deportista adicional mientras el club esté dentro del rango de su plan. Si el club supera ese rango, pasa al plan que corresponda a su número de deportistas."
     );
 
     heading("CUARTA — PLAZO DE ENTREGA");
     paragraph(
       esColombia
-        ? "EL PRESTADOR entregará la aplicación funcionando en un plazo máximo de siete (7) días hábiles, contados a partir de la recepción de la información completa y el pago de la implementación inicial."
+        ? "EL PRESTADOR entregará la aplicación funcionando en un plazo máximo de siete (7) días hábiles, contados a partir de la recepción de la información completa y el primer pago."
         : "EL PRESTADOR entregará la aplicación funcionando en un plazo máximo de siete (7) días hábiles, contados a partir de la recepción de la información completa."
     );
 

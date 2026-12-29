@@ -2129,14 +2129,30 @@ function pintarCobrosHero() {
     '<div class="ch-stat ok"><b>' + contactadosHoy + '</b><span>Contactados hoy</span></div>';
 }
 
+// El plan del club con el mismo precio de la página.
+function pintarPlanPagina(card) {
+  const clave = planClaveDeClub(clubActual), plan = PLANES[clave];
+  card.style.display = plan ? "block" : "none";
+  if (!plan) return;
+  const total = SOCIOS.filter(function (s) { return s.estado !== "Inactivo"; }).length, tope = isFinite(plan.hasta);
+  const mes = mensualidadDeClub(clubActual, total), pasa = tope && total > plan.hasta;
+  card.classList.toggle("growing", pasa);
+  document.getElementById("planPautadoBody").innerHTML =
+    '<div class="plan-pautado-nums"><b>' + total + '</b><span>' + (tope ? "de " + plan.hasta + " deportistas" : "deportistas") + '</span></div>' +
+    (tope ? '<div class="plan-pautado-bar"><div class="plan-pautado-fill" style="width:' + Math.min(100, Math.round(total / plan.hasta * 100)) + '%"></div></div>' : "") +
+    '<p class="plan-pautado-msg">' + (pasa
+      ? "¡Tu club creció! Por tu número de deportistas te corresponde el plan " + PLANES[planClavePorNumSocios(total)].label + "."
+      : "Plan " + plan.label + (mes ? ". " + formatPrecio(mes, clubActual.clubPais) + " al mes, valor fijo" : "") + ".") + '</p>';
+}
+
 // ── Plan pautado por deportista: nunca se cobra menos del mínimo
 // negociado, y si el club ya creció por encima de ese mínimo, se le
 // informa con un mensaje positivo — no es un problema, es crecimiento —
 // y se explica que el excedente se factura al mismo valor pautado.
 function pintarPlanPautado() {
   const card = document.getElementById("planPautadoCard");
-  const pautados = Number(clubActual.deportistasPautados) || 0;
-  if (!pautados) { card.style.display = "none"; return; }
+  if (!tienePrecioEspecial(clubActual)) { pintarPlanPagina(card); return; }
+  const pautados = Number(clubActual.deportistasPautados);
   card.style.display = "block";
 
   const valorUnit = Number(clubActual.valorPorDeportista) || 0;

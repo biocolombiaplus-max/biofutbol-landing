@@ -27,8 +27,7 @@ const DEMO_CLUB = {
   pagoEfectivo: true,
   pagoEfectivoNota: "Con el profesor, en la cancha",
   estado: "activo",
-  deportistasPautados: 8,
-  valorPorDeportista: 2500
+  plan: "basico"
 };
 
 // ── Adaptar la demo al país que el visitante quiera simular ──

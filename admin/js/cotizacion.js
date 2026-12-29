@@ -4,13 +4,13 @@
 // precio ya calculado según su número de deportistas. Devuelve Promise<Blob>.
 // datos = { clubNombre, contactoNombre, contactoEmail, contactoTelefono, pais, numSocios, preparadoPor }
 // Con mensualPersonalizado (e implementacionPersonalizada) el precio es el que se escribió para ese club.
-function cotValorTexto(n, pais) { return esColombiaPais(pais) ? formatCOP(n) : "$" + n + " USD"; }
-function cotImplTexto(n, pais) { return n ? cotValorTexto(n, pais) : "Sin costo"; }
+function cotImplTexto(n, pais) { return n ? formatPrecio(n, pais) : "Sin costo"; }
 function generarCotizacionPDF(datos) {
   return new Promise(function (resolve) {
     const { jsPDF } = window.jspdf;
     const doc = new jsPDF({ unit: "pt", format: "a4" });
-    const plan = planPagina(datos.numSocios, datos.pais);
+    const clavePlan = planClavePorNumSocios(datos.numSocios);
+    const plan = { label: PLANES[clavePlan].label, mensual: precioPlan(clavePlan, datos.pais) };
     const margin = 54;
     const pageWidth = doc.internal.pageSize.getWidth();
     const pageHeight = doc.internal.pageSize.getHeight();
@@ -225,13 +225,13 @@ function generarCotizacionPDF(datos) {
           ["Plan", "Personalizado"],
           ["Deportistas", Number(datos.numSocios).toLocaleString("es-CO")],
           ["Implementación (pago único)", cotImplTexto(datos.implementacionPersonalizada, datos.pais)],
-          ["Mensualidad fija", cotValorTexto(datos.mensualPersonalizado, datos.pais)]
+          ["Mensualidad fija", formatPrecio(datos.mensualPersonalizado, datos.pais)]
         ]
         : [
           ["Plan sugerido", plan.label],
           ["Implementación y capacitación", "Sin costo"],
-          ["Pago anual (2 meses gratis)", cotValorTexto(plan.mensual * 10, datos.pais)],
-          ["Mensualidad fija", cotValorTexto(plan.mensual, datos.pais)]
+          ["Pago anual (2 meses gratis)", formatPrecio(plan.mensual * 10, datos.pais)],
+          ["Mensualidad fija", formatPrecio(plan.mensual, datos.pais)]
         ];
       const boxH = filas.length * 22 + 16;
       checkPageBreak(boxH + 40);

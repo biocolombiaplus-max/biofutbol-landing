@@ -74,8 +74,8 @@
       </div>
 
       <h3 style="font-size:.9rem;margin:22px 0 14px;color:var(--gray)"><i class="fa-solid fa-tags"></i> Plan contratado</h3>
+      <div class="field"><label>Número de socios/deportistas *</label><input type="number" id="numSocios" min="1" required><small>Con este número te marcamos el plan que te corresponde.</small></div>
       <div class="plan-grid" id="planGrid"></div>
-      <div class="field"><label>Número de socios/deportistas *</label><input type="number" id="numSocios" min="1" required></div>
 
       <div class="field"><label>¿Algo más que debamos saber? (opcional)</label><textarea id="notas" rows="2"></textarea></div>
 
@@ -124,19 +124,14 @@ document.getElementById("clubPais").addEventListener("change", function () {
 const grid = document.getElementById("planGrid");
 function pintarPlanGrid() {
   const pais = document.getElementById("clubPais").value;
-  const esColombia = esColombiaPais(pais);
-  const catalogo = catalogoPlanes(pais);
   const seleccionado = document.querySelector('input[name="plan"]:checked');
   const seleccionadoValor = seleccionado ? seleccionado.value : null;
-  grid.innerHTML = Object.keys(catalogo).map(function (key) {
-    const p = catalogo[key];
+  grid.innerHTML = Object.keys(PLANES).map(function (key) {
     return '<label class="plan-opt" data-plan="' + key + '">' +
       '<input type="radio" name="plan" value="' + key + '" required>' +
-      '<div class="pn">' + p.label + '</div>' +
-      '<div class="pv">' + planPrecioMensualTexto(p, pais) + '</div>' +
-      (esColombia
-        ? '<div class="ps">Implementación ' + formatCOP(p.implementacion) + '</div>'
-        : '<div class="plan-launch"><i class="fa-solid fa-bolt"></i> Precio de lanzamiento · primeros 10 clubes</div>') +
+      '<div class="pn">' + PLANES[key].label + '</div>' +
+      '<div class="pv">' + planPrecioMensualTexto(key, pais) + '</div>' +
+      '<div class="ps">' + (key === "personalizado" ? "Lo acordamos por WhatsApp" : "Implementación gratis") + '</div>' +
       '</label>';
   }).join("");
   grid.querySelectorAll(".plan-opt").forEach(function (opt) {
@@ -153,6 +148,17 @@ function pintarPlanGrid() {
 }
 pintarPlanGrid();
 
+function marcarPlan(clave) {
+  grid.querySelectorAll(".plan-opt").forEach(function (o) {
+    const si = o.dataset.plan === clave;
+    o.classList.toggle("on", si);
+    o.querySelector("input").checked = si;
+  });
+}
+document.getElementById("numSocios").addEventListener("input", function () {
+  if (Number(this.value) > 0) marcarPlan(planClavePorNumSocios(this.value));
+});
+
 document.getElementById("sinLogo").addEventListener("change", function (e) {
   document.getElementById("sinLogoNota").style.display = e.target.checked ? "block" : "none";
 });
@@ -164,6 +170,15 @@ document.getElementById("regForm").addEventListener("submit", function (e) {
 
   const planEl = document.querySelector('input[name="plan"]:checked');
   if (!planEl) { errorBox.textContent = "Selecciona un plan."; errorBox.style.display = "block"; return; }
+  const deportistas = Number(document.getElementById("numSocios").value) || 0;
+  if (deportistas > PLANES[planEl.value].hasta) {
+    const corresponde = planClavePorNumSocios(deportistas);
+    marcarPlan(corresponde);
+    errorBox.textContent = "Con " + deportistas + " deportistas te corresponde el plan " + PLANES[corresponde].label + ". Ya lo marcamos: revisa y envía de nuevo.";
+    errorBox.style.display = "block";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    return;
+  }
 
   const repTelWrap = document.getElementById("repTelWrap");
   if (!numeroLocalValido(repTelWrap.querySelector("input").value)) {
@@ -204,9 +219,7 @@ document.getElementById("regForm").addEventListener("submit", function (e) {
     // club que se acaba de registrar, para no tener que ir a buscarlo a
     // Firestore — se intenta abrir solo, y además queda en el botón del
     // mensaje de éxito por si el navegador bloquea la ventana automática.
-    var planCatalogo = catalogoPlanes(data.clubPais);
-    var planInfo = planCatalogo && planCatalogo[data.plan];
-    var planTexto = planInfo ? planInfo.label : data.plan;
+    var planTexto = PLANES[data.plan].label + '. ' + planPrecioMensualTexto(data.plan, data.clubPais);
     var lineas = [
       '🟢 *¡Nuevo club registrado en BioFutbol!*',
       '',

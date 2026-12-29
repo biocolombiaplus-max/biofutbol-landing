@@ -129,12 +129,12 @@ function actualizarPreviewPlan() {
   if (!numSocios) { box.textContent = "Ingresa el número de deportistas para ver el plan sugerido."; return; }
   const mensual = leerValor("cotMensual");
   if (mensual) {
-    box.innerHTML = "Plan personalizado para " + numSocios + " deportistas: <strong>" + esc(cotValorTexto(mensual, pais)) + " al mes</strong>. Implementación: " + esc(cotImplTexto(leerValor("cotImpl"), pais)) + ".";
+    box.innerHTML = "Plan personalizado para " + numSocios + " deportistas: <strong>" + esc(formatPrecio(mensual, pais)) + " al mes</strong>. Implementación: " + esc(cotImplTexto(leerValor("cotImpl"), pais)) + ".";
     return;
   }
-  const plan = planPagina(numSocios, pais);
-  if (!plan) { box.innerHTML = "<strong>Plan personalizado</strong> para " + numSocios + " deportistas. Escribe arriba la mensualidad para este club."; return; }
-  box.innerHTML = "Plan sugerido: <strong>" + esc(plan.label) + "</strong>. " + esc(cotValorTexto(plan.mensual, pais)) + " al mes. Implementación: Sin costo.";
+  const clave = planClavePorNumSocios(numSocios);
+  if (clave === "personalizado") { box.innerHTML = "<strong>Plan personalizado</strong> para " + numSocios + " deportistas. Escribe arriba la mensualidad para este club."; return; }
+  box.innerHTML = "Plan sugerido: <strong>" + esc(PLANES[clave].label) + "</strong>. " + esc(planPrecioMensualTexto(clave, pais)) + ". Implementación: Sin costo.";
 }
 
 function mostrarError(msg) {
@@ -173,7 +173,7 @@ document.getElementById("btnGenerarCotizacion").addEventListener("click", functi
     contactoTelefono: contactoTelefono, pais: pais, numSocios: numSocios
   };
   if (document.getElementById("cotImpl").value.trim() && !leerValor("cotMensual")) { mostrarError("Escribe también la mensualidad para este club."); return; }
-  if (!leerValor("cotMensual") && !planPagina(numSocios, pais)) { mostrarError("Con más de 800 deportistas el plan es personalizado. Escribe la mensualidad para este club."); return; }
+  if (!leerValor("cotMensual") && planClavePorNumSocios(numSocios) === "personalizado") { mostrarError("Con más de 800 deportistas el plan es personalizado. Escribe la mensualidad para este club."); return; }
   if (leerValor("cotMensual")) { datos.mensualPersonalizado = leerValor("cotMensual"); datos.implementacionPersonalizada = leerValor("cotImpl") || 0; }
 
   const btn = this;

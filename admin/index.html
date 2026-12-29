@@ -190,7 +190,7 @@ let filtroActivo = "todos";
 function filaCliente(c) {
   const ep = estadoPago(c);
   const registrados = SOCIOS_COUNT[c.id];
-  const plan = PLANES_TODOS[c.plan] ? PLANES_TODOS[c.plan].label : (c.plan || "—");
+  const plan = tienePrecioEspecial(c) ? "Precio especial" : (PLANES[planClaveDeClub(c)] || { label: "—" }).label;
   const esCliente = esClientePagando(c);
   const suspendido = !!c.accesoSuspendido;
   let accion;
@@ -387,8 +387,11 @@ function abrirModalPago(id) {
   pagoClienteId = id;
   document.getElementById("modalPagoClub").textContent = c.clubNombre || "Cliente";
   const ultimoPago = (c.pagos && c.pagos.length) ? c.pagos[c.pagos.length - 1] : null;
-  document.getElementById("modalPagoValor").value = ultimoPago ? ultimoPago.valor : "";
-  llenarSelectMonedasPago(document.getElementById("modalPagoMoneda"), (ultimoPago && ultimoPago.moneda) || c.monedaPago || monedaPagoSugerida(c.clubPais));
+  llenarSelectMonedasPago(document.getElementById("modalPagoMoneda"), (ultimoPago && ultimoPago.moneda) || c.monedaPago || monedaPagoSugerida(paisDelPrecio(c)));
+  // Se propone la mensualidad del club, con 10% menos por cada club referido activo (máximo 50%).
+  const referidos = TODOS.filter(function (x) { return x.referidoPor === id && x.estado === "activo"; }).length;
+  const mes = Math.round(mensualidadDeClub(c, SOCIOS_COUNT[id]) * (1 - Math.min(referidos * 0.1, 0.5)));
+  document.getElementById("modalPagoValor").value = mes && document.getElementById("modalPagoMoneda").value === monedaPagoSugerida(paisDelPrecio(c)) ? mes : (ultimoPago ? ultimoPago.valor : "");
   document.getElementById("modalPagoFecha").value = new Date().toISOString().slice(0, 10);
   actualizarInfoModalPago();
   document.getElementById("modalPago").style.display = "flex";
