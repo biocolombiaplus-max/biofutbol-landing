@@ -141,3 +141,12 @@ h2,h3,.ht-name,.club-hdr-name,.stat .n,.hero-stat .n,.ch-title,.ch-stat b{font-f
 .status-row{font-size:.95rem;gap:12px}
 .tpl-pill.on{background:var(--campo)!important;color:#fff!important;border-color:var(--campo)!important}
 .refer-banner{background:var(--menta)!important;border:0!important;box-shadow:none!important;animation:none!important}.refer-banner::before,.refer-banner::after{display:none!important}.refer-banner-title,.refer-banner-sub,.refer-banner-note{color:var(--tinta)!important}.refer-banner-close{background:#fff!important;color:var(--tinta)!important}.refer-banner-tag{background:none!important;border:0!important;padding:0!important;font-size:.88rem!important}.refer-banner-ico{background:#fff!important;color:var(--campo)!important;box-shadow:none!important}.refer-banner-tag,.refer-banner b{color:var(--campo)!important;text-transform:none!important;letter-spacing:0!important}.refer-banner-cta{background:var(--campo)!important;color:#fff!important;border-radius:12px!important;box-shadow:none!important;animation:none!important}
+
+/* Gestión en los paneles reales */
+[hidden]{display:none!important}.md-blanco{background:#ffffff1f!important;color:#fff!important;border:0}.md-borra{color:#B3131B!important}
+.md-inicio:empty{display:none}.md-inicio-cab span{font-weight:700;color:var(--campo)}.md-inicio0 h3{font-size:1.4rem}
+.md-cabl{margin-top:28px!important;gap:10px}.md-cabl .md-fila{margin:0}.md-firma small{color:var(--gray);font-size:.82rem;line-height:1.35}.md-papel header img{width:46px;height:46px;object-fit:contain}
+.md-heroe .md-controles input[type=month]{width:180px}#informeProf{margin-bottom:18px}.md-ant{margin:18px 0 4px;font-size:1rem}.md .pcard .md-item:first-of-type{border-top:0}
+.md-inf-fam .md-informe h4{font-size:1.45rem}#mdAviso{z-index:10000}
+@media(max-width:760px){.md-heroe .md-controles input[type=month]{width:100%}.md-heroe .md-controles label{min-width:130px}}
+@media(max-width:520px){#miClubCaja .md-item{flex-wrap:wrap}#miClubCaja .md-item>div:first-child{flex:1 1 100%}#miClubCaja .md-item .btn{margin-left:auto}}

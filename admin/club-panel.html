@@ -421,7 +421,7 @@ body{padding-top:env(safe-area-inset-top)}
 .pay-method-toggle input{width:20px;height:20px;accent-color:var(--green-l);flex-shrink:0}
 .pay-method-toggle span{font-weight:700;font-size:.86rem}
 </style>
-<link rel="stylesheet" href="panel.css?v=2">
+<link rel="stylesheet" href="panel.css?v=3">
 </head>
 <body>
 <div class="ad-banner" id="adBanner">
@@ -459,6 +459,7 @@ body{padding-top:env(safe-area-inset-top)}
       <button class="tab-group-btn" data-group="entrenamientos"><i class="fa-solid fa-stopwatch"></i> Entrenamientos</button>
       <button class="tab-group-btn" data-group="partidos"><i class="fa-solid fa-futbol"></i> Partidos</button>
       <button class="tab-group-btn" data-group="comunicacion"><i class="fa-solid fa-bullhorn"></i> Comunicación</button>
+      <button class="tab-group-btn" data-group="gestion" hidden><i class="fa-solid fa-file-signature"></i> Gestión</button>
       <button class="tab-group-btn" data-group="administracion"><i class="fa-solid fa-gear"></i> Administración</button>
     </div>
 
@@ -478,6 +479,7 @@ body{padding-top:env(safe-area-inset-top)}
       <div class="bn-sheet-handle"></div>
       <button class="tab-group-btn" data-group="entrenamientos"><i class="fa-solid fa-stopwatch"></i> Entrenamientos</button>
       <button class="tab-group-btn" data-group="comunicacion"><i class="fa-solid fa-bullhorn"></i> Comunicación</button>
+      <button class="tab-group-btn" data-group="gestion" hidden><i class="fa-solid fa-file-signature"></i> Gestión</button>
       <button class="tab-group-btn" data-group="administracion"><i class="fa-solid fa-gear"></i> Administración</button>
     </div>
 
@@ -497,6 +499,9 @@ body{padding-top:env(safe-area-inset-top)}
         <button class="tab-btn" data-tab="goleadores" data-group="partidos"><i class="fa-solid fa-futbol"></i> Goleadores</button>
         <button class="tab-btn" data-tab="llave" data-group="partidos"><i class="fa-solid fa-sitemap"></i> Llave</button>
         <button class="tab-btn" data-tab="torneos" data-group="partidos"><i class="fa-solid fa-medal"></i> Torneos</button>
+        <button class="tab-btn" data-tab="documentos" data-group="gestion"><i class="fa-solid fa-file-signature"></i> Documentos y firmas</button>
+        <button class="tab-btn" data-tab="nomina" data-group="gestion"><i class="fa-solid fa-money-check-dollar"></i> Nómina</button>
+        <button class="tab-btn" data-tab="informe-mes" data-group="gestion"><i class="fa-solid fa-star"></i> Informe mensual</button>
         <button class="tab-btn" data-tab="informes" data-group="administracion"><i class="fa-solid fa-file-lines"></i> Informes</button>
         <button class="tab-btn" data-tab="miclub" data-group="administracion"><i class="fa-solid fa-gear"></i> Mi club</button>
         <button class="tab-btn" data-tab="configuracion" data-group="administracion"><i class="fa-solid fa-sliders"></i> Configuración</button>
@@ -535,6 +540,8 @@ body{padding-top:env(safe-area-inset-top)}
           </div>
         </div>
       </div>
+
+      <div class="md-inicio" id="mdInicio"></div>
 
       <details class="more-foryou">
         <summary><i class="fa-solid fa-star"></i> Más para ti <i class="fa-solid fa-chevron-down chev"></i></summary>
@@ -1344,6 +1351,9 @@ body{padding-top:env(safe-area-inset-top)}
       </div>
     </div>
 
+    <div class="tab-panel md" id="tab-documentos"></div>
+    <div class="tab-panel md" id="tab-nomina"></div>
+    <div class="tab-panel md" id="tab-informe-mes"><div id="infCaja"></div></div>
     <div class="tab-panel" id="tab-informes">
       <div class="card">
         <h3><i class="fa-solid fa-file-shield"></i> Excusa / constancia deportiva</h3>
@@ -1647,6 +1657,10 @@ body{padding-top:env(safe-area-inset-top)}
 <script src="js/avatar.js"></script>
 <script src="js/tema.js"></script>
 <script src="js/partidos.js"></script>
+<script src="js/firmas.js"></script>
+<script src="js/informe-mes.js"></script>
+<script src="js/nomina-paises.js"></script>
+<script src="js/gestion.js"></script>
 <script src="js/audit.js"></script>
 <script src="js/pwa-icon.js"></script>
 <script>
@@ -1689,6 +1703,7 @@ let socioSeleccionado = null;
 let filtroPagos = "todos";
 let moduloEquiposActivo = false;
 let accesoProfesorLimitado = false;
+let gestion = null;
 const TABS_MODULO_EQUIPOS = ["equipos", "fixture", "tabla", "goleadores", "llave", "torneos"];
 
 // Un profesor solo entra a Equipos, Fixture y Torneos — el resto del panel
@@ -1751,6 +1766,8 @@ requireClub().then(function (r) {
   precargarFormImagenes();
   cargarAnuncio();
   precargarFormMiClub();
+  // La nómina, los documentos y los informes son solo de la cuenta del club.
+  if (!accesoProfesorLimitado) gestion = iniciarGestion(clubActual);
 });
 
 // Repinta el selector de categorías del profesor y los filtros por
@@ -1872,6 +1889,7 @@ const TAB_GRUPOS = {
   entrenamientos: ["entrenamientos", "equipos"],
   partidos: ["fixture", "tabla", "goleadores", "llave", "torneos"],
   comunicacion: ["imagenes", "patrocinadores"],
+  gestion: ["documentos", "nomina", "informe-mes"],
   administracion: ["informes", "miclub", "configuracion"]
 };
 
@@ -1909,6 +1927,7 @@ function irATab(tab) {
   } else {
     document.getElementById("tab-" + tab).classList.add("on");
   }
+  if (gestion) gestion.alAbrir(tab);
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
@@ -1953,7 +1972,7 @@ document.querySelectorAll(".quick-tile[data-goto], .ch-cta[data-goto]").forEach(
   const _aplicarFiltroGrupoBase = aplicarFiltroGrupo;
   aplicarFiltroGrupo = function (grupo) {
     _aplicarFiltroGrupoBase(grupo);
-    bnMoreBtn.classList.toggle("on", grupo === "entrenamientos" || grupo === "comunicacion" || grupo === "administracion");
+    bnMoreBtn.classList.toggle("on", grupo === "gestion" || grupo === "entrenamientos" || grupo === "comunicacion" || grupo === "administracion");
   };
 })();
 

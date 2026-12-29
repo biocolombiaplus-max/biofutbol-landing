@@ -199,6 +199,66 @@ service cloud.firestore {
       allow write: if esSuperAdmin() || esDuenoDelClub(clienteId);
     }
 
+    // ── Gestión del club: documentos con firma, nómina e informe mensual ──
+    // Datos sensibles (sueldos, firmas, menores de edad): ni la lectura es
+    // pública ni la tiene el súper-admin. Solo la cuenta del club y, en lo
+    // que les toca, la familia dueña de la ficha y los profesores.
+    function esSuFicha(clienteId, socioId) {
+      return request.auth != null &&
+        get(/databases/$(database)/documents/sociosIndex/$(request.auth.uid)).data.clienteId == clienteId &&
+        get(/databases/$(database)/documents/sociosIndex/$(request.auth.uid)).data.socioId == socioId;
+    }
+    function firmaValida(f) {
+      return f is string && f.size() < 400000 && f.matches("data:image/png;base64,.*");
+    }
+    // Un documento solo cambia para recibir firmas: el texto queda fijo y una
+    // firma puesta no se reemplaza. Lo firmado a nombre de la familia desde la
+    // cuenta del club queda marcado como "presencial".
+    function soloPoneFirmas(modo) {
+      let cambia = request.resource.data.diff(resource.data).affectedKeys();
+      return cambia.hasOnly(["firmaClub", "firmaClubNombre", "firmaClubCargo", "firmaClubFecha", "firmaFamilia", "firmaFamiliaNombre", "firmaFamiliaFecha", "firmaFamiliaModo"]) &&
+        (!cambia.hasAny(["firmaClub", "firmaClubNombre", "firmaClubCargo", "firmaClubFecha"]) ||
+          (modo == "presencial" && resource.data.firmaClub == null && firmaValida(request.resource.data.firmaClub) && request.resource.data.firmaClubFecha == request.time)) &&
+        (!cambia.hasAny(["firmaFamilia", "firmaFamiliaNombre", "firmaFamiliaFecha", "firmaFamiliaModo"]) ||
+          (resource.data.firmaFamilia == null && resource.data.solo == false && firmaValida(request.resource.data.firmaFamilia) && request.resource.data.firmaFamiliaFecha == request.time && request.resource.data.firmaFamiliaModo == modo));
+    }
+    function documentoNuevo() {
+      let d = request.resource.data;
+      return d.firmaClub == null && d.firmaFamilia == null && d.texto is string && d.texto.size() <= 4000 && d.titulo is string && d.titulo.size() <= 160 &&
+        d.keys().hasOnly(["tipo", "titulo", "texto", "socioId", "socioNombre", "acudiente", "solo", "pidio", "ciudad", "fecha", "creado", "firmaClub", "firmaFamilia"]);
+    }
+    match /clientes/{clienteId}/documentos/{docId} {
+      allow read: if esDuenoDelClub(clienteId) || esSuFicha(clienteId, resource.data.socioId);
+      allow create: if documentoNuevo() && (esDuenoDelClub(clienteId) ||
+        (esSuFicha(clienteId, request.resource.data.socioId) && request.resource.data.pidio == true && request.resource.data.tipo in ["excusa", "constancia"]));
+      allow update: if (esDuenoDelClub(clienteId) && soloPoneFirmas("presencial")) ||
+        (esSuFicha(clienteId, resource.data.socioId) && soloPoneFirmas("app"));
+      allow delete: if esDuenoDelClub(clienteId);
+    }
+    // Sueldos, periodos y firma guardada: exclusivos de la cuenta del club.
+    match /clientes/{clienteId}/nominaPersonas/{docId} {
+      allow read, write: if esDuenoDelClub(clienteId);
+    }
+    match /clientes/{clienteId}/nominas/{docId} {
+      allow read, write: if esDuenoDelClub(clienteId);
+    }
+    match /clientes/{clienteId}/privado/{docId} {
+      allow read, write: if esDuenoDelClub(clienteId);
+    }
+    // Un pago registrado no se edita (así no se paga dos veces): se anula.
+    match /clientes/{clienteId}/nominaPagos/{docId} {
+      allow read, create, delete: if esDuenoDelClub(clienteId);
+    }
+    // El profesor valora; solo el club publica; la familia ve lo publicado.
+    match /clientes/{clienteId}/informes/{docId} {
+      allow read: if esDuenoDelClub(clienteId) || esProfesorDelClub(clienteId) ||
+        (resource.data.publicado == true && esSuFicha(clienteId, resource.data.socioId));
+      allow create: if esDuenoDelClub(clienteId) || (esProfesorDelClub(clienteId) && request.resource.data.publicado == false);
+      allow update: if esDuenoDelClub(clienteId) || (esProfesorDelClub(clienteId) && request.resource.data.publicado == resource.data.publicado &&
+        request.resource.data.socioId == resource.data.socioId && request.resource.data.mes == resource.data.mes);
+      allow delete: if esDuenoDelClub(clienteId);
+    }
+
     // Índice privado que conecta el UID de Firebase Auth de un socio (o su
     // acudiente) con su club y su documento — igual que /admins/{uid}, pero
     // para socios. Cada uno solo puede leer su propia entrada: con eso le
