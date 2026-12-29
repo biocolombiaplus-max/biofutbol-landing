@@ -64,6 +64,10 @@
       <div class="field"><label>País del club</label><select id="cotPais"></select></div>
       <div class="field"><label>Número de deportistas/socios estimado *</label><input type="number" id="cotNumSocios" min="1" placeholder="Ej: 80"></div>
     </div>
+    <div class="field-row">
+      <div class="field"><label>Mensualidad para este club (opcional)</label><input type="text" inputmode="decimal" id="cotMensual" placeholder="Déjalo vacío para usar el plan sugerido"></div>
+      <div class="field"><label>Implementación, pago único (opcional)</label><input type="text" inputmode="decimal" id="cotImpl" placeholder="0 si es gratis"></div>
+    </div>
     <div class="cot-plan-preview" id="cotPlanPreview"></div>
 
     <button type="button" class="btn btn-primary btn-block" id="btnGenerarCotizacion" style="margin-top:18px">
@@ -108,12 +112,26 @@ document.getElementById("cotPais").addEventListener("change", function () {
   actualizarPreviewPlan();
 });
 document.getElementById("cotNumSocios").addEventListener("input", actualizarPreviewPlan);
+["cotMensual", "cotImpl"].forEach(function (id) { document.getElementById(id).addEventListener("input", actualizarPreviewPlan); });
+
+// Valor escrito a mano: en Colombia pesos sin decimales (350.000), en otros países dólares.
+function leerValor(id) {
+  const t = document.getElementById(id).value.trim();
+  if (!t) return null;
+  const n = esColombiaPais(document.getElementById("cotPais").value) ? Number(t.replace(/\D/g, "")) : Number(t.replace(/[^\d.,]/g, "").replace(",", "."));
+  return isNaN(n) ? null : n;
+}
 
 function actualizarPreviewPlan() {
   const pais = document.getElementById("cotPais").value;
   const numSocios = Number(document.getElementById("cotNumSocios").value) || 0;
   const box = document.getElementById("cotPlanPreview");
   if (!numSocios) { box.textContent = "Ingresa el número de deportistas para ver el plan sugerido."; return; }
+  const mensual = leerValor("cotMensual");
+  if (mensual) {
+    box.innerHTML = "Plan personalizado para " + numSocios + " deportistas: <strong>" + esc(cotValorTexto(mensual, pais)) + " al mes</strong>. Implementación: " + esc(cotImplTexto(leerValor("cotImpl"), pais)) + ".";
+    return;
+  }
   const clave = planClavePorNumSocios(numSocios, pais);
   const plan = catalogoPlanes(pais)[clave];
   box.innerHTML = "Plan sugerido: <strong>" + esc(plan.label) + "</strong> — " +
@@ -156,6 +174,8 @@ document.getElementById("btnGenerarCotizacion").addEventListener("click", functi
     clubNombre: clubNombre, contactoNombre: contactoNombre, contactoEmail: contactoEmail,
     contactoTelefono: contactoTelefono, pais: pais, numSocios: numSocios
   };
+  if (document.getElementById("cotImpl").value.trim() && !leerValor("cotMensual")) { mostrarError("Escribe también la mensualidad para este club."); return; }
+  if (leerValor("cotMensual")) { datos.mensualPersonalizado = leerValor("cotMensual"); datos.implementacionPersonalizada = leerValor("cotImpl") || 0; }
 
   const btn = this;
   btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Generando...';

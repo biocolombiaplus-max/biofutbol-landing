@@ -1514,13 +1514,21 @@ body{padding-top:env(safe-area-inset-top)}
 
       <div class="card" style="margin-top:18px">
         <h3><i class="fa-solid fa-book"></i> Manuales de uso</h3>
-        <p style="font-size:.8rem;color:var(--gray);margin-bottom:16px">Guías paso a paso con pantallazos, para que tu equipo y los padres de familia le saquen el máximo provecho a la app. Envíalas por WhatsApp o correo, o descárgalas en PDF desde el mismo manual.</p>
+        <p style="font-size:.8rem;color:var(--gray);margin-bottom:16px">Guías paso a paso con pantallazos, para que tú, tus profesores y las familias le saquen el máximo provecho a la app. Envíalas por WhatsApp o correo, o descárgalas en PDF desde el mismo manual.</p>
         <div class="field">
-          <label>Manual del Club (para ti y tus profesores)</label>
+          <label>Manual del Club</label>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
             <a class="btn btn-ghost btn-sm" href="manual-club.html" target="_blank" rel="noopener"><i class="fa-solid fa-book-open"></i> Ver manual</a>
             <button type="button" class="btn btn-ghost btn-sm" id="btnManualClubWhatsapp"><i class="fa-brands fa-whatsapp"></i> WhatsApp</button>
             <button type="button" class="btn btn-ghost btn-sm" id="btnManualClubCorreo"><i class="fa-solid fa-envelope"></i> Correo</button>
+          </div>
+        </div>
+        <div class="field" style="margin-top:16px">
+          <label>Manual para Profesores</label>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
+            <a class="btn btn-ghost btn-sm" href="manual-profesores.html" target="_blank" rel="noopener"><i class="fa-solid fa-book-open"></i> Ver manual</a>
+            <button type="button" class="btn btn-ghost btn-sm" id="btnManualProfWhatsapp"><i class="fa-brands fa-whatsapp"></i> WhatsApp</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btnManualProfCorreo"><i class="fa-solid fa-envelope"></i> Correo</button>
           </div>
         </div>
         <div class="field" style="margin-top:16px">
@@ -2773,7 +2781,7 @@ document.getElementById("btnEnviarAccesoProf").addEventListener("click", functio
   } else {
     mensaje += "\n\nPara entrar (o si no recuerdas tu clave), toca \"¿Olvidaste tu contraseña?\" en esa página.";
   }
-  mensaje += "\n\nAhí puedes tomar asistencia y ver a tus alumnos.";
+  mensaje += "\n\nAhí puedes tomar asistencia y ver a tus alumnos.\n\nAquí tienes el manual paso a paso:\n" + linkManualProfesores();
   window.open("https://wa.me/" + tel + "?text=" + encodeURIComponent(mensaje), "_blank");
   registrarAuditoria("Acceso del profesor enviado por WhatsApp", clubActual.id, p.nombre, tel);
 });
@@ -4937,6 +4945,7 @@ document.getElementById("btnReporteCartera").addEventListener("click", function 
 
 // ── Manuales de uso ──
 function linkManualClub() { return location.origin + location.pathname.replace(/demo\.html$/, "") + "manual-club.html"; }
+function linkManualProfesores() { return location.origin + location.pathname.replace(/demo\.html$/, "") + "manual-profesores.html"; }
 function linkManualPadres() { return location.origin + location.pathname.replace(/demo\.html$/, "") + "manual-padres.html"; }
 
 document.getElementById("btnManualClubWhatsapp").addEventListener("click", function () {
@@ -4946,6 +4955,15 @@ document.getElementById("btnManualClubWhatsapp").addEventListener("click", funct
 document.getElementById("btnManualClubCorreo").addEventListener("click", function () {
   const asunto = "Manual de uso — Panel de " + (clubActual.clubNombre || "tu club") + " en BioFutbol";
   const cuerpo = "Hola,\n\nAquí tienes el manual de uso del panel del club, paso a paso con pantallazos:\n" + linkManualClub() + "\n\nSaludos.";
+  window.location.href = "mailto:?subject=" + encodeURIComponent(asunto) + "&body=" + encodeURIComponent(cuerpo);
+});
+document.getElementById("btnManualProfWhatsapp").addEventListener("click", function () {
+  const mensaje = "Manual para profesores de " + (clubActual.clubNombre || "tu club") + " en BioFutbol, paso a paso y con imágenes:\n" + linkManualProfesores();
+  window.open("https://wa.me/?text=" + encodeURIComponent(mensaje), "_blank");
+});
+document.getElementById("btnManualProfCorreo").addEventListener("click", function () {
+  const asunto = "Manual para profesores: " + (clubActual.clubNombre || "tu club") + " en BioFutbol";
+  const cuerpo = "Hola,\n\nAquí tienes el manual de tu panel de profesor, paso a paso y con imágenes:\n" + linkManualProfesores() + "\n\nSaludos.";
   window.location.href = "mailto:?subject=" + encodeURIComponent(asunto) + "&body=" + encodeURIComponent(cuerpo);
 });
 document.getElementById("btnManualPadresWhatsapp").addEventListener("click", function () {

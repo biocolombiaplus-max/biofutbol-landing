@@ -3,6 +3,9 @@
 // escuela interesado, con todas las funcionalidades explicadas a fondo y un
 // precio ya calculado según su número de deportistas. Devuelve Promise<Blob>.
 // datos = { clubNombre, contactoNombre, contactoEmail, contactoTelefono, pais, numSocios, preparadoPor }
+// Con mensualPersonalizado (e implementacionPersonalizada) el precio es el que se escribió para ese club.
+function cotValorTexto(n, pais) { return esColombiaPais(pais) ? formatCOP(n) : "$" + n + " USD"; }
+function cotImplTexto(n, pais) { return n ? cotValorTexto(n, pais) : "Sin costo"; }
 function generarCotizacionPDF(datos) {
   return new Promise(function (resolve) {
     const { jsPDF } = window.jspdf;
@@ -214,12 +217,19 @@ function generarCotizacionPDF(datos) {
 
     // ── Inversión ──
     checkPageBreak(50);
-    heading("INVERSIÓN SUGERIDA PARA " + (datos.clubNombre ? datos.clubNombre.toUpperCase() : "TU CLUB"));
+    heading((datos.mensualPersonalizado ? "INVERSIÓN PARA " : "INVERSIÓN SUGERIDA PARA ") + (datos.clubNombre ? datos.clubNombre.toUpperCase() : "TU CLUB"));
     paragraph(
-      "Con base en " + (Number(datos.numSocios) || 0) + " deportistas/socios estimados, el plan que más te conviene es:"
+      "Con base en " + (Number(datos.numSocios) || 0) + " deportistas/socios estimados, " + (datos.mensualPersonalizado ? "esta es nuestra propuesta para tu club:" : "el plan que más te conviene es:")
     );
     (function () {
-      const filas = esColombia
+      const filas = datos.mensualPersonalizado
+        ? [
+          ["Plan", "Personalizado"],
+          ["Deportistas", Number(datos.numSocios).toLocaleString("es-CO")],
+          ["Implementación (pago único)", cotImplTexto(datos.implementacionPersonalizada, datos.pais)],
+          ["Mensualidad fija", cotValorTexto(datos.mensualPersonalizado, datos.pais)]
+        ]
+        : esColombia
         ? [
           ["Plan sugerido", plan.label],
           ["Implementación inicial (pago único)", formatCOP(plan.implementacion)],
@@ -249,7 +259,7 @@ function generarCotizacionPDF(datos) {
         fy += 22;
       });
       y += boxH + 12;
-      if (!esColombia) {
+      if (!esColombia && !datos.mensualPersonalizado) {
         doc.setFont("helvetica", "italic");
         doc.setFontSize(8.4);
         doc.setTextColor(120, 120, 120);
