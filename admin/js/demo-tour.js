@@ -18,7 +18,12 @@ const TOUR_PASOS = [
   { tab: "torneos", selector: "#tab-torneos #listaTorneos", titulo: "Controla cada torneo de principio a fin", texto: "Inscripciones, tarjetas, sanciones y recordatorios de pago — con imágenes que incluyen el logo del torneo." },
   { tab: "informes", selector: "#tab-informes #excSocio", titulo: "Hasta las excusas del colegio, resueltas", texto: "Genera una constancia deportiva profesional en PDF y envíasela al papá o la mamá por WhatsApp en segundos." },
   { tab: "informes", selector: "#tab-informes #nutriTabla", titulo: "El estado nutricional de todo tu club, de un vistazo", texto: "Detecta a tiempo si el peso o la talla de algún deportista pueden estar afectando su rendimiento, con recomendaciones listas para compartir con los padres." },
-  { tab: "miclub", selector: "#tab-miclub #mcLogoBox", titulo: "100% personalizable a tu club", texto: "Tu escudo, tus colores, tu mensualidad, tus datos de pago — la app se adapta a ti, no al revés." }
+  { tab: "documentos", selector: "#tab-documentos .md-heroe", titulo: "Documentos que se firman desde el celular", texto: "Excusas, constancias, permisos de viaje y convenios con el escudo del club. Firma el club, firma la familia y queda el PDF." },
+  { tab: "nomina", selector: "#tab-nomina .md-heroe", titulo: "La nómina de tu equipo, sin Excel", texto: "Revisas, apruebas y pagas. Cada persona firma su recibo y el gasto queda sumado solo." },
+  { tab: "informe", selector: "#tab-informe .md-heroe", titulo: "Un informe que las familias agradecen", texto: "El entrenador valora con cinco toques y la familia recibe asistencia, partidos y un mensaje." },
+  { tab: "alineacion", selector: "#tab-alineacion .md-cancha", titulo: "Arma el equipo y envía la convocatoria", texto: "Toca un puesto, elige al jugador y compártela por WhatsApp. El día del partido anotas en vivo." },
+  { tab: "miclub", selector: "#tab-miclub #mcLogoBox", titulo: "Con tu escudo y tus colores", texto: "Toda la app toma la imagen de tu club, con tu mensualidad y tus datos de pago." },
+  { tab: "medida", selector: "#tab-medida .md-menu", titulo: "Y se ajusta a lo que tu club necesita", texto: "Marca las funciones que quieres, cuéntanos cómo trabajas y te armamos la app a la medida." }
 ];
 
 // Genera automáticamente un ejemplo real de "Próximo partido" (con el
@@ -308,15 +313,14 @@ function tourMostrarBienvenida() {
   div.innerHTML =
     '<div class="tour-welcome-card">' +
     '<button type="button" class="tour-welcome-close" id="tourBtnCerrar" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>' +
-    '<div style="font-size:2.2rem;margin-bottom:10px">⚽</div>' +
-    '<h3 style="font-size:1.2rem;font-weight:900;margin-bottom:10px">¡Bienvenido a la demo de BioFutbol!</h3>' +
-    '<p style="font-size:.9rem;color:var(--gray);line-height:1.6;margin-bottom:18px">Te mostramos, en menos de 2 minutos, cómo se ve y funciona la app completa — con datos de ejemplo de <b id="tourClubNombre">' + esc(DEMO_CLUB.clubNombre) + '</b>. Al final, activa BioFutbol en tu propio club.</p>' +
+    '<h3>Conoce BioFutbol por dentro</h3>' +
+    '<p>Este es el panel de un club de ejemplo, <b id="tourClubNombre">' + esc(DEMO_CLUB.clubNombre) + '</b>. Prueba lo que quieras: nada se guarda.</p>' +
     '<div class="tour-pais-picker">' +
     '<label for="tourPaisSelect"><i class="fa-solid fa-earth-americas"></i> ¿De qué país es tu club?</label>' +
     '<select id="tourPaisSelect"></select>' +
-    '<small>La demo se adapta al instante: moneda, indicativo de WhatsApp y bancos.</small>' +
+    '<small>Cambia la moneda, el indicativo y los medios de pago.</small>' +
     '</div>' +
-    '<button type="button" class="btn btn-primary btn-block" id="tourBtnEmpezar"><i class="fa-solid fa-play"></i> Empezar recorrido guiado</button>' +
+    '<button type="button" class="btn btn-primary btn-block" id="tourBtnEmpezar"><i class="fa-solid fa-play"></i> Empezar el recorrido</button>' +
     '<button type="button" class="btn btn-ghost btn-block" id="tourBtnExplorar" style="margin-top:10px">Prefiero explorar libremente</button>' +
     '</div>';
   document.body.appendChild(div);

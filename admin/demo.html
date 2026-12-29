@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="BioFutbol">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..800&family=Figtree:wght@400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <link rel="stylesheet" href="admin.css?v=20260916">
 <style>
@@ -480,14 +480,15 @@ body{padding-top:env(safe-area-inset-top)}
 .pay-method-toggle input{width:20px;height:20px;accent-color:var(--green-l);flex-shrink:0}
 .pay-method-toggle span{font-weight:700;font-size:.86rem}
 </style>
+<link rel="stylesheet" href="demo.css?v=1">
 </head>
 <body>
 <div class="demo-banner">
   <span class="db-tag">Demo</span>
-  <span class="db-text">Estás viendo el panel de BioFutbol con datos de ejemplo — navega libremente por todos los módulos.</span>
+  <span class="db-text">Todo lo que ves es de ejemplo. Toca lo que quieras.</span>
   <button type="button" class="db-pais" id="btnCambiarPais"><i class="fa-solid fa-earth-americas"></i> <span id="btnCambiarPaisTxt">Cambiar país</span></button>
-  <button type="button" class="db-tour" id="btnVerRecorrido"><i class="fa-solid fa-route"></i> Ver recorrido guiado</button>
-  <a class="db-cta" href="https://wa.me/573505457420?text=%C2%A1Hola!%20Vi%20la%20demo%20de%20BioFutbol%20y%20quiero%20activarla%20para%20mi%20club." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Actívala hoy — escríbenos</a>
+  <button type="button" class="db-tour" id="btnVerRecorrido"><i class="fa-solid fa-route"></i> Recorrido</button>
+  <a class="db-cta" href="https://wa.me/573505457420?text=%C2%A1Hola!%20Vi%20la%20demo%20de%20BioFutbol%20y%20quiero%20activarla%20para%20mi%20club." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> La quiero para mi club</a>
 </div>
 <div class="ad-banner" id="adBanner">
   <div class="ad-icon-bubble"><i class="fa-solid fa-bullhorn"></i></div>
@@ -518,6 +519,7 @@ body{padding-top:env(safe-area-inset-top)}
   <div id="panelContent" style="display:none">
     <div class="tab-groups" id="tabGroups">
       <button class="tab-group-btn on" data-group="inicio"><i class="fa-solid fa-house"></i> Inicio</button>
+      <button class="tab-group-btn" data-group="medida"><i class="fa-solid fa-wand-magic-sparkles"></i> A tu medida</button>
       <button class="tab-group-btn" data-group="socios"><i class="fa-solid fa-users"></i> Socios</button>
       <button class="tab-group-btn" data-group="pagos"><i class="fa-solid fa-sack-dollar"></i> Pagos</button>
       <button class="tab-group-btn" data-group="entrenamientos"><i class="fa-solid fa-stopwatch"></i> Entrenamientos</button>
@@ -540,6 +542,7 @@ body{padding-top:env(safe-area-inset-top)}
     <div class="bn-sheet-overlay" id="bnSheetOverlay"></div>
     <div class="bn-sheet" id="bnSheet">
       <div class="bn-sheet-handle"></div>
+      <button class="tab-group-btn" data-group="medida"><i class="fa-solid fa-wand-magic-sparkles"></i> A tu medida</button>
       <button class="tab-group-btn" data-group="entrenamientos"><i class="fa-solid fa-stopwatch"></i> Entrenamientos</button>
       <button class="tab-group-btn" data-group="comunicacion"><i class="fa-solid fa-bullhorn"></i> Comunicación</button>
       <button class="tab-group-btn" data-group="administracion"><i class="fa-solid fa-gear"></i> Administración</button>
@@ -548,8 +551,16 @@ body{padding-top:env(safe-area-inset-top)}
     <div class="tabs-wrap">
       <div class="tabs">
         <button class="tab-btn on" data-tab="inicio" data-group="inicio"><i class="fa-solid fa-house"></i> Inicio</button>
+        <button class="tab-btn" data-tab="medida" data-group="medida"><i class="fa-solid fa-wand-magic-sparkles"></i> Arma tu app</button>
+        <button class="tab-btn" data-tab="documentos" data-group="medida"><i class="fa-solid fa-file-signature"></i> Documentos</button>
+        <button class="tab-btn" data-tab="nomina" data-group="medida"><i class="fa-solid fa-money-check-dollar"></i> Nómina</button>
+        <button class="tab-btn" data-tab="presupuesto" data-group="medida"><i class="fa-solid fa-chart-pie"></i> Presupuesto</button>
+        <button class="tab-btn" data-tab="informe" data-group="medida"><i class="fa-solid fa-star"></i> Informe mensual</button>
+        <button class="tab-btn" data-tab="inscripcion" data-group="medida"><i class="fa-solid fa-user-pen"></i> Inscripción</button>
+        <button class="tab-btn" data-tab="alineacion" data-group="medida"><i class="fa-solid fa-people-group"></i> Alineación</button>
+        <button class="tab-btn" data-tab="perfiles" data-group="medida"><i class="fa-solid fa-user-shield"></i> Perfiles</button>
         <button class="tab-btn" data-tab="socios" data-group="socios"><i class="fa-solid fa-users"></i> Socios</button>
-        <button class="tab-btn" data-tab="profesores" data-group="socios"><i class="fa-solid fa-whistle"></i> Profesores</button>
+        <button class="tab-btn" data-tab="profesores" data-group="socios"><i class="fa-solid fa-user-tie"></i> Profesores</button>
         <button class="tab-btn" data-tab="cobros" data-group="pagos"><i class="fa-solid fa-sack-dollar"></i> Cobros</button>
         <button class="tab-btn" data-tab="finanzas" data-group="pagos"><i class="fa-solid fa-scale-balanced"></i> Reportes financieros</button>
         <button class="tab-btn" data-tab="imagenes" data-group="comunicacion"><i class="fa-solid fa-image"></i> Imágenes</button>
@@ -612,8 +623,10 @@ body{padding-top:env(safe-area-inset-top)}
         </div>
       </div>
 
+      <div class="md-inicio" id="mdInicio"></div>
+
       <details class="more-foryou">
-        <summary><i class="fa-solid fa-sparkles"></i> Más para ti <i class="fa-solid fa-chevron-down chev"></i></summary>
+        <summary><i class="fa-solid fa-star"></i> Más para ti <i class="fa-solid fa-chevron-down chev"></i></summary>
         <div class="more-foryou-body">
           <div class="refer-banner" id="referBanner">
             <button type="button" class="refer-banner-close" id="referBannerClose" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
@@ -727,6 +740,14 @@ body{padding-top:env(safe-area-inset-top)}
       </div>
     </div>
 
+    <div class="tab-panel md" id="tab-medida"></div>
+    <div class="tab-panel md" id="tab-documentos"></div>
+    <div class="tab-panel md" id="tab-nomina"></div>
+    <div class="tab-panel md" id="tab-presupuesto"></div>
+    <div class="tab-panel md" id="tab-informe"></div>
+    <div class="tab-panel md" id="tab-inscripcion"></div>
+    <div class="tab-panel md" id="tab-alineacion"></div>
+    <div class="tab-panel md" id="tab-perfiles"></div>
     <div class="tab-panel" id="tab-socios">
       <div class="section-label"><i class="fa-solid fa-clipboard-list"></i> Matrículas</div>
       <div class="card" style="margin-bottom:18px">
@@ -801,7 +822,7 @@ body{padding-top:env(safe-area-inset-top)}
         </div>
       </div>
       <div class="card">
-        <h3><i class="fa-solid fa-whistle"></i> <span id="profFormTitulo">Agregar profesor / entrenador</span></h3>
+        <h3><i class="fa-solid fa-flag"></i> <span id="profFormTitulo">Agregar profesor / entrenador</span></h3>
         <p style="font-size:.8rem;color:var(--gray);margin-bottom:16px">Cada profesor puede tener su propio acceso para tomar asistencia y ver solo a los alumnos de las categorías que le asignes.</p>
         <div class="field"><label>Nombre completo</label><input type="text" id="profNombre" placeholder="Ej: Andrés Gómez"></div>
         <div class="field-row">
@@ -1917,6 +1938,7 @@ function aplicarIconoDelClub(cliente) {
 // vez en vez de las 14 pestañas sueltas de antes.
 const TAB_GRUPOS = {
   inicio: ["inicio"],
+  medida: ["medida", "documentos", "nomina", "presupuesto", "informe", "inscripcion", "alineacion", "perfiles"],
   socios: ["socios", "profesores"],
   pagos: ["cobros", "finanzas"],
   entrenamientos: ["entrenamientos", "equipos"],
@@ -1996,7 +2018,7 @@ document.querySelectorAll(".quick-tile[data-goto], .ch-cta[data-goto]").forEach(
   const _aplicarFiltroGrupoBase = aplicarFiltroGrupo;
   aplicarFiltroGrupo = function (grupo) {
     _aplicarFiltroGrupoBase(grupo);
-    bnMoreBtn.classList.toggle("on", grupo === "entrenamientos" || grupo === "comunicacion" || grupo === "administracion");
+    bnMoreBtn.classList.toggle("on", grupo === "medida" || grupo === "entrenamientos" || grupo === "comunicacion" || grupo === "administracion");
   };
 })();
 
@@ -2553,7 +2575,7 @@ function pintarProfesores() {
   box.innerHTML = PROFESORES.map(function (p) {
     const cats = (p.categorias || []).length ? (p.categorias || []).join(" · ") : "Sin categorías asignadas";
     return '<div class="pat-card">' +
-      (p.fotoUrl ? '<img class="pat-logo" src="' + p.fotoUrl + '" style="border-radius:50%;object-fit:cover">' : '<div class="pat-logo-empty"><i class="fa-solid fa-whistle"></i></div>') +
+      (p.fotoUrl ? '<img class="pat-logo" src="' + p.fotoUrl + '" style="border-radius:50%;object-fit:cover">' : '<div class="pat-logo-empty"><i class="fa-solid fa-flag"></i></div>') +
       '<div class="pat-info"><div class="pat-name">' + esc(p.nombre) + '</div>' +
       '<div class="pat-meta">' + esc(cats) + '</div>' +
       (p.authUid ? '<span class="pill ok" style="margin-top:5px">Con acceso</span>' : '<span class="pill muted" style="margin-top:5px">Sin acceso todavía</span>') +
@@ -3579,7 +3601,7 @@ const CATEGORIAS_GASTO = [
   { value: "Nómina y honorarios", icon: "fa-user-tie" },
   { value: "Arriendo y sede", icon: "fa-building" },
   { value: "Implementos y uniformes", icon: "fa-shirt" },
-  { value: "Arbitraje y torneos", icon: "fa-whistle" },
+  { value: "Arbitraje y torneos", icon: "fa-flag" },
   { value: "Transporte", icon: "fa-bus" },
   { value: "Servicios públicos", icon: "fa-bolt" },
   { value: "Marketing y publicidad", icon: "fa-bullhorn" },
@@ -5718,5 +5740,6 @@ document.getElementById("btnCambiarPais").addEventListener("click", function () 
 
 setTimeout(function () { tourMostrarBienvenida(); }, 900);
 </script>
+<script src="js/demo-medida.js"></script>
 </body>
 </html>
