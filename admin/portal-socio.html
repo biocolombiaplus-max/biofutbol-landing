@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="BioFutbol">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..800&family=Figtree:wght@400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-<link rel="stylesheet" href="admin.css?v=20260916">
+<link rel="stylesheet" href="admin.css?v=20261229">
 <link rel="stylesheet" href="carnet.css">
 <style>
 body{background:radial-gradient(900px 480px at 50% -10%,rgba(24,168,58,.16),transparent 60%),var(--bg)}
@@ -28,11 +28,6 @@ body{background:radial-gradient(900px 480px at 50% -10%,rgba(24,168,58,.16),tran
 .pcard h3{font-size:.98rem;font-weight:800;margin-bottom:14px;display:flex;align-items:center;gap:10px}
 .pcard h3 i{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:.92rem;flex-shrink:0;color:#fff;box-shadow:0 3px 8px rgba(0,0,0,.25)}
 #entrenoCard h3 i{background:linear-gradient(135deg,#2563eb,#1e3a8a)}
-#deportivoCard h3 i{background:linear-gradient(135deg,#0ea5a0,#075e56)}
-#saludCard h3 i{background:linear-gradient(135deg,#dc2626,#7f1d1d)}
-#crecimientoCard h3 i{background:linear-gradient(135deg,#22c55e,#14532d)}
-#nutricionCard h3 i{background:linear-gradient(135deg,#f97316,#9a3412)}
-#recetaCard h3 i{background:linear-gradient(135deg,#a855f7,#6b21a8)}
 #pagoCard{position:relative;overflow:hidden;border-color:rgba(255,201,51,.5);background:linear-gradient(160deg,rgba(255,201,51,.14),rgba(255,201,51,.03));animation:pagoGlow 2.8s ease-in-out infinite}
 #pagoCard::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(120deg,transparent,rgba(255,255,255,.18),transparent);animation:pagoShine 3.2s ease-in-out infinite}
 @keyframes pagoGlow{0%,100%{box-shadow:0 0 0 rgba(255,201,51,0)}50%{box-shadow:0 0 26px rgba(255,201,51,.35)}}
@@ -40,34 +35,7 @@ body{background:radial-gradient(900px 480px at 50% -10%,rgba(24,168,58,.16),tran
 #pagoCard h3{color:var(--gold-text)}
 #pagoCard h3 i{background:linear-gradient(135deg,var(--gold),#c98a0f);color:#241800}
 #pagoCard .btn-primary{background:linear-gradient(135deg,var(--gold),#c98a0f);box-shadow:0 8px 20px rgba(255,201,51,.3)}
-.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;font-size:.86rem}
-.profile-grid .k{color:var(--gray);font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;font-weight:700}
-.profile-grid .v{font-weight:700;margin-top:2px}
-.growth-table{width:100%;border-collapse:collapse;font-size:.84rem;margin-top:4px}
-.growth-table th{text-align:left;color:var(--gray);font-weight:700;font-size:.72rem;text-transform:uppercase;padding:6px 8px;border-bottom:1px solid var(--card-b2)}
-.growth-table td{padding:8px;border-bottom:1px solid var(--card-b2)}
-.tips-list{margin:0;padding-left:18px;color:var(--gray);font-size:.86rem;line-height:1.7}
-.tips-list li{margin-bottom:4px}
 .disclaimer{font-size:.76rem;color:var(--gray-d);background:var(--card2);border:1px solid var(--card-b2);border-radius:10px;padding:10px 12px;margin-top:12px;line-height:1.5}
-.imc-badge{display:inline-flex;align-items:center;gap:8px;font-size:1.8rem;font-weight:900;color:var(--green-l)}
-.recipe-row{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--card-b2);font-size:.86rem}
-.recipe-row:last-child{border-bottom:none}
-.recipe-row b{color:var(--gold-text);flex:none;width:80px}
-.creco-chart-box{margin-bottom:16px}
-.creco-chart-label{font-size:.72rem;font-weight:800;color:var(--gray);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
-.creco-item{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--card-b2)}
-.creco-item:last-child{border-bottom:none}
-.creco-item>i{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.9rem}
-.creco-item b{display:block;font-size:.88rem;margin-bottom:4px}
-.creco-item p{font-size:.82rem;color:var(--gray);line-height:1.5;margin:0}
-.creco-item ul{margin:8px 0 0;padding-left:18px;font-size:.8rem;color:var(--gray);line-height:1.6}
-.creco-doc>i{background:rgba(24,168,58,.14);color:var(--green-l)}
-.creco-warn>i{background:rgba(255,201,51,.16);color:var(--gold-text)}
-.creco-warn b{color:var(--gold-text)}
-.creco-ok>i{background:rgba(24,168,58,.14);color:var(--green-l)}
-.creco-info>i{background:rgba(11,22,38,.05);color:var(--gray)}
-details.creco-detalle{margin-top:14px}
-details.creco-detalle summary{cursor:pointer;font-size:.78rem;font-weight:700;color:var(--gray);padding:6px 0}
 .motiv-card{display:flex;gap:12px;align-items:flex-start;background:linear-gradient(135deg,rgba(24,168,58,.12),rgba(255,201,51,.06));border:1px solid rgba(24,168,58,.3);border-radius:var(--radius);padding:16px 18px;margin-bottom:18px}
 .motiv-card i{font-size:1.1rem;color:var(--gold-text);margin-top:2px}
 .motiv-card p{font-size:.88rem;font-weight:700;line-height:1.5;font-style:italic}
@@ -91,6 +59,7 @@ details.creco-detalle summary{cursor:pointer;font-size:.78rem;font-weight:700;co
 .cumple-banner .cumple-msg{font-size:.9rem;font-weight:700;color:rgba(255,255,255,.95);margin-top:8px;position:relative}
 </style>
 <link rel="stylesheet" href="panel.css?v=4">
+<link rel="stylesheet" href="ficha.css?v=1">
 </head>
 <body>
 <div class="wrap" id="wrap" style="display:none">
@@ -153,62 +122,7 @@ details.creco-detalle summary{cursor:pointer;font-size:.78rem;font-weight:700;co
     <div id="uniformesResumenLista"></div>
   </div>
 
-  <div class="pcard" id="deportivoCard">
-    <h3><i class="fa-solid fa-futbol"></i> Datos deportivos</h3>
-    <div class="profile-grid">
-      <div><div class="k">Categoría</div><div class="v" id="pCategoria">—</div></div>
-      <div><div class="k">Edad</div><div class="v" id="pEdad">—</div></div>
-      <div><div class="k">Talla uniforme</div><div class="v" id="pTalla">—</div></div>
-      <div><div class="k">Colegio</div><div class="v" id="pColegio">—</div></div>
-      <div><div class="k">Jornada</div><div class="v" id="pJornada">—</div></div>
-    </div>
-  </div>
-
-  <div class="pcard" id="saludCard" style="display:none">
-    <h3><i class="fa-solid fa-kit-medical"></i> Salud y emergencia</h3>
-    <div class="profile-grid">
-      <div><div class="k">EPS</div><div class="v" id="pEps">—</div></div>
-      <div><div class="k">Grupo sanguíneo</div><div class="v" id="pGrupo">—</div></div>
-      <div style="grid-column:1/-1"><div class="k">Alergias / condiciones</div><div class="v" id="pAlergias">—</div></div>
-      <div style="grid-column:1/-1"><div class="k">Contacto de emergencia</div><div class="v" id="pEmergencia">—</div></div>
-    </div>
-  </div>
-
-  <div class="pcard" id="crecimientoCard" style="display:none">
-    <h3><i class="fa-solid fa-arrow-trend-up"></i> Crecimiento y desarrollo</h3>
-    <div id="imcActual" style="display:none;margin-bottom:8px">
-      <span class="imc-badge" id="imcValor">—</span> <span style="color:var(--gray);font-size:.82rem">IMC actual</span>
-    </div>
-
-    <div id="crecoGraficas" style="display:none">
-      <div class="creco-chart-box"><div class="creco-chart-label">Peso (kg)</div><canvas id="chartPeso"></canvas></div>
-      <div class="creco-chart-box"><div class="creco-chart-label">Estatura (cm)</div><canvas id="chartEstatura"></canvas></div>
-    </div>
-
-    <div id="crecoRecomendaciones"></div>
-
-    <details class="creco-detalle">
-      <summary>Ver registros en tabla</summary>
-      <table class="growth-table" id="growthTable" style="display:none">
-        <thead><tr><th>Fecha</th><th>Peso</th><th>Estatura</th><th>IMC</th></tr></thead>
-        <tbody id="growthBody"></tbody>
-      </table>
-    </details>
-  </div>
-
-  <div class="pcard" id="nutricionCard">
-    <h3><i class="fa-solid fa-apple-whole"></i> Recomendación de alimentación</h3>
-    <p style="font-size:.82rem;color:var(--gold-text);font-weight:700;margin-bottom:6px" id="nutricionBanda"></p>
-    <p style="font-size:.84rem;color:var(--gray);margin-bottom:12px" id="nutricionEnfoque"></p>
-    <ul class="tips-list" id="nutricionTips"></ul>
-    <div class="disclaimer"><i class="fa-solid fa-circle-info"></i> Guía general con productos fáciles de conseguir en Colombia. No reemplaza un plan hecho por un nutricionista.</div>
-  </div>
-
-  <div class="pcard" id="recetaCard">
-    <h3><i class="fa-solid fa-utensils"></i> Receta de la semana</h3>
-    <p style="font-size:.8rem;color:var(--gray);margin-bottom:10px" id="recetaTitulo"></p>
-    <div id="recetaBox"></div>
-  </div>
+  <div id="fichaCaja"></div>
 </div>
 
 <div class="wrap" id="errorWrap" style="display:none;text-align:center;padding-top:60px">
@@ -224,8 +138,10 @@ details.creco-detalle summary{cursor:pointer;font-size:.78rem;font-weight:700;co
 <script src="js/motivacion.js"></script>
 <script src="js/horarios.js"></script>
 <script src="js/festivos.js"></script>
-<script src="js/crecimiento.js"></script>
 <script src="js/avatar.js"></script>
+<script src="js/oms.js"></script>
+<script src="js/crece.js"></script>
+<script src="js/ficha.js?v=1"></script>
 <script src="js/tema.js"></script>
 <script src="js/carnet.js"></script>
 <script src="js/pwa-icon.js"></script>
@@ -355,10 +271,6 @@ function pintar(socio, club) {
   document.getElementById("fraseMotivacional").textContent = fraseMotivacionalDelDia();
   carnetRender(document.getElementById("carnetContainer"), socio, club, location.href, "portal");
   pintarCumpleanos(socio, club);
-  document.getElementById("pCategoria").textContent = socio.categoria || "—";
-  document.getElementById("pTalla").textContent = socio.talla || "—";
-  document.getElementById("pColegio").textContent = socio.colegio || "—";
-  document.getElementById("pJornada").textContent = socio.jornada || "—";
 
   if (!socio.becado && club && (club.pagoMensualidad || club.pagoNequiNumero || club.pagoBancoNumero || club.pagoEfectivo || club.pagoWompiLink)) {
     document.getElementById("pagoCard").style.display = "block";
@@ -390,55 +302,7 @@ function pintar(socio, club) {
 
   pintarOtrosPagos(socio, club);
 
-  if (socio.eps || socio.grupoSanguineo || socio.alergias || socio.emergenciaNombre) {
-    document.getElementById("saludCard").style.display = "block";
-    document.getElementById("pEps").textContent = socio.eps || "—";
-    document.getElementById("pGrupo").textContent = socio.grupoSanguineo || "—";
-    document.getElementById("pAlergias").textContent = socio.alergias || "Ninguna registrada";
-    document.getElementById("pEmergencia").textContent = [socio.emergenciaNombre, socio.emergenciaTelefono].filter(Boolean).join(" · ") || "—";
-  }
-  const edad = calcularEdad(socio.fechaNacimiento);
-  document.getElementById("pEdad").textContent = edad !== null ? edad + " años" : "—";
-
-  const esMenor = edad !== null && edad < 18;
-  const arr = socio.crecimiento || [];
-  if (esMenor && arr.length) {
-    document.getElementById("crecimientoCard").style.display = "block";
-    document.getElementById("growthTable").style.display = "table";
-    document.getElementById("growthBody").innerHTML = arr.slice().reverse().map(function (c) {
-      const imc = calcularIMC(c.peso, c.estatura);
-      return "<tr><td>" + (c.fecha || "—") + "</td><td>" + c.peso + " kg</td><td>" + c.estatura + " cm</td><td>" + (imc ? imc.toFixed(1) : "—") + "</td></tr>";
-    }).join("");
-    const ultimo = arr[arr.length - 1];
-    const imc = calcularIMC(ultimo.peso, ultimo.estatura);
-    if (imc) {
-      document.getElementById("imcActual").style.display = "block";
-      document.getElementById("imcValor").textContent = imc.toFixed(1);
-    }
-    document.getElementById("crecoGraficas").style.display = "block";
-    crecPintarGraficas(document.getElementById("chartPeso"), document.getElementById("chartEstatura"), arr, temaLinea((club || {}).colorPrimario, "#0B6B37"), temaLinea((club || {}).colorTerciario, "#D99A00"));
-    crecPintarRecomendaciones(document.getElementById("crecoRecomendaciones"), edad, arr);
-  } else if (esMenor) {
-    document.getElementById("crecimientoCard").style.display = "block";
-    document.getElementById("crecoGraficas").style.display = "none";
-    document.getElementById("imcActual").style.display = "none";
-    document.getElementById("growthTable").style.display = "none";
-    crecPintarRecomendaciones(document.getElementById("crecoRecomendaciones"), edad, arr);
-  }
-
-  const banda = bandaEdad(edad);
-  const guia = GUIA_NUTRICIONAL[banda];
-  document.getElementById("nutricionBanda").textContent = NOMBRE_BANDA[banda] + (edad !== null ? " · " + edad + " años" : "");
-  document.getElementById("nutricionEnfoque").textContent = guia.enfoque;
-  document.getElementById("nutricionTips").innerHTML = guia.tips.map(function (t) { return "<li>" + t + "</li>"; }).join("");
-
-  const receta = recetaDeLaSemana();
-  document.getElementById("recetaTitulo").textContent = receta.titulo + " (cambia automáticamente cada semana)";
-  document.getElementById("recetaBox").innerHTML =
-    '<div class="recipe-row"><b>Desayuno</b><span>' + receta.desayuno + '</span></div>' +
-    '<div class="recipe-row"><b>Almuerzo</b><span>' + receta.almuerzo + '</span></div>' +
-    '<div class="recipe-row"><b>Snack</b><span>' + receta.snack + '</span></div>' +
-    '<div class="recipe-row"><b>Cena</b><span>' + receta.cena + '</span></div>';
+  Ficha.pintar(document.getElementById("fichaCaja"), socio, { rol: "portal", club: club });
 }
 </script>
 </body>

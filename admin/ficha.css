@@ -1,0 +1,110 @@
+/* ── FICHA DEL DEPORTISTA ── va después de panel.css. La pinta js/ficha.js en
+   el panel del dueño, el del profesor, el de la familia, el portal y la demo. */
+.fi{--ok:#2f9e57;--ojo:#fae61a;--alto:#ff5a4d;font-size:1rem;line-height:1.45;color:var(--tinta)}
+.fi h2,.fi h3{font-family:var(--t);font-stretch:112%;font-weight:800!important;letter-spacing:-.02em;line-height:1.1;text-wrap:balance}
+.fi small{font-size:.88rem}.fi .btn{margin:0}
+.fi-t{background:#fff;border:1px solid var(--card-b);border-radius:20px;padding:20px;margin-top:14px}
+.fi-t>h3,.nu-ch h3{display:flex;gap:10px;align-items:center;font-size:1.25rem!important;margin:0}.fi-t>h3>i{color:var(--campo);font-size:1.05rem}
+.fi-gris{color:var(--gray)!important;font-size:.95rem!important;margin:8px 0 0}.fi-rejilla{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px;margin-top:14px;align-items:start}.fi-rejilla>.fi-t{margin:0}
+.fi-lnk{border:0;background:none;padding:8px 0;font:inherit;font-weight:600;color:var(--campo);text-decoration:underline;text-underline-offset:3px;cursor:pointer}.fi-lnk.mal{color:#B3131B;margin-bottom:8px}
+.fi-crece{flex:1;min-width:0}.fi-crece b,.fi-crece small{display:block}
+
+/* Cabecera */
+.fi-cab{background:#fff;border:1px solid var(--card-b);border-radius:22px;padding:20px}
+.fi-top{display:flex;gap:18px;align-items:center}.fi-foto{flex:none;width:92px;height:108px;border-radius:18px;object-fit:cover;background:repeating-linear-gradient(90deg,var(--campo) 0 23px,var(--campo2) 23px 46px)}
+.fi-quien{min-width:0;flex:1}.fi-quien h2{font-size:clamp(1.45rem,5.6vw,2.1rem);overflow-wrap:break-word}.fi-quien p{color:var(--gray);margin:5px 0 0;font-size:1rem}
+.fi-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
+.fi-chip{flex:none;display:inline-flex;gap:6px;align-items:center;padding:4px 11px;border-radius:99px;font-size:.84rem;font-weight:700;line-height:1.35}
+.fi-chip.ok{background:#dcf0e2;color:#0b5525}.fi-chip.ojo{background:#fdf1a8;color:#4a3d00}.fi-chip.alto{background:#fddcd7;color:#8a1c10}.fi-chip.sin{background:var(--card2);color:var(--gray)}
+.fi-acc,.fi-botones{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.fi-botones{margin-top:14px}
+.fi-wa{background:#1FA855!important;color:#fff!important}.fi-urgente{background:#D3212C!important;color:#fff!important}
+
+/* Pestañas */
+.fi-seg{display:inline-flex;gap:4px;padding:4px;border-radius:14px;background:var(--card2);max-width:100%;overflow-x:auto;scrollbar-width:none}.fi-seg::-webkit-scrollbar{display:none}
+.fi-seg button{flex:none;border:0;background:none;border-radius:11px;min-height:42px;padding:0 15px;font:600 .96rem Figtree,sans-serif;color:var(--gray);white-space:nowrap;cursor:pointer}.fi-seg button.on{background:#fff;color:var(--tinta);box-shadow:0 1px 5px #0a21141f}.fi-seg small{font-weight:500;opacity:.8}
+.fi-tabs{display:flex;margin-top:14px;position:relative}.fi-cuerpo{min-width:0}
+
+/* Datos */
+.fi-datos{margin:10px 0 0}.fi-datos div{display:grid;grid-template-columns:minmax(104px,38%) minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--card-b)}.fi-datos div:last-child{border:0}.fi-datos dt{color:var(--gray)}.fi-datos dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.fi-ojo{color:#8a1c10}.fi-falta{margin:8px 0 0;padding:10px 12px;border-radius:12px;background:#fff6c9;color:#4a3d00;font-size:.92rem!important}
+.fi-asis{margin-top:6px}.fi-asis div{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.fi-asis span{color:var(--gray)}.fi-asis b{font-weight:600}.fi-asis>i{display:block;height:10px;border-radius:5px;background:var(--card2);overflow:hidden;margin-top:7px}.fi-asis u{display:block;height:100%;background:var(--ok)}.fi-asis u.ojo{background:#e0b400}.fi-asis u.alto{background:var(--alto)}
+.fi-urg{display:grid;gap:8px}.fi-urg .btn{justify-content:flex-start;gap:14px;text-align:left;padding:12px 16px}.fi-urg small{display:block;font-weight:500;color:#fff}
+
+/* Alimentación */
+.fi-tips{list-style:none;padding:0;margin:10px 0 0}.fi-tips li{display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--card-b)}.fi-tips li:first-child{border:0}.fi-tips i{color:var(--ok);margin-top:5px}
+.fi-menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin-top:14px}.fi-menu div{border-radius:16px;background:var(--menta);padding:16px}.fi-menu i{color:var(--campo);font-size:1.2rem}.fi-menu b{display:block;font:800 1.05rem var(--t);margin:8px 0 3px}.fi-menu span{color:var(--gray)}
+
+/* Crecimiento: estado */
+.nu-hero,.nu-pan{padding:22px;border-radius:24px;color:#fff;background:var(--noche)}.nu-hero{margin-top:14px;--nu:var(--ok)}.nu-hero.ojo,.nu-mini.ojo{--nu:var(--ojo)}.nu-hero.alto,.nu-mini.alto{--nu:var(--alto)}
+.nu-h1{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}.nu-hero small,.nu-pan small{color:#ffffffc7}.nu-h1 h3{font-size:clamp(1.75rem,7.4vw,2.5rem)!important;margin:4px 0 0;color:#fff}
+.nu-sello{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--nu,var(--ok));color:#111;font-size:1.35rem}
+.nu-hero>p{color:#ffffffe0;margin:10px 0 0;max-width:60ch}
+.nu-bar{position:relative;padding:44px 0 24px;margin-top:8px}.nu-seg{display:flex;gap:2px}.nu-seg span{height:16px;min-width:0;opacity:.62}.nu-seg span:first-child{border-radius:9px 0 0 9px}.nu-seg span:last-child{border-radius:0 9px 9px 0}.nu-seg .on{opacity:1}
+.z-delgadez{background:#e58a2e}.z-ok{background:#2f9e57}.z-riesgo{background:#f3e27a}.z-sobrepeso{background:#f2c230}.z-obesidad{background:#e5483b}
+.nu-pin{position:absolute;top:4px;transform:translateX(-50%);font-style:normal}.nu-pin b{display:block;padding:4px 10px;border-radius:9px;background:#fff;color:#111;font-size:1rem;line-height:1.3;font-variant-numeric:tabular-nums}.nu-pin::after{content:"";display:block;width:4px;height:27px;margin:0 auto;border-radius:0 0 3px 3px;background:#fff}
+.nu-bar u{position:absolute;bottom:0;transform:translateX(-50%);text-decoration:none;font-size:.84rem;color:#ffffffc7;font-variant-numeric:tabular-nums}
+.nu-nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 0;padding-top:16px;border-top:1px solid #ffffff29}.nu-nums dt{color:#ffffffc7;font-size:.9rem}.nu-nums dd{margin:0;font:800 clamp(1.45rem,6.4vw,2rem)/1.15 var(--t);letter-spacing:-.02em;white-space:nowrap}.nu-nums dd i{font-style:normal;font-size:.95rem;font-weight:600}.nu-nums span{display:block;color:#ffffffc7;font-size:.84rem;line-height:1.35;margin-top:3px}
+.nu-sexo{display:flex;gap:10px;margin-top:16px}.nu-sexo .btn{flex:1;background:#fff;color:var(--tinta)}
+.nu-av,.nu-con{display:flex;gap:14px;align-items:flex-start;margin-top:12px;padding:14px 16px;border-radius:16px;line-height:1.45;width:100%;text-align:left;border:0;font:inherit}.nu-av>i,.nu-con>i{flex:none;font-size:1.25rem;margin-top:2px;width:22px;text-align:center}.nu-av b,.nu-av span,.nu-con b,.nu-con span{display:block}
+.nu-av.ojo{background:#fff6c9;color:#4a3d00}.nu-av.alto{background:#ffe9e6;color:#7d1a10}.nu-av.info{background:#e9f4ec;color:#0f4a24}.nu-con{background:#B3131B;color:#fff}.nu-con.leve{background:#fff;color:var(--tinta);border:1.5px solid var(--card-b2)}.fi-completar{cursor:pointer}
+
+/* Curva */
+.nu-ch{display:flex;justify-content:space-between;align-items:center;gap:10px 16px;flex-wrap:wrap}.nu-c{margin-top:8px}.nu-svg{position:relative;touch-action:pan-y}.nu-svg svg{display:block;width:100%;height:auto;font-family:Figtree,sans-serif}
+.c-sano{fill:#d5ecdc}.c-riesgo{fill:#fbf5cf}.c-sobre{fill:#fbe9a9}.c-alto{fill:#f9d3cd}.c-bajo{fill:#fbdcbd}.c-gr{stroke:#111;stroke-opacity:.07}.c-tk{font-size:12.5px;fill:#5a665f}.c-et{font-size:12.5px;font-weight:600;fill:#38443d}
+.c-ln{fill:none;stroke:#111;stroke-opacity:.26;stroke-width:1}.c-med{fill:none;stroke:#0f7031;stroke-width:1.5;stroke-dasharray:5 4}.c-at{fill:none;stroke:#111;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}.c-pt{fill:#111;stroke:#fff;stroke-width:2}.c-pt.ult{fill:var(--campo)}.c-guia{stroke:#111;stroke-opacity:.4}
+.nu-tip{position:absolute;pointer-events:none;padding:9px 13px;border-radius:12px;background:var(--noche);color:#fff;font-size:.86rem;line-height:1.4;white-space:nowrap}.nu-tip b,.nu-tip span{display:block}.nu-tip b{font-size:1rem}
+.nu-ley{display:flex;align-items:center;gap:4px 18px;flex-wrap:wrap;margin-top:8px;font-size:.92rem}.nu-ley span{display:flex;align-items:center;gap:8px}.nu-ley i{width:22px;border-top:3px solid #111}.nu-ley .md{border-top:2px dashed #0f7031}
+.nu-rec ul{list-style:none;padding:0;margin:8px 0 0}.nu-rec li{padding:11px 0;border-top:1px solid var(--card-b)}.nu-rec li:first-child{border:0}.nu-rec li b,.nu-rec li span{display:block}.nu-rec li span{color:var(--gray)}
+.nu-meses{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px 6px;margin:14px 0;text-align:center;font-size:.84rem;color:var(--gray)}.nu-meses i{display:grid;place-items:center;height:38px;border-radius:10px}.nu-meses div>i{background:var(--card2);margin-bottom:4px}.nu-meses i i{background:none!important;height:auto;margin:0}.nu-meses .ok>i{background:#0f7031;color:#fff}.nu-meses .ojo>i{background:#fae61a;color:#2a2200}.nu-meses .alto>i{background:#c9281b;color:#fff}.nu-meses .no>i{background:none;border:1.5px dashed var(--card-b2)}
+.nu-tw{overflow-x:auto}.nu-tb{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-top:8px}.nu-tb th{text-align:left;padding:8px 8px 8px 0}.nu-tb td{padding:9px 8px 9px 0;border-top:1px solid var(--card-b);white-space:nowrap}.nu-tb .fi-lnk{padding:4px 0}
+.nu-pie{margin:16px 2px 0;color:var(--gray);font-size:.88rem!important;line-height:1.5;max-width:80ch}
+.fi-nada{text-align:center;padding:34px 20px}.fi-nada>i{font-size:2rem;color:var(--campo);margin-bottom:12px}.fi-nada>h3{justify-content:center}.fi-nada p{color:var(--gray);margin:8px auto 18px;max-width:42ch}
+.nu-mini{--nu:var(--ok)}.nu-mini.ojo{--nu:var(--ojo)}.nu-mini.alto{--nu:var(--alto)}
+.nu-mini{display:flex;gap:14px;align-items:center;width:100%;margin-bottom:18px;padding:16px 18px;border:0;border-radius:20px;background:var(--noche);color:#fff;text-align:left;font:inherit;line-height:1.35;cursor:pointer}.nu-mini small{color:#ffffffc7;font-size:.9rem}.nu-mini b{font:800 1.3rem/1.15 var(--t);letter-spacing:-.02em}.nu-mini em{flex:none;font-style:normal;font-weight:700}
+
+/* Grupo */
+.nu-ph{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.nu-ph h3{font-size:clamp(1.6rem,6.4vw,2.1rem)!important;color:#fff;margin:2px 0 0}
+.nu-dist{display:flex;gap:2px;height:18px;margin:18px 0 14px;border-radius:9px;overflow:hidden}.nu-pan .ok{background:var(--ok)}.nu-pan .ojo{background:var(--ojo)}.nu-pan .alto{background:var(--alto)}.nu-pan .sin{background:#ffffff66}.nu-dl{display:flex;gap:8px 24px;flex-wrap:wrap}.nu-dl div{display:flex;gap:8px;align-items:center}.nu-dl i{width:11px;height:11px;border-radius:4px}.nu-dl b{font-size:1.12rem}
+.fi-filtros{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.fi-filtros select,.fi-filtros input{flex:1 1 170px;min-width:0;height:50px;border:1px solid var(--card-b2);border-radius:13px;background:#fff;padding:0 14px;font:inherit;color:var(--tinta)}
+.fi-lista{padding-block:6px}.fi-fila{display:flex;align-items:center;gap:13px;width:100%;padding:12px 0;border:0;border-bottom:1px solid var(--card-b);background:none;text-align:left;font:inherit;color:inherit}button.fi-fila{cursor:pointer}.fi-fila:last-child{border:0}.fi-fila small{color:var(--gray);line-height:1.4}.fi-fila em{font-style:normal;font-weight:600;color:#7a5600}.fi-fila small.alto{color:#8a1c10}.fi-fila small.ojo{color:#7a5600}.fi-fila small.info,.fi-fila small.bien{color:#0f5a29}
+.fi-mini-foto{flex:none;width:46px;height:46px;border-radius:13px;object-fit:cover;background:var(--menta)}
+.nu-in{display:flex;gap:8px;flex:none}.nu-in label{position:relative}.nu-in input{width:104px;height:48px;padding:0 34px 0 12px;font:600 1.06rem Figtree,sans-serif;border:1px solid var(--card-b2);border-radius:12px;background:#fff;color:var(--tinta)}.nu-in i{position:absolute;right:11px;top:50%;transform:translateY(-50%);font-style:normal;color:var(--gray);font-size:.88rem}
+.fi-dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}.fi-jf{margin-top:14px}.fi-jf .field{margin:0}.fi-jf .field:only-child{grid-column:1/-1}
+.fi-como{margin:12px 0}.fi-como summary{cursor:pointer;font-weight:700;color:var(--campo);padding:8px 0}.fi-como ul{margin:4px 0 0 20px;line-height:1.65}.fi-mal{color:#8a1c10;background:#ffe9e6;border-radius:12px;padding:10px 14px;margin-bottom:12px}
+
+/* Pantalla completa, ventanas y avisos */
+.fi-quieta{overflow:hidden}.fi-hoja{position:fixed;inset:0;z-index:9997;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}.fi-hoja-in{max-width:860px;margin:0 auto;padding:max(12px,env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom))}.fi-quieta .bioagente-fab{display:none}
+.fi-volver{border:0;background:none;min-height:46px;padding:0 6px 0 0;margin-bottom:6px;font:700 1rem Figtree,sans-serif;color:var(--campo);cursor:pointer}.fi-volver i{margin-right:6px}.fi-tit{font-size:1.6rem}
+.fi-pie{position:sticky;bottom:0;padding:12px 0 calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 26%)}
+#fiAviso{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:10001;background:var(--tinta);color:#fff;border-radius:14px;padding:13px 20px;font-weight:600;max-width:calc(100vw - 32px)}#fiAviso.mal{background:#B3131B}
+
+/* Editar la ficha y pagos (socio.html) */
+.fi-rejilla.ancha{grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}.fi-apila>.fi-t:first-child{margin-top:0}.fi-botones.una .btn{flex:1 1 100%;justify-content:center}.fi-nota{display:flex;gap:8px;margin:14px 0 6px}.fi-nota input{flex:1;min-width:0;height:48px;border:1px solid var(--card-b2);border-radius:12px;padding:0 14px;font:inherit}
+.fi-form .field-row{gap:0 14px}.fi-sub{margin-top:18px}.fi-peligro summary{cursor:pointer;color:#8a1c10;font-weight:700;padding:6px 0}
+.fi-form-foto{display:flex;align-items:center;gap:16px;margin:14px 0 18px}
+
+/* Pestañas de abajo, como una app: panel de la familia y del profesor */
+.pf-tabs{display:flex;gap:6px;margin-bottom:18px;padding:5px;border-radius:16px;background:var(--card2)}
+.pf-tab{position:relative;flex:1;border:0;background:none;border-radius:12px;min-height:46px;padding:0 8px;font:700 .95rem Figtree,sans-serif;color:var(--gray);cursor:pointer}.pf-tab i{margin-right:7px}.pf-tab.on{background:#fff;color:var(--tinta);box-shadow:0 1px 5px #0a21141f}
+.pf-panel{display:none}.pf-panel.on{display:block}
+@media(max-width:760px){
+  .pf-tabs{position:fixed;left:0;right:0;bottom:0;z-index:600;margin:0;gap:0;border-radius:0;background:#fffffff7;border-top:1px solid var(--card-b);padding:7px 6px max(10px,env(safe-area-inset-bottom))}
+  .pf-tab{padding:6px 2px 5px;font-size:.8rem;box-shadow:none!important}.pf-tab i{display:block;font-size:1.2rem;margin:0 0 3px}.pf-tab.on{background:none;color:var(--campo)}
+  .con-pf .wrap{padding-bottom:calc(96px + env(safe-area-inset-bottom))}.con-pf .bioagente-fab{bottom:calc(80px + env(safe-area-inset-bottom))}.con-pf .bioagente-panel{bottom:calc(150px + env(safe-area-inset-bottom))}
+}
+@media(max-width:640px){
+  .fi-cab,.fi-t{padding:18px}.fi-top{gap:15px;align-items:flex-start}.fi-foto{width:78px;height:94px;border-radius:16px}
+  .fi-acc .btn{flex:1 1 40%}.fi-botones .btn{flex:1 1 100%}.nu-ph .btn{width:100%}
+  .nu-meses{grid-template-columns:repeat(6,minmax(0,1fr))}.nu-tb .fi-chip{padding:6px 8px}.nu-tb .fi-chip span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .fi-seg:not(.fi-fila *){display:flex}.fi-filtros .fi-seg{width:100%}.fi-seg button{flex:1 0 auto}
+  .fi-fila:has(>.fi-chip){flex-wrap:wrap}.fi-fila:has(>.fi-chip)>.fi-crece{flex:1 0 calc(100% - 64px)}.fi-fila>.fi-chip{margin:-4px 0 0 59px}
+  .fi-j{flex-wrap:wrap}.fi-j .fi-crece{flex:1 0 calc(100% - 64px)}.fi-j .nu-in{width:100%;padding-left:59px}.fi-j label{flex:1}.fi-j input{width:100%}
+}
+/* La ficha dentro de Socios: una columna al lado de la lista */
+#fichaBox{padding:0;border:0;background:none}.fi-volver.solo-cel{display:none}
+@media(max-width:860px){.fi-volver.solo-cel{display:block}}
+.detail-grid>*{min-width:0}
+.container:has(#ficha){padding-bottom:48px}
+@media(max-width:430px){.fi .carnet-wrap{zoom:.92}.fi-datos div{grid-template-columns:minmax(96px,34%) minmax(0,1fr)}}
+@media(max-width:360px){.fi .carnet-wrap{zoom:.76}}
+@media(min-width:1100px){#tab-socios .detail-grid{grid-template-columns:minmax(300px,5fr) minmax(0,8fr);margin-top:14px}}

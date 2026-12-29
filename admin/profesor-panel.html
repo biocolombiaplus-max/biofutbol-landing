@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="BioFutbol">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..800&family=Figtree:wght@400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-<link rel="stylesheet" href="admin.css?v=20260916">
+<link rel="stylesheet" href="admin.css?v=20261229">
 <style>
 body{background:radial-gradient(900px 480px at 50% -10%,rgba(24,168,58,.16),transparent 60%),var(--bg)}
 .wrap{max-width:640px;margin:0 auto;padding:18px 20px 60px}
@@ -39,16 +39,6 @@ body{background:radial-gradient(900px 480px at 50% -10%,rgba(24,168,58,.16),tran
 .disc-row .dr-info{flex:1;min-width:0}
 .disc-row .dr-info b{display:block;font-size:.9rem}
 .disc-row .dr-info small{color:var(--gray);font-size:.76rem}
-.alum-row{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid var(--card-b2);cursor:pointer}
-.alum-row:last-child{border-bottom:none}
-.alum-row img{width:42px;height:42px;border-radius:50%;object-fit:cover;flex-shrink:0}
-.alum-row .ar-info{flex:1;min-width:0}
-.alum-row .ar-info b{display:block;font-size:.9rem}
-.alum-row .ar-info small{color:var(--gray);font-size:.76rem}
-.alum-detalle{display:none;background:var(--card2);border:1px solid var(--card-b2);border-radius:12px;padding:14px 16px;margin:-6px 0 12px;font-size:.84rem}
-.alum-detalle .ad-row{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--card-b2)}
-.alum-detalle .ad-row:last-child{border-bottom:none}
-.alum-detalle .ad-row .k{color:var(--gray)}
 .pill.muted{background:rgba(11,22,38,.06);color:var(--gray);border:1px solid rgba(11,22,38,.12)}
 .asist-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
 .asist-chip{display:flex;align-items:center;gap:8px;background:var(--card2);border:1.5px solid var(--card-b2);border-radius:12px;padding:8px 10px;cursor:pointer;min-width:0}
@@ -62,11 +52,11 @@ body{background:radial-gradient(900px 480px at 50% -10%,rgba(24,168,58,.16),tran
 .asist-contador{font-weight:800;font-size:.9rem}
 .asist-live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red,#ff5c5c);margin-right:6px;animation:asistPulse 1.4s ease-in-out infinite}
 @keyframes asistPulse{0%,100%{opacity:1}50%{opacity:.3}}
-.ad-row{gap:14px}.ad-row span:last-child{text-align:right}.ar-info .cat-chip,.ar-info>span,.dr-info>span{margin-right:7px}
 </style>
 <link rel="stylesheet" href="panel.css?v=4">
+<link rel="stylesheet" href="ficha.css?v=1">
 </head>
-<body>
+<body class="con-pf">
 <div class="wrap" id="wrap" style="display:none">
   <div class="topbar-socio"><a href="#" id="btnSalir"><i class="fa-solid fa-right-from-bracket"></i> Salir</a></div>
   <div class="phead">
@@ -77,61 +67,76 @@ body{background:radial-gradient(900px 480px at 50% -10%,rgba(24,168,58,.16),tran
     <div><div class="name" id="clubNombreTxt">BioFutbol</div><p class="tag" id="profNombreTag">Profesor</p></div>
   </div>
 
-  <div class="pcard">
-    <h3><i class="fa-solid fa-futbol"></i> Equipos, fixture y torneos</h3>
-    <p style="font-size:.82rem;color:var(--gray);margin-bottom:12px">Arma los equipos, programa los partidos, registra resultados y tarjetas, y crea los torneos del club.</p>
-    <a href="club-panel.html" class="btn btn-primary btn-block"><i class="fa-solid fa-arrow-right"></i> Ir a lo deportivo</a>
+  <div class="pf-tabs" role="tablist">
+    <button type="button" role="tab" class="pf-tab on" data-pt="inicio" aria-selected="true"><i class="fa-solid fa-house"></i>Inicio</button>
+    <button type="button" role="tab" class="pf-tab" data-pt="alumnos" aria-selected="false"><i class="fa-solid fa-users"></i>Alumnos</button>
+    <button type="button" role="tab" class="pf-tab" data-pt="crecimiento" aria-selected="false"><i class="fa-solid fa-ruler-vertical"></i>Crecimiento</button>
+    <button type="button" role="tab" class="pf-tab" data-pt="informe" aria-selected="false" id="ptInforme" hidden><i class="fa-solid fa-star"></i>Informe</button>
   </div>
 
-  <div class="pcard">
-    <h3><i class="fa-solid fa-clipboard-list"></i> Mis categorías</h3>
-    <div class="cat-chips" id="misCategoriasChips"></div>
-  </div>
-
-  <div class="pcard">
-    <h3><i class="fa-solid fa-stopwatch"></i> Mi horario</h3>
-    <div id="miHorarioLista"><p class="empty">Cargando...</p></div>
-  </div>
-
-  <div class="pcard" id="asistenciaCard">
-    <h3><i class="fa-solid fa-clipboard-check"></i> Asistencia del entrenamiento</h3>
-
-    <div id="asistenciaSinSesion">
-      <div class="field" id="asistCategoriaWrap"><label>Categoría</label><select id="asistCategoria"></select></div>
-      <button type="button" class="btn btn-primary btn-block" id="btnActivarEntrenamiento"><i class="fa-solid fa-play"></i> Activar entrenamiento</button>
+  <div class="pf-panel on" data-ptp="inicio">
+    <div class="pcard" id="asistenciaCard">
+      <h3><i class="fa-solid fa-clipboard-check"></i> Asistencia del entrenamiento</h3>
+  
+      <div id="asistenciaSinSesion">
+        <div class="field" id="asistCategoriaWrap"><label>Categoría</label><select id="asistCategoria"></select></div>
+        <button type="button" class="btn btn-primary btn-block" id="btnActivarEntrenamiento"><i class="fa-solid fa-play"></i> Activar entrenamiento</button>
+      </div>
+  
+      <div id="asistenciaConSesion" style="display:none">
+        <div class="asist-topbar">
+          <div><span class="asist-live-dot"></span><b id="asistCategoriaActiva">—</b></div>
+          <button type="button" class="btn btn-primary btn-sm" id="btnFinalizarEntrenamiento"><i class="fa-solid fa-flag-checkered"></i> Finalizar</button>
+        </div>
+        <div class="asist-contador" id="asistContador">0/0 presentes</div>
+        <div style="display:flex;gap:8px;margin-top:10px">
+          <button type="button" class="btn btn-ghost btn-sm" id="btnTodosPresentes" style="flex:1">Todos presentes</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnTodosAusentes" style="flex:1">Todos ausentes</button>
+        </div>
+        <input type="text" id="asistBuscar" placeholder="Buscar jugador..." style="width:100%;margin-top:10px;background:var(--card2);border:1px solid var(--card-b2);color:var(--white);padding:10px 12px;border-radius:10px;font-size:.86rem">
+        <div class="asist-grid" id="asistLista"></div>
+      </div>
     </div>
 
-    <div id="asistenciaConSesion" style="display:none">
-      <div class="asist-topbar">
-        <div><span class="asist-live-dot"></span><b id="asistCategoriaActiva">—</b></div>
-        <button type="button" class="btn btn-primary btn-sm" id="btnFinalizarEntrenamiento"><i class="fa-solid fa-flag-checkered"></i> Finalizar</button>
-      </div>
-      <div class="asist-contador" id="asistContador">0/0 presentes</div>
-      <div style="display:flex;gap:8px;margin-top:10px">
-        <button type="button" class="btn btn-ghost btn-sm" id="btnTodosPresentes" style="flex:1">Todos presentes</button>
-        <button type="button" class="btn btn-ghost btn-sm" id="btnTodosAusentes" style="flex:1">Todos ausentes</button>
-      </div>
-      <input type="text" id="asistBuscar" placeholder="Buscar jugador..." style="width:100%;margin-top:10px;background:var(--card2);border:1px solid var(--card-b2);color:var(--white);padding:10px 12px;border-radius:10px;font-size:.86rem">
-      <div class="asist-grid" id="asistLista"></div>
+    <div class="pcard">
+      <h3><i class="fa-solid fa-stopwatch"></i> Mi horario</h3>
+      <div id="miHorarioLista"><p class="empty">Cargando...</p></div>
+    </div>
+
+    <div class="pcard">
+      <h3><i class="fa-solid fa-clipboard-list"></i> Mis categorías</h3>
+      <div class="cat-chips" id="misCategoriasChips"></div>
+    </div>
+
+    <div class="pcard">
+      <h3><i class="fa-solid fa-futbol"></i> Equipos, fixture y torneos</h3>
+      <p style="font-size:.82rem;color:var(--gray);margin-bottom:12px">Arma los equipos, programa los partidos, registra resultados y tarjetas, y crea los torneos del club.</p>
+      <a href="club-panel.html" class="btn btn-primary btn-block"><i class="fa-solid fa-arrow-right"></i> Ir a lo deportivo</a>
+    </div>
+
+    <div class="pcard">
+      <h3><i class="fa-solid fa-clock-rotate-left"></i> Últimos entrenamientos</h3>
+      <div id="listaHistorialEntrenamientos"><p class="empty">Todavía no has finalizado ningún entrenamiento.</p></div>
+    </div>
+
+  </div>
+
+  <div class="pf-panel fi" data-ptp="alumnos">
+    <div class="fi-filtros"><input type="search" id="alumBuscar" placeholder="Buscar alumno" aria-label="Buscar alumno"><select id="alumCategoria" aria-label="Categoría" hidden></select></div>
+    <div class="fi-t fi-lista" id="listaAlumnos"><p class="fi-gris">Cargando...</p></div>
+  </div>
+
+  <div class="pf-panel" data-ptp="crecimiento"><div id="grupoCrecimiento"><p class="empty">Cargando...</p></div></div>
+
+  <div class="pf-panel" data-ptp="informe">
+    <div class="md" id="informeProf" hidden>
+      <h3 class="md-sub">Informe mensual</h3>
+      <p class="md-p">Cuéntale a cada familia cómo le fue a su hijo. Tú valoras y el club publica.</p>
+      <div id="infCaja"></div>
     </div>
   </div>
 
-  <div class="pcard">
-    <h3><i class="fa-solid fa-users"></i> Mis alumnos</h3>
-    <div id="listaAlumnos"><p class="empty">Cargando...</p></div>
-  </div>
-
-  <div class="md" id="informeProf" hidden>
-    <h3 class="md-sub">Informe mensual</h3>
-    <p class="md-p">Cuéntale a cada familia cómo le fue a su hijo. Tú valoras y el club publica.</p>
-    <div id="infCaja"></div>
-  </div>
-
-  <div class="pcard">
-    <h3><i class="fa-solid fa-clock-rotate-left"></i> Últimos entrenamientos</h3>
-    <div id="listaHistorialEntrenamientos"><p class="empty">Todavía no has finalizado ningún entrenamiento.</p></div>
-  </div>
-  <p style="text-align:center;margin:20px 0 90px"><a href="manual-profesores.html" target="_blank" rel="noopener" style="color:var(--green-d);font-weight:700">Ver el manual del profesor</a></p>
+  <p style="text-align:center;margin:20px 0 10px"><a href="manual-profesores.html" target="_blank" rel="noopener" style="color:var(--green-d);font-weight:700">Ver el manual del profesor</a></p>
 </div>
 
 <div class="wrap" id="errorWrap" style="display:none;text-align:center;padding-top:60px">
@@ -146,6 +151,11 @@ body{background:radial-gradient(900px 480px at 50% -10%,rgba(24,168,58,.16),tran
 <script src="js/horarios.js"></script>
 <script src="js/festivos.js"></script>
 <script src="js/avatar.js"></script>
+<script src="js/nutricion.js"></script>
+<script src="js/paises.js"></script>
+<script src="js/oms.js"></script>
+<script src="js/crece.js"></script>
+<script src="js/ficha.js?v=1"></script>
 <script src="js/tema.js"></script>
 <script src="js/recibo.js"></script>
 <script src="js/firmas.js"></script>
@@ -155,7 +165,7 @@ body{background:radial-gradient(900px 480px at 50% -10%,rgba(24,168,58,.16),tran
 <script>
 window.BIOAGENTE_FAQ = [
   { q: "¿Cómo tomo asistencia?", a: "En \"Asistencia del entrenamiento\", elige tu categoría y dale a \"Activar entrenamiento\" — marca presentes/ausentes y finaliza cuando termines." },
-  { q: "¿Cómo veo mis alumnos?", a: "En \"Mis alumnos\" ves solo a los de las categorías que tienes asignadas." },
+  { q: "¿Cómo veo mis alumnos?", a: "En la pestaña Alumnos ves solo a los de tus categorías. Toca un nombre para abrir su ficha." },
   { q: "¿Cómo veo mi horario?", a: "En \"Mi horario\" aparecen tus entrenamientos programados por categoría y sede." },
   { q: "¿Puedo ver los cobros de mis alumnos?", a: "No, los pagos y cobros los maneja el administrador del club desde su panel — tu panel es solo para lo deportivo." }
 ];
@@ -174,7 +184,6 @@ let SOCIOS = [];
 let SESION_ACTIVA = null;
 let HISTORIAL_ENTRENAMIENTOS = [];
 let asistBusqueda = "";
-let alumnoAbierto = null;
 
 document.getElementById("btnSalir").addEventListener("click", function (e) {
   e.preventDefault();
@@ -225,7 +234,7 @@ requireAccesoProfesor().then(function (r) {
     pintarMiHorarioProfesor(horarios, categorias, sedes, opts);
     pintarAlumnos();
     if (categorias.length) InformeMes({ caja: document.getElementById("infCaja"), clienteId: clienteId, club: clubActual, socios: alumnosDelProfesor, publica: false,
-      alListo: function () { document.getElementById("informeProf").hidden = false; } });
+      alListo: function () { document.getElementById("informeProf").hidden = document.getElementById("ptInforme").hidden = false; } });
   }).catch(function () {
     document.getElementById("miHorarioLista").innerHTML = '<p class="empty">No se pudo cargar el horario.</p>';
     document.getElementById("listaAlumnos").innerHTML = '<p class="empty">No se pudo cargar la lista de alumnos.</p>';
@@ -257,36 +266,42 @@ function alumnosDelProfesor() {
   return SOCIOS.filter(function (s) { return categorias.indexOf(s.categoria) !== -1; });
 }
 
-function pintarAlumnos() {
-  const box = document.getElementById("listaAlumnos");
-  const alumnos = alumnosDelProfesor();
-  if (!alumnos.length) { box.innerHTML = '<p class="empty">Todavía no hay alumnos en tus categorías.</p>'; return; }
-  box.innerHTML = alumnos.map(function (s) {
-    const foto = s.fotoUrl || avatarJerseyDataUrl(clubActual, s.camiseta);
-    const asistidos = s.entrenamientosAsistidos || 0, total = s.entrenamientosProgramados || 0;
-    const asistTxt = total ? asistidos + "/" + total + " entrenamientos" : "Sin asistencia registrada";
-    return '<div>' +
-      '<div class="alum-row" onclick="toggleAlumno(\'' + s.id + '\')"><img src="' + foto + '"><div class="ar-info"><b>' + esc(s.nombre || "Sin nombre") + '</b>' + chipCategoria(s.categoria, clubActual.categoriasPersonalizadas, clubActual.categoriasEstandar) + '<small>' + esc(asistTxt) + '</small></div><i class="fa-solid fa-chevron-down" style="color:var(--gray)"></i></div>' +
-      '<div class="alum-detalle" id="alumDet-' + s.id + '">' +
-      '<div class="ad-row"><span class="k">Posición</span><span>' + esc(s.posicion || "—") + '</span></div>' +
-      '<div class="ad-row"><span class="k">Pie hábil</span><span>' + esc(s.pieHabil || "—") + '</span></div>' +
-      '<div class="ad-row"><span class="k">Camiseta</span><span>' + esc(s.camiseta || "—") + '</span></div>' +
-      '<div class="ad-row"><span class="k">Teléfono</span><span>' + esc(s.telefono || "—") + '</span></div>' +
-      (s.alergias ? '<div class="ad-row"><span class="k">Alergias</span><span>' + esc(s.alergias) + '</span></div>' : "") +
-      (s.emergenciaNombre ? '<div class="ad-row"><span class="k">Emergencia</span><span>' + esc([s.emergenciaNombre, s.emergenciaTelefono].filter(Boolean).join(" · ")) + '</span></div>' : "") +
-      '</div></div>';
-  }).join("");
-  if (alumnoAbierto) toggleAlumno(alumnoAbierto, true);
+document.querySelectorAll("[data-pt]").forEach(function (b) {
+  b.addEventListener("click", function () { irAPt(b.dataset.pt); });
+});
+function irAPt(t) {
+  document.querySelectorAll("[data-pt]").forEach(function (b) { b.classList.toggle("on", b.dataset.pt === t); b.setAttribute("aria-selected", b.dataset.pt === t); });
+  document.querySelectorAll("[data-ptp]").forEach(function (p) { p.classList.toggle("on", p.dataset.ptp === t); });
+  window.scrollTo(0, 0);
 }
 
-function toggleAlumno(socioId, forzarAbierto) {
-  const el = document.getElementById("alumDet-" + socioId);
-  if (!el) return;
-  const abrir = forzarAbierto || el.style.display !== "block";
-  document.querySelectorAll(".alum-detalle").forEach(function (d) { d.style.display = "none"; });
-  if (abrir) { el.style.display = "block"; alumnoAbierto = socioId; }
-  else { alumnoAbierto = null; }
+let guardaFicha = null;
+function pintarAlumnos() {
+  guardaFicha = guardaFicha || Ficha.guardador(profesorActual.clienteId, pintarAlumnos);
+  const box = document.getElementById("listaAlumnos"), sel = document.getElementById("alumCategoria"), cats = profesorActual.categorias || [];
+  if (cats.length > 1 && sel.hidden) {
+    sel.hidden = false;
+    sel.innerHTML = '<option value="">Todas mis categorías</option>' + cats.map(function (c) { return "<option>" + esc(c) + "</option>"; }).join("");
+  }
+  const q = document.getElementById("alumBuscar").value.toLowerCase().trim(), todos = alumnosDelProfesor();
+  const alumnos = todos.filter(function (s) { return (!sel.value || s.categoria === sel.value) && String(s.nombre || "").toLowerCase().includes(q); })
+    .sort(function (a, b) { return String(a.nombre || "").localeCompare(String(b.nombre || "")); });
+  box.innerHTML = alumnos.map(function (s) {
+    const asistidos = s.entrenamientosAsistidos || 0, total = s.entrenamientosProgramados || 0;
+    return '<button type="button" class="fi-fila" data-alumno="' + esc(s.id) + '"><img class="fi-mini-foto" alt="" src="' + esc(s.fotoUrl || avatarJerseyDataUrl(clubActual, s.camiseta)) + '"><span class="fi-crece"><b>' + esc(s.nombre || "Sin nombre") + '</b><small>' +
+      esc([s.categoria, s.posicion].filter(Boolean).join(", ")) + (total ? ". Asistencia " + Math.round(asistidos / total * 100) + "%" : "") + '</small></span><i class="fa-solid fa-chevron-right"></i></button>';
+  }).join("") || '<p class="fi-gris">' + (todos.length ? "No hay alumnos con ese nombre." : "Todavía no hay alumnos en tus categorías.") + '</p>';
+  box.querySelectorAll("[data-alumno]").forEach(function (b) {
+    b.addEventListener("click", function () { abrirAlumno(SOCIOS.find(function (s) { return s.id === b.dataset.alumno; }), "datos"); });
+  });
+  Ficha.grupo(document.getElementById("grupoCrecimiento"), todos, { club: clubActual, titulo: "Mis categorías", guardar: guardaFicha, abrir: function (s) { abrirAlumno(s, "crecimiento"); } });
 }
+function abrirAlumno(s, pestana) {
+  Ficha.abrirEn("profe", pestana);
+  Ficha.pantalla("Volver", function (caja) { Ficha.pintar(caja, s, { rol: "profe", club: clubActual, guardar: guardaFicha }); });
+}
+document.getElementById("alumBuscar").addEventListener("input", pintarAlumnos);
+document.getElementById("alumCategoria").addEventListener("change", pintarAlumnos);
 
 // ── Asistencia en vivo (acotada a las categorías de este profesor) ──
 function escucharEntrenamientosProfesor(clienteId, categorias) {

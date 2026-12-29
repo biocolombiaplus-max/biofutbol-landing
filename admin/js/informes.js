@@ -406,9 +406,9 @@ function generarReporteNutricionalPDF(datos) {
 
   const cardW = (pageWidth - margin * 2 - 24) / 3;
   const cards = [
-    { label: "AL DÍA", valor: String(alDia.length), color: [24, 168, 58] },
-    { label: "EN VIGILANCIA", valor: String(enVigilancia.length), color: [214, 158, 15] },
-    { label: "SIN REGISTROS", valor: String(sinDatos.length), color: [58, 70, 82] }
+    { label: "TODO BIEN", valor: String(alDia.length), color: [24, 168, 58] },
+    { label: "POR ACOMPAÑAR", valor: String(enVigilancia.length), color: [214, 158, 15] },
+    { label: "SIN DATOS", valor: String(sinDatos.length), color: [58, 70, 82] }
   ];
   cards.forEach(function (c, i) {
     const x = margin + i * (cardW + 12);
@@ -448,15 +448,7 @@ function generarReporteNutricionalPDF(datos) {
   const ordenadas = filas.slice().sort(function (a, b) { return ordenActual[a.estado] - ordenActual[b.estado]; });
   const filasTabla = ordenadas.map(function (f) {
     const imcTxt = f.ev && f.ev.imc != null ? f.ev.imc.toFixed(1) : "—";
-    let estadoTxt = "Sin registros";
-    if (f.estado === "ok") estadoTxt = "Al día";
-    else if (f.estado === "vigilar") {
-      const partes = [];
-      if (f.ev.alertaPeso) partes.push("peso");
-      if (f.ev.alertaTalla) partes.push("talla");
-      estadoTxt = "Vigilar " + partes.join(" y ");
-    }
-    return [f.socio.nombre || "Sin nombre", f.socio.categoria || "—", f.edad != null ? f.edad + " a." : "—", imcTxt, estadoTxt];
+    return [f.socio.nombre || "Sin nombre", f.socio.categoria || "—", f.edad != null ? f.edad + " a." : "—", imcTxt, f.texto];
   });
   y = informeTabla(doc, { y: y, margin: margin, pageHeight: pageHeight, columnas: columnas, filas: filasTabla });
   y += 26;

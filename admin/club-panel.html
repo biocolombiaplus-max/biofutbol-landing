@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="BioFutbol">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..800&family=Figtree:wght@400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-<link rel="stylesheet" href="admin.css?v=20260916">
+<link rel="stylesheet" href="admin.css?v=20261229">
 <link rel="stylesheet" href="partidos.css">
 <style>
 /* viewport-fit=cover (meta arriba) hace que env(safe-area-inset-*) deje de
@@ -162,10 +162,6 @@ body{padding-top:env(safe-area-inset-top)}
 .socio-group-header i{width:9px;height:9px;border-radius:50%;flex-shrink:0;box-shadow:0 0 0 3px rgba(11,22,38,.08)}
 .socio-group-header .n{background:rgba(24,168,58,.14);background:color-mix(in srgb,var(--green) 14%,transparent);color:var(--green-d);font-size:.66rem;font-weight:800;padding:2px 8px;border-radius:999px;letter-spacing:0;text-transform:none}
 .ficha-box{display:none}
-.ficha-hdr{display:flex;align-items:center;gap:12px;margin-bottom:16px}
-.ficha-hdr img{width:56px;height:56px;border-radius:50%;object-fit:cover;background:var(--card2);flex-shrink:0}
-.ficha-hdr .fn{font-weight:900;font-size:1rem}
-.ficha-hdr .fc{font-size:.78rem;color:var(--gray)}
 .comm-item{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--card-b2);font-size:.82rem}
 .comm-item:last-child{border-bottom:none}
 .comm-ico{width:30px;height:30px;border-radius:8px;background:var(--card2);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.8rem}
@@ -422,6 +418,7 @@ body{padding-top:env(safe-area-inset-top)}
 .pay-method-toggle span{font-weight:700;font-size:.86rem}
 </style>
 <link rel="stylesheet" href="panel.css?v=4">
+<link rel="stylesheet" href="ficha.css?v=1">
 </head>
 <body>
 <div class="ad-banner" id="adBanner">
@@ -658,25 +655,6 @@ body{padding-top:env(safe-area-inset-top)}
     </div>
 
     <div class="tab-panel" id="tab-socios">
-      <div class="section-label"><i class="fa-solid fa-clipboard-list"></i> Matrículas</div>
-      <div class="card" style="margin-bottom:18px">
-        <h3><i class="fa-solid fa-user-plus"></i> Matricular un nuevo socio o jugador</h3>
-        <p style="font-size:.8rem;color:var(--gray);margin-bottom:14px">Envía este link para que el jugador, su acudiente o el profesor complete la matrícula desde el celular. Apenas la llenan, queda directo en tu lista de socios — sin que tengas que digitar nada.</p>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button type="button" class="btn btn-primary btn-sm" id="btnEnviarLinkSocio"><i class="fa-brands fa-whatsapp"></i> Enviar link de matrícula por WhatsApp</button>
-          <button type="button" class="btn btn-ghost btn-sm" id="btnCopiarLinkSocio"><i class="fa-solid fa-copy"></i> Copiar mensaje</button>
-        </div>
-      </div>
-
-      <div class="card" style="margin-bottom:18px">
-        <h3><i class="fa-solid fa-key"></i> Acceso para socios ya matriculados</h3>
-        <p style="font-size:.8rem;color:var(--gray);margin-bottom:14px">Un solo link para que CADA socio o acudiente cree su propio usuario y clave — busca su ficha con el número de documento y define su correo y clave ahí mismo. No tienes que crearle el acceso uno por uno.</p>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button type="button" class="btn btn-primary btn-sm" id="btnEnviarLinkAcceso"><i class="fa-brands fa-whatsapp"></i> Enviar por WhatsApp</button>
-          <button type="button" class="btn btn-ghost btn-sm" id="btnCopiarLinkAcceso"><i class="fa-solid fa-copy"></i> Copiar mensaje</button>
-        </div>
-      </div>
-
       <div class="section-label"><i class="fa-solid fa-users"></i> Tu lista de socios</div>
       <div class="crm-toolbar">
         <input type="text" class="search-input" id="crmBuscar" placeholder="Buscar socio por nombre...">
@@ -692,31 +670,29 @@ body{padding-top:env(safe-area-inset-top)}
             <i class="fa-solid fa-hand-pointer"></i>
             Selecciona un socio para ver su ficha y comunicarte con él.
           </div>
-          <div class="card ficha-box" id="fichaBox">
-            <div class="ficha-hdr">
-              <img id="fichaFoto" src="">
-              <div>
-                <div class="fn" id="fichaNombre">—</div>
-                <div class="fc" id="fichaCategoria">—</div>
-              </div>
-            </div>
-            <div class="status-row"><span class="k">Estado de pago</span><span id="fichaPagoPill" class="pill muted">—</span></div>
-            <div class="status-row"><span class="k">Teléfono</span><span id="fichaTelefono">—</span></div>
-            <div class="status-row"><span class="k">Correo</span><span id="fichaCorreo">—</span></div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
-              <button class="btn btn-primary btn-sm" id="btnFichaIrPagos"><i class="fa-solid fa-sack-dollar"></i> Ir a Cobros</button>
-              <a href="#" id="btnFichaEditar" class="btn btn-ghost btn-sm"><i class="fa-solid fa-id-card"></i> Ver ficha completa</a>
-            </div>
-            <div style="margin-top:18px">
-              <label style="font-size:.78rem;font-weight:700;color:var(--gray);display:block;margin-bottom:6px">Agregar nota</label>
-              <div style="display:flex;gap:8px">
-                <input type="text" id="fichaNotaInput" placeholder="Ej: llamó y dijo que paga el viernes" style="flex:1;background:var(--card2);border:1px solid var(--card-b2);color:var(--white);padding:10px 12px;border-radius:10px;font-size:.86rem">
-                <button class="btn btn-ghost btn-sm" id="btnFichaNota"><i class="fa-solid fa-plus"></i></button>
-              </div>
-            </div>
-            <h3 style="margin-top:20px;font-size:.86rem"><i class="fa-solid fa-comments"></i> Historial de comunicación</h3>
-            <div id="fichaComunicaciones"><p class="empty" style="padding:20px">Sin comunicaciones registradas todavía.</p></div>
+          <div class="ficha-box" id="fichaBox">
+            <button type="button" class="fi-volver solo-cel" id="btnFichaVolver"><i class="fa-solid fa-arrow-left"></i> Volver a la lista</button>
+            <div id="fichaCaja"></div>
           </div>
+        </div>
+      </div>
+
+      <div class="section-label" style="margin-top:28px"><i class="fa-solid fa-clipboard-list"></i> Matrículas</div>
+      <div class="card" style="margin-bottom:18px">
+        <h3><i class="fa-solid fa-user-plus"></i> Matricular un nuevo socio o jugador</h3>
+        <p style="font-size:.8rem;color:var(--gray);margin-bottom:14px">Envía este link para que el jugador, su acudiente o el profesor complete la matrícula desde el celular. Apenas la llenan, queda directo en tu lista de socios — sin que tengas que digitar nada.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn btn-primary btn-sm" id="btnEnviarLinkSocio"><i class="fa-brands fa-whatsapp"></i> Enviar link de matrícula por WhatsApp</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnCopiarLinkSocio"><i class="fa-solid fa-copy"></i> Copiar mensaje</button>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:18px">
+        <h3><i class="fa-solid fa-key"></i> Acceso para socios ya matriculados</h3>
+        <p style="font-size:.8rem;color:var(--gray);margin-bottom:14px">Un solo link para que CADA socio o acudiente cree su propio usuario y clave — busca su ficha con el número de documento y define su correo y clave ahí mismo. No tienes que crearle el acceso uno por uno.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn btn-primary btn-sm" id="btnEnviarLinkAcceso"><i class="fa-brands fa-whatsapp"></i> Enviar por WhatsApp</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnCopiarLinkAcceso"><i class="fa-solid fa-copy"></i> Copiar mensaje</button>
         </div>
       </div>
     </div>
@@ -1315,24 +1291,8 @@ body{padding-top:env(safe-area-inset-top)}
 
       <div class="card" style="margin-top:18px">
         <h3><i class="fa-solid fa-heart-pulse"></i> Estado nutricional del club</h3>
-        <p style="font-size:.8rem;color:var(--gray);margin-bottom:16px">Resumen del peso, talla e IMC de cada deportista, para detectar a tiempo temas nutricionales que puedan estar afectando el rendimiento del equipo.</p>
-        <div class="field"><label>Categoría (opcional)</label><select id="nutriCategoria"><option value="">Todas las categorías</option></select></div>
-
-        <div class="stat-grid" id="nutriStats" style="margin:18px 0"></div>
-
-        <div style="display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin-bottom:18px">
-          <canvas id="nutriDonut" width="200" height="200" style="max-width:200px;flex-shrink:0"></canvas>
-          <div id="nutriLeyenda" style="flex:1;min-width:180px;display:flex;flex-direction:column;gap:8px"></div>
-        </div>
-
-        <div class="tabla-wrap">
-          <table id="nutriTabla">
-            <thead><tr><th>Deportista</th><th>Categoría</th><th>Edad</th><th>IMC</th><th>Estado</th></tr></thead>
-            <tbody id="nutriTablaBody"><tr><td colspan="5" class="empty">Cargando...</td></tr></tbody>
-          </table>
-        </div>
-
-        <div id="nutriRecomendaciones" style="margin-top:18px"></div>
+        <p style="font-size:.8rem;color:var(--gray);margin-bottom:16px">Mira quién va bien, a quién acompañar y quién falta por medir. Se compara con las curvas de la Organización Mundial de la Salud.</p>
+        <div id="nutriCaja"></div>
 
         <button type="button" class="btn btn-primary btn-block btn-sm" id="btnReporteNutricional" style="margin-top:16px"><i class="fa-solid fa-file-pdf"></i> Generar PDF del estado nutricional</button>
       </div>
@@ -1665,11 +1625,13 @@ body{padding-top:env(safe-area-inset-top)}
 <script src="js/informes.js"></script>
 <script src="js/recibo.js"></script>
 <script src="js/nutricion.js"></script>
-<script src="js/crecimiento.js"></script>
 <script src="js/horarios.js"></script>
 <script src="js/festivos.js"></script>
 <script src="js/imagenes.js"></script>
 <script src="js/avatar.js"></script>
+<script src="js/oms.js"></script>
+<script src="js/crece.js"></script>
+<script src="js/ficha.js?v=1"></script>
 <script src="js/tema.js"></script>
 <script src="js/partidos.js"></script>
 <script src="js/cobros.js"></script>
@@ -1803,7 +1765,7 @@ function refrescarSelectsCategorias() {
       else if (!btn.classList.contains("on") && i !== -1) profCategoriasSeleccionadas.splice(i, 1);
     });
   });
-  ["asistCategoria", "repJugCategoria", "horarioCategoria", "nutriCategoria"].forEach(function (id) {
+  ["asistCategoria", "repJugCategoria", "horarioCategoria"].forEach(function (id) {
     const el = document.getElementById(id);
     const previo = el.value;
     el.innerHTML = '<option value="">Todas las categorías</option>' +
@@ -3158,30 +3120,48 @@ function pintarFicha() {
   vacia.style.display = "none";
   box.style.display = "block";
 
-  aplicarAvatarOFoto(document.getElementById("fichaFoto"), socioSeleccionado.fotoUrl, clubActual, socioSeleccionado.camiseta);
-  document.getElementById("fichaNombre").textContent = socioSeleccionado.nombre || "Sin nombre";
-  document.getElementById("fichaCategoria").innerHTML = chipCategoria(socioSeleccionado.categoria, clubActual.categoriasPersonalizadas, clubActual.categoriasEstandar);
-  document.getElementById("fichaTelefono").textContent = socioSeleccionado.telefono || "—";
-  document.getElementById("fichaCorreo").textContent = socioSeleccionado.correo || "—";
-  document.getElementById("btnFichaEditar").href = "socio.html?cliente=" + clubActual.id + "&id=" + socioSeleccionado.id;
-  const ep = estadoPagoSocioCrm(socioSeleccionado);
-  const pill = document.getElementById("fichaPagoPill");
-  pill.textContent = ep.texto;
-  pill.className = "pill " + ep.clase;
-
-  const comms = (socioSeleccionado.comunicaciones || []).slice().reverse();
-  const cont = document.getElementById("fichaComunicaciones");
-  if (!comms.length) {
-    cont.innerHTML = '<p class="empty" style="padding:20px">Sin comunicaciones registradas todavía.</p>';
-  } else {
-    const iconos = { whatsapp: "💬", correo: "✉️", nota: "📝" };
-    cont.innerHTML = comms.map(function (c) {
-      const fecha = new Date(c.fecha);
-      return '<div class="comm-item"><div class="comm-ico">' + (iconos[c.tipo] || "•") + '</div>' +
-        '<div class="comm-body">' + esc(c.resumen || "") + '<div class="ct">' + fecha.toLocaleString("es-CO") + '</div></div></div>';
-    }).join("");
-  }
+  const nota = document.getElementById("fichaNotaInput"), escrito = nota ? nota.value : "", enNota = nota && document.activeElement === nota;
+  Ficha.pintar(document.getElementById("fichaCaja"), socioSeleccionado, {
+    rol: "club", clave: "lista", club: clubActual, pago: estadoPagoSocioCrm(socioSeleccionado), guardar: Ficha.guardador(clubActual.id),
+    acciones: [["cobros", "sack-dollar", "Ir a Cobros", "btn-primary"], ["editar", "pen", "Editar ficha"]],
+    alTocar: function (k) { if (k === "cobros") fichaACobros(); else fichaEditar(); },
+    pestanas: [["notas", "Notas", pintarNotasFicha]]
+  });
+  const otra = document.getElementById("fichaNotaInput");
+  if (otra && escrito) { otra.value = escrito; if (enNota) otra.focus(); }
 }
+
+function fichaEditar() {
+  location.href = "socio.html?cliente=" + clubActual.id + "&id=" + socioSeleccionado.id;
+}
+
+function fichaACobros() {
+  irATab("cobros");
+  cobroF = { estado: "todos", orden: cobroF.orden };
+  document.getElementById("pagosBuscar").value = socioSeleccionado.nombre || "";
+  pintarListaPagos();
+}
+
+function pintarNotasFicha(caja) {
+  const iconos = { whatsapp: "fa-brands fa-whatsapp", correo: "fa-solid fa-envelope", nota: "fa-solid fa-note-sticky" };
+  const lista = (socioSeleccionado.comunicaciones || []).slice().reverse();
+  caja.innerHTML = '<div class="fi-t"><h3><i class="fa-solid fa-note-sticky"></i>Notas y mensajes</h3><form class="fi-nota"><input type="text" id="fichaNotaInput" aria-label="Nota nueva" placeholder="Ej: dijo que paga el viernes" maxlength="300"><button class="btn btn-primary">Agregar</button></form>' +
+    (lista.map(function (c) {
+      return '<div class="fi-fila"><i class="' + (iconos[c.tipo] || "fa-solid fa-circle") + '"></i><span class="fi-crece"><b>' + esc(c.resumen || "") + '</b><small>' + new Date(c.fecha).toLocaleString("es-CO", { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" }) + '</small></span></div>';
+    }).join("") || '<p class="fi-gris">Aquí quedan tus notas y los recordatorios que envías.</p>') + '</div>';
+  caja.querySelector("form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    const campo = document.getElementById("fichaNotaInput"), texto = campo.value.trim();
+    if (!texto) return;
+    campo.value = "";
+    registrarComunicacion(socioSeleccionado.id, "nota", texto).then(function () { mostrarExito("Nota agregada."); })
+      .catch(function () { mostrarError("No se pudo guardar la nota. Intenta de nuevo."); });
+  });
+}
+
+document.getElementById("btnFichaVolver").addEventListener("click", function () {
+  document.querySelector("#tab-socios .crm-toolbar").scrollIntoView({ behavior: "smooth", block: "start" });
+});
 
 function registrarComunicacion(socioId, tipo, resumen) {
   const entrada = { tipo: tipo, resumen: resumen, fecha: new Date().toISOString() };
@@ -3271,23 +3251,6 @@ function mensajeRecordatorioWhatsapp(socio) {
   return msg;
 }
 
-document.getElementById("btnFichaIrPagos").addEventListener("click", function () {
-  if (!socioSeleccionado) return;
-  irATab("cobros");
-  cobroF = { estado: "todos", orden: cobroF.orden };
-  document.getElementById("pagosBuscar").value = socioSeleccionado.nombre || "";
-  pintarListaPagos();
-});
-
-document.getElementById("btnFichaNota").addEventListener("click", function () {
-  if (!socioSeleccionado) return;
-  const texto = document.getElementById("fichaNotaInput").value.trim();
-  if (!texto) return;
-  registrarComunicacion(socioSeleccionado.id, "nota", texto).then(function () {
-    document.getElementById("fichaNotaInput").value = "";
-    mostrarExito("Nota agregada.");
-  });
-});
 
 function linkRegistroSocio() {
   return location.origin + location.pathname.replace(/club-panel\.html$/, "") +
@@ -4577,86 +4540,25 @@ document.getElementById("btnExcusaCorreo").addEventListener("click", function ()
   });
 });
 
-// ── Estado nutricional del club ──
+// ── Estado nutricional del club ── la pantalla está en js/ficha.js
 function calcularEstadoNutricionalClub(lista) {
   return lista.map(function (s) {
-    const edad = calcularEdad(s.fechaNacimiento);
-    const historial = s.crecimiento || [];
-    const ev = crecEvaluar(edad, historial);
-    let estado = "sin-datos";
-    if (ev) estado = (ev.alertaPeso || ev.alertaTalla) ? "vigilar" : "ok";
-    return { socio: s, edad: edad, ev: ev, estado: estado, banda: bandaEdad(edad) };
+    const r = Ficha.resumen(s), edad = calcularEdad(s.fechaNacimiento);
+    return { socio: s, edad: edad, ev: r.u || null, estado: !r.nivel ? "sin-datos" : r.nivel === "ok" ? "ok" : "vigilar", texto: r.nivel && r.nivel !== "ok" && r.al.length && r.u.estado.nivel === "ok" ? r.al[0].t : r.texto, banda: bandaEdad(edad) };
   });
 }
 
-const NUTRI_COLOR_ESTADO = { ok: "#18A83A", vigilar: "#FFC933", "sin-datos": "#3a4652" };
-
 function pintarNutricion() {
-  const sel = document.getElementById("nutriCategoria");
-  if (!sel) return;
-  const catFiltro = sel.value;
-  let lista = SOCIOS.filter(function (s) { return s.estado !== "Inactivo"; });
-  if (catFiltro) lista = lista.filter(function (s) { return s.categoria === catFiltro; });
-
-  const filas = calcularEstadoNutricionalClub(lista);
-  const alDia = filas.filter(function (f) { return f.estado === "ok"; });
-  const enVigilancia = filas.filter(function (f) { return f.estado === "vigilar"; });
-  const sinDatos = filas.filter(function (f) { return f.estado === "sin-datos"; });
-
-  document.getElementById("nutriStats").innerHTML =
-    '<div class="stat"><div class="n">' + filas.length + '</div><div class="l">Deportistas</div></div>' +
-    '<div class="stat ok"><div class="n">' + alDia.length + '</div><div class="l">Al día</div></div>' +
-    '<div class="stat warn"><div class="n">' + enVigilancia.length + '</div><div class="l">En vigilancia</div></div>' +
-    '<div class="stat"><div class="n">' + sinDatos.length + '</div><div class="l">Sin registros</div></div>';
-
-  const segmentos = [
-    { label: "Al día", valor: alDia.length, color: NUTRI_COLOR_ESTADO.ok },
-    { label: "En vigilancia", valor: enVigilancia.length, color: NUTRI_COLOR_ESTADO.vigilar },
-    { label: "Sin registros", valor: sinDatos.length, color: NUTRI_COLOR_ESTADO["sin-datos"] }
-  ];
-  crecDibujarDonut(document.getElementById("nutriDonut"), segmentos);
-  document.getElementById("nutriLeyenda").innerHTML = segmentos.map(function (s) {
-    return '<div style="display:flex;align-items:center;gap:8px;font-size:.84rem"><span style="width:10px;height:10px;border-radius:3px;background:' + s.color + ';flex-shrink:0"></span><span style="flex:1;color:var(--gray)">' + s.label + '</span><b>' + s.valor + '</b></div>';
-  }).join("");
-
-  const tbody = document.getElementById("nutriTablaBody");
-  if (!filas.length) { tbody.innerHTML = '<tr><td colspan="5" class="empty">No hay deportistas para mostrar.</td></tr>'; return; }
-  const orden = { vigilar: 0, ok: 1, "sin-datos": 2 };
-  const ordenadas = filas.slice().sort(function (a, b) { return orden[a.estado] - orden[b.estado]; });
-  tbody.innerHTML = ordenadas.map(function (f) {
-    const imcTxt = f.ev && f.ev.imc != null ? f.ev.imc.toFixed(1) : "—";
-    let pillClase = "muted", pillTexto = "Sin registros";
-    if (f.estado === "ok") { pillClase = "ok"; pillTexto = "Al día"; }
-    else if (f.estado === "vigilar") {
-      const partes = [];
-      if (f.ev.alertaPeso) partes.push("peso");
-      if (f.ev.alertaTalla) partes.push("talla");
-      pillClase = "warn"; pillTexto = "Vigilar " + partes.join(" y ");
-    }
-    return '<tr><td>' + esc(f.socio.nombre || "Sin nombre") + '</td><td>' + esc(f.socio.categoria || "—") + '</td><td>' + (f.edad != null ? f.edad + " a." : "—") + '</td><td>' + imcTxt + '</td><td><span class="pill ' + pillClase + '">' + pillTexto + '</span></td></tr>';
-  }).join("");
-
-  const bandasConAlerta = {};
-  enVigilancia.forEach(function (f) { bandasConAlerta[f.banda] = true; });
-  const bandas = Object.keys(bandasConAlerta);
-  const recBox = document.getElementById("nutriRecomendaciones");
-  if (!bandas.length) {
-    recBox.innerHTML = '<div class="disclaimer"><i class="fa-solid fa-circle-check"></i> No hay deportistas en vigilancia nutricional en este momento.</div>';
-  } else {
-    recBox.innerHTML = '<h4 style="font-size:.86rem;margin-bottom:10px">Recomendaciones para mejorar</h4>' +
-      bandas.map(function (b) {
-        const guia = GUIA_NUTRICIONAL[b];
-        return '<div class="disclaimer" style="margin-bottom:10px"><b>' + esc(NOMBRE_BANDA[b]) + '</b><p style="margin:4px 0 6px">' + esc(guia.enfoque) + '</p>' +
-          '<ul style="margin:0;padding-left:18px">' + guia.tips.slice(0, 3).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join("") + '</ul></div>';
-      }).join("") +
-      '<div class="disclaimer"><i class="fa-solid fa-user-doctor"></i> Estas son orientaciones generales — para casos puntuales, lo ideal es acompañarlas con un profesional de nutrición.</div>';
-  }
+  const caja = document.getElementById("nutriCaja");
+  if (!caja || (caja.contains(document.activeElement) && document.activeElement.tagName === "INPUT")) return;
+  Ficha.grupo(caja, SOCIOS, { club: clubActual, guardar: Ficha.guardador(clubActual.id), abrir: function (s) {
+    Ficha.abrirEn("lista", "crecimiento"); irATab("socios"); seleccionarSocio(s.id);
+    document.getElementById("fichaBox").scrollIntoView({ block: "start" });
+  } });
 }
 
-document.getElementById("nutriCategoria").addEventListener("change", pintarNutricion);
-
 document.getElementById("btnReporteNutricional").addEventListener("click", function () {
-  const catFiltro = document.getElementById("nutriCategoria").value;
+  const catFiltro = Ficha.categoriaGrupo();
   let lista = SOCIOS.filter(function (s) { return s.estado !== "Inactivo"; });
   if (catFiltro) lista = lista.filter(function (s) { return s.categoria === catFiltro; });
   const filas = calcularEstadoNutricionalClub(lista);
