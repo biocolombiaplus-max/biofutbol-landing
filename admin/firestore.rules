@@ -8,13 +8,25 @@ service cloud.firestore {
     // club" — ambos inician sesión con correo/clave, pero tienen permisos
     // distintos.
     match /admins/{uid} {
-      allow read: if request.auth != null && request.auth.uid == uid;
-      allow write: if false;
+      allow read: if (request.auth != null && request.auth.uid == uid) || esPropietario();
+      // El propietario crea y retira perfiles comerciales desde equipo.html.
+      // Nadie puede crear otro propietario ni tocar su propio perfil.
+      allow create: if esPropietario() && perfilComercial(uid);
+      allow update: if esPropietario() && resource.data.get("rol", "") == "comercial" && perfilComercial(uid);
+      allow delete: if esPropietario() && resource.data.get("rol", "") == "comercial";
+    }
+    function perfilComercial(uid) {
+      let d = request.resource.data;
+      return uid != request.auth.uid && d.rol == "comercial" && d.activo is bool &&
+        d.nombre is string && d.nombre.size() <= 80 &&
+        d.keys().hasOnly(["nombre", "correo", "telefono", "rol", "activo", "creado"]);
     }
 
+    // Con acceso cerrado (activo: false) deja de ser administrador.
     function esSuperAdmin() {
       return request.auth != null &&
-        exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.get("activo", true) == true;
     }
 
     // Un asesor comercial está en /admins con rol "comercial": atiende
@@ -62,7 +74,8 @@ service cloud.firestore {
       allow update: if esSuperAdmin() ||
         (request.auth != null && resource.data.authUid == request.auth.uid &&
          !request.resource.data.diff(resource.data).affectedKeys().hasAny(["accesoSuspendido", "plan", "precioClub",
-           "mensualidadPlan", "planNegociadoActivo", "deportistasPautados", "valorPorDeportista"]));
+           "mensualidadPlan", "planNegociadoActivo", "deportistasPautados", "valorPorDeportista",
+           "estado", "pagos", "proximoPago", "monedaPago"]));
       allow delete: if esPropietario();
     }
 
@@ -308,6 +321,42 @@ service cloud.firestore {
     // leer (la landing la consulta sin login), solo el súper-admin edita.
     match /config/{docId} {
       allow read: if true;
+      allow write: if esPropietario();
+    }
+
+    // Embudo de ventas. Cualquiera puede dejar sus datos en el formulario de la
+    // página, pero solo el equipo de BioFutbol los lee.
+    function solicitudValida() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(["nombre", "club", "pais", "telefono", "interes", "acepta", "creado"]) &&
+        d.keys().hasAll(["nombre", "club", "pais", "telefono", "interes", "acepta", "creado"]) &&
+        d.nombre is string && d.nombre.size() >= 2 && d.nombre.size() <= 80 &&
+        d.club is string && d.club.size() >= 2 && d.club.size() <= 100 &&
+        d.pais is string && d.pais.size() <= 30 &&
+        d.telefono is string && d.telefono.matches("^[1-9][0-9]{7,14}$") &&
+        d.interes is string && d.interes.size() <= 200 &&
+        d.acepta == true && d.creado == request.time;
+    }
+    // Un mensaje nuevo solo se registra cuando ya pasó la espera del anterior, y
+    // deja una espera mínima de 20 horas. Se puede deshacer en los 15 minutos siguientes.
+    function esperaRespetada() {
+      let antes = resource.data;
+      let d = request.resource.data;
+      return !d.diff(antes).affectedKeys().hasAny(["ultimoEnvio", "bloqueadoHasta"]) ||
+        (antes.get("bloqueadoHasta", timestamp.value(0)) <= request.time && d.ultimoEnvio == request.time &&
+          d.bloqueadoHasta >= request.time + duration.value(20, "h")) ||
+        (antes.get("ultimoEnvio", timestamp.value(0)) > request.time - duration.value(15, "m") &&
+          d.get("paso", 0) == antes.get("paso", 0) - 1);
+    }
+    match /prospectos/{docId} {
+      allow create: if esSuperAdmin() || solicitudValida();
+      allow read: if esSuperAdmin();
+      allow update: if esSuperAdmin() && esperaRespetada();
+      allow delete: if esPropietario();
+    }
+    // Ritmo, firma y textos propios de los mensajes de venta.
+    match /ventas/{docId} {
+      allow read: if esSuperAdmin();
       allow write: if esPropietario();
     }
 

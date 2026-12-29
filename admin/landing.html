@@ -6,9 +6,11 @@
 <meta name="color-scheme" content="light">
 <title>Imágenes de la landing | Panel BioFutbol</title>
 <meta name="robots" content="noindex, nofollow">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Figtree:wght@400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <link rel="stylesheet" href="admin.css?v=20261229">
+<link rel="stylesheet" href="panel.css?v=4">
+<link rel="stylesheet" href="central.css?v=1">
 <style>
 .landing-upload{position:relative;cursor:pointer;border:1.5px dashed var(--card-b2);border-radius:14px;background:var(--card2);overflow:hidden;height:180px;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
 .landing-upload:hover{border-color:var(--green)}
@@ -26,23 +28,13 @@
 .trust-logo-add i{font-size:1.1rem}
 </style>
 </head>
-<body>
+<body data-titulo="Imágenes de la página">
 <div class="container">
-  <div class="topbar">
-    <div class="logo">
-      <svg class="logo-icon" viewBox="0 0 100 140"><rect x="4" y="4" width="92" height="132" rx="24" fill="#0B1626" stroke="#18A83A" stroke-width="5"/><rect x="16" y="26" width="68" height="90" rx="6" fill="#18A83A"/><line x1="16" y1="71" x2="84" y2="71" stroke="#fff" stroke-width="2.4" opacity=".85"/><circle cx="50" cy="71" r="15" fill="none" stroke="#fff" stroke-width="2.4" opacity=".85"/></svg>
-      <span class="bio">Bio</span>Futbol
-      <span class="badge-admin">Panel administrativo</span>
-    </div>
-    <div class="top-actions">
-      <span class="user-email" id="userLabel">—</span>
-      <button class="btn btn-ghost btn-sm" onclick="cerrarSesion()"><i class="fa-solid fa-right-from-bracket"></i> Salir</button>
-    </div>
-  </div>
+  <div class="topbar"></div>
 
   <a href="index.html" class="back-link" style="margin-top:22px"><i class="fa-solid fa-arrow-left"></i> Volver al panel</a>
   <div class="section-head" style="margin-top:0">
-    <h2>Imágenes de la landing</h2>
+    <h2>Imágenes de la página</h2>
   </div>
   <p style="font-size:.86rem;color:var(--gray);margin-bottom:22px;max-width:640px">
     Sube fotos relacionadas con fútbol para que la página principal (biofutbol) se vea más profesional. Se actualizan al instante en la landing, tanto en computador como en celular — no necesitas tocar código. Formatos JPG/PNG, ideal 1920×1080 o más grande, máximo 5MB.
@@ -231,12 +223,13 @@
   <a href="../index.html" target="_blank" class="btn btn-primary"><i class="fa-solid fa-arrow-up-right-from-square"></i> Ver la landing publicada</a>
 </div>
 
+<script src="js/central.js?v=1"></script>
 <script src="https://www.gstatic.com/firebasejs/10.13.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.13.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.13.1/firebase-firestore-compat.js"></script>
 <script src="js/firebase-config.js"></script>
 <script src="js/cloudinary-config.js"></script>
-<script src="js/audit.js"></script>
+<script src="js/audit.js?v=2"></script>
 <script>
 const SLOTS = ["hero", "pain", "features", "matchday", "tabla", "goleadores", "valla", "live", "carnet", "sponsors", "cta"];
 

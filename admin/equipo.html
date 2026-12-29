@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Equipo comercial | BioFutbol</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Figtree:wght@400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="admin.css?v=20261229">
+<link rel="stylesheet" href="panel.css?v=4">
+<link rel="stylesheet" href="central.css?v=1">
+</head>
+<body data-titulo="Equipo comercial">
+<div class="container">
+  <div class="topbar"></div>
+  <section class="ct-heroe"><div><h2>Quién vende BioFutbol contigo</h2><p>Entra a clubes, cobros, embudo y cotizaciones. No ve finanzas, precios, actividad ni este equipo.</p></div><button type="button" class="btn" id="btnNuevo"><i class="fa-solid fa-user-plus"></i> Crear perfil</button></section>
+  <div class="ct-lista" id="lista" style="margin-top:18px"><div class="ct-vacio">Cargando…</div></div>
+</div>
+<script src="js/central.js?v=1"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.1/firebase-firestore-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/paises.js"></script>
+<script src="js/telefono.js?v=1"></script>
+<script src="js/audit.js?v=2"></script>
+<script>
+const $ = function (id) { return document.getElementById(id); }, LOGIN = location.origin + location.pathname.replace(/equipo\.html$/, "login.html");
+let GENTE = [];
+const sinReglas = function (e) { return e.code === "permission-denied" ? "Falta publicar las reglas nuevas en Firebase." : e.message; };
+requireSuperAdmin(true).then(function (u) {
+  $("userLabel").textContent = quienSoy();
+  db.collection("admins").where("rol", "==", "comercial").onSnapshot(function (s) { GENTE = s.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); }); pintar(); }, function (e) { $("lista").innerHTML = '<div class="ct-falta"><b>No se pudo cargar el equipo</b>' + escH(sinReglas(e)) + "</div>"; });
+});
+function pintar() {
+  $("lista").innerHTML = GENTE.sort(function (a, b) { return (b.activo !== false) - (a.activo !== false) || String(a.nombre).localeCompare(b.nombre); }).map(function (g) {
+    const si = g.activo !== false;
+    return '<article class="ct-club"><div class="ct-av" aria-hidden="true">' + iniciales(g.nombre) + "</div><div><h3>" + escH(g.nombre || "Sin nombre") + '</h3><p class="sub">' + escH(g.correo || "") + '</p></div><div class="ct-chips"><span class="ct-chip ' + (si ? "bien" : "mal") + '">' + (si ? "Con acceso" : "Acceso cerrado") + '</span></div><div class="ct-bots">' + (si && g.correo ? '<button type="button" class="btn btn-ghost" data-a="clave" data-id="' + g.id + '">Cambiar clave</button>' : "") + '<button type="button" class="btn btn-ghost" data-a="acceso" data-id="' + g.id + '">' + (si ? "Cerrar acceso" : "Dar acceso") + "</button></div></article>";
+  }).join("") || '<div class="ct-vacio"><b>Todavía no hay nadie de ventas</b>Crea el perfil y envíale el acceso por WhatsApp.</div>';
+}
+$("lista").addEventListener("click", function (e) {
+  const b = e.target.closest("[data-a]"), g = b && GENTE.find(function (x) { return x.id === b.dataset.id; }); if (!g) return;
+  if (b.dataset.a === "clave") { auth.sendPasswordResetEmail(g.correo).then(function () { avisar("Le llegó un correo a " + g.correo + " para poner una clave nueva."); }).catch(function (x) { avisar("No se pudo enviar: " + x.message, 0, 0, true); }); return; }
+  const si = g.activo === false;
+  if (!si && !confirm("¿Cerrar el acceso de " + g.nombre + "? Deja de ver la información de inmediato.")) return;
+  db.collection("admins").doc(g.id).update({ activo: si }).then(function () { registrarAuditoria(si ? "Acceso comercial abierto" : "Acceso comercial cerrado", null, null, g.correo); avisar(si ? "Ya puede entrar." : "Acceso cerrado."); }).catch(function (x) { avisar(sinReglas(x), 0, 0, true); });
+});
+
+function claveNueva() { const L = "abcdefghjkmnpqrstuvwxyz23456789", r = crypto.getRandomValues(new Uint32Array(8)); return "Gol-" + Array.from(r, function (n) { return L[n % L.length]; }).join(""); }
+$("btnNuevo").onclick = function () {
+  const d = hoja("Crear perfil comercial", '<form id="f"><div class="field"><label for="eNom">Nombre completo</label><input id="eNom" maxlength="80" required autocomplete="off"></div><div class="field"><label for="eCor">Correo para entrar</label><input id="eCor" type="email" maxlength="120" required autocomplete="off" autocapitalize="none" spellcheck="false"></div><div class="field"><label for="ePais">País de su WhatsApp</label><select id="ePais"></select></div><div class="field"><label for="eTel">WhatsApp</label><div class="ct-numero"><span id="ePre"></span><input id="eTel" type="tel" inputmode="numeric" required></div></div><div class="field"><label for="eCla">Clave para empezar</label><input id="eCla" minlength="8" maxlength="60" required autocomplete="off" autocapitalize="none" spellcheck="false" value="' + claveNueva() + '"><small>Puedes dejar esta o escribir otra. Después la cambia con “¿Olvidaste tu contraseña?”.</small></div><p class="ct-falta" id="eErr" role="alert" hidden></p><div class="ct-bot"><button class="btn btn-primary">Crear perfil</button></div></form>');
+  const q = function (x) { return d.querySelector(x); };
+  telConectar(q("#ePais"), q("#ePre"), q("#eTel"), "Colombia");
+  q("#f").onsubmit = async function (e) {
+    e.preventDefault(); const b = q(".btn-primary"), er = q("#eErr"), malo = function (t) { er.textContent = t; er.hidden = false; b.disabled = false; b.textContent = "Crear perfil"; er.scrollIntoView({ block: "nearest" }); };
+    er.hidden = true; const pais = q("#ePais").value, te = telError(pais, q("#eTel").value); if (te) return malo(te);
+    const nombre = q("#eNom").value.trim(), correo = q("#eCor").value.trim().toLowerCase(), clave = q("#eCla").value, tel = telCompleto(pais, q("#eTel").value);
+    b.disabled = true; b.textContent = "Creando…";
+    // Segunda conexión: crear la cuenta no te saca de tu sesión.
+    const app = firebase.apps.find(function (a) { return a.name === "secondary"; }) || firebase.initializeApp(firebase.app().options, "secondary"), otra = app.auth();
+    let cuenta = null, recien = false;
+    try {
+      try { cuenta = (await otra.createUserWithEmailAndPassword(correo, clave)).user; recien = true; }
+      catch (x) { if (x.code !== "auth/email-already-in-use") throw x; cuenta = (await otra.signInWithEmailAndPassword(correo, clave)).user; }
+      if (cuenta.uid === auth.currentUser.uid) throw { code: "propia" };
+      await db.collection("admins").doc(cuenta.uid).set({ nombre: nombre, correo: correo, telefono: tel, rol: "comercial", activo: true, creado: firebase.firestore.FieldValue.serverTimestamp() });
+    } catch (x) {
+      if (recien && cuenta) await cuenta.delete().catch(function () {});
+      return malo({ "auth/invalid-credential": "Ese correo ya tiene una cuenta con otra clave. Escribe la clave que ya usa, o pon otro correo.", "auth/wrong-password": "Ese correo ya tiene una cuenta con otra clave. Escribe la clave que ya usa, o pon otro correo.", "auth/invalid-email": "Revisa el correo.", "auth/weak-password": "La clave es muy corta.", "auth/operation-not-allowed": "En Firebase falta activar Correo electrónico en Authentication.", "propia": "Ese es tu propio correo. Pon el de la otra persona.", "permission-denied": "No se creó: falta publicar las reglas nuevas en Firebase." }[x.code] || "No se pudo crear: " + x.message);
+    } finally { otra.signOut().catch(function () {}); }
+    registrarAuditoria("Perfil comercial creado", null, null, correo); d.close();
+    const msj = "Hola " + nombre.split(" ")[0] + ", este es tu acceso a la central de BioFutbol:\n\n" + LOGIN + "\n\nUsuario: " + correo + "\nClave: " + clave + "\n\nAl entrar encuentras los clubes, los cobros y el embudo de ventas. Cambia la clave con “¿Olvidaste tu contraseña?”.";
+    hoja("Perfil creado", '<p class="ct-txt">Envíale el acceso ahora: la clave no se vuelve a mostrar.</p><div class="ct-globo">' + escH(msj) + '</div><div class="ct-bot" style="margin-top:16px"><a class="btn ct-wa" target="_blank" rel="noopener" href="https://wa.me/' + tel + "?text=" + encodeURIComponent(msj) + '"><i class="fa-brands fa-whatsapp"></i> Enviar por WhatsApp</a></div>');
+  };
+};
+</script>
+</body>
+</html>

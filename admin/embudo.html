@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Embudo de ventas | BioFutbol</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Figtree:wght@400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="admin.css?v=20261229">
+<link rel="stylesheet" href="panel.css?v=4">
+<link rel="stylesheet" href="central.css?v=1">
+</head>
+<body data-titulo="Embudo de ventas">
+<div class="container">
+  <div class="topbar"></div>
+  <div class="ct-falta" id="falta" hidden><b>Falta publicar las reglas nuevas en Firebase</b>Mientras tanto no se guardan los prospectos ni los mensajes enviados.</div>
+  <section class="ct-heroe"><div><h2 id="heTit">Cargando el embudo…</h2><p id="heTxt"></p></div><button type="button" class="btn" id="btnNuevo"><i class="fa-solid fa-plus"></i> Agregar prospecto</button></section>
+  <div class="ct-datos tres">
+    <div class="ct-dato"><b id="nAbiertos">0</b><span>En el embudo</span></div>
+    <div class="ct-dato"><b id="nInteres">0</b><span>Con interés</span></div>
+    <div class="ct-dato bien"><b id="nVentas">0</b><span>Ventas del mes</span></div>
+  </div>
+  <div class="ct-barra">
+    <div class="ct-tabs" id="vistas" role="tablist"><button type="button" role="tab" data-v="hoy">Para hoy<span id="tHoy"></span></button><button type="button" role="tab" data-v="embudo">Embudo</button><button type="button" role="tab" data-v="clientes">Vendidos</button><button type="button" role="tab" data-v="mensajes">Mensajes</button></div>
+    <label class="ct-busca"><i class="fa-solid fa-magnifying-glass"></i><input type="search" id="busca" placeholder="Buscar nombre, club o número" aria-label="Buscar nombre, club o número"></label>
+  </div>
+  <main id="vista" aria-live="off"></main>
+</div>
+<script src="js/central.js?v=1"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.1/firebase-firestore-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/plans.js?v=2"></script>
+<script src="js/paises.js"></script>
+<script src="js/telefono.js?v=1"></script>
+<script src="js/audit.js?v=2"></script>
+<script src="js/embudo.js?v=1"></script>
+<script>
+const $ = function (id) { return document.getElementById(id); }, FV = firebase.firestore.FieldValue, TS = firebase.firestore.Timestamp;
+let DOCS = [], CLUBES = [], LISTA = [], AJ = {}, VISTA = "hoy", ETAPA = "nuevo", TIPO = "nuevo", listos = 0, pedido = new URLSearchParams(location.search).get("ver");
+const esDueno = function () { return window.ADMIN && window.ADMIN.rol !== "comercial"; };
+const asesor = function () { return esDueno() ? AJ.firma || "" : primerNombre(window.ADMIN.nombre); };
+
+requireSuperAdmin().then(function () {
+  $("userLabel").textContent = quienSoy();
+  db.collection("ventas").doc("ajustes").onSnapshot(function (d) { AJ = d.data() || {}; pintar(); }, function () {});
+  db.collection("prospectos").onSnapshot(function (s) { DOCS = s.docs.map(function (d) { return Object.assign({}, d.data({ serverTimestamps: "estimate" }), { id: d.id }); }); $("falta").hidden = true; listos |= 1; pintar(); }, function () { $("falta").hidden = false; listos |= 1; pintar(); });
+  db.collection("clientes").onSnapshot(function (s) { CLUBES = s.docs.map(function (d) { return Object.assign({}, d.data(), { id: d.id }); }); listos |= 2; pintar(); }, function (e) { avisar("No se pudieron cargar los clubes: " + e.message, 0, 0, true); });
+  setInterval(function () { if (!document.querySelector("dialog[open]")) pintar(); }, 60000);
+});
+
+function hora(t) { return new Date(t).toLocaleTimeString("es-CO", { hour: "numeric", minute: "2-digit" }).replace(/\s*([ap])\.?\s*m\.?/i, " $1m"); }
+function cuando(t) {
+  const d = new Date(t), h = new Date(), dias = Math.round((new Date(d).setHours(0, 0, 0, 0) - new Date(h).setHours(0, 0, 0, 0)) / 86400000);
+  return dias === 0 ? "hoy a las " + hora(t) : dias === 1 ? "mañana a las " + hora(t) : dias === -1 ? "ayer a las " + hora(t) : "el " + d.toLocaleDateString("es-CO", dias > 0 && dias < 7 ? { weekday: "long", day: "numeric" } : { day: "numeric", month: "long" }) + (Math.abs(dias) < 7 ? " a las " + hora(t) : "");
+}
+function bandera(p) { return (TEL_PAISES[p.pais] || TEL_PAISES.Otro).b; }
+function buscarP(id) { return LISTA.find(function (p) { return p.id === id; }); }
+
+function pintar() {
+  if (listos !== 3) return;
+  LISTA = armarEmbudo(DOCS, CLUBES);
+  const ya = Date.now(), abiertos = LISTA.filter(function (p) { return p.etapa !== "ganado" && p.etapa !== "perdido"; }), n = cuantosPorEscribir(LISTA, AJ);
+  const mes = new Date(); mes.setDate(1); mes.setHours(0, 0, 0, 0);
+  ponerAviso("ventas", n);
+  $("tHoy").textContent = n; $("nAbiertos").textContent = abiertos.length;
+  $("nInteres").textContent = abiertos.filter(function (p) { return p.etapa === "conversando" || p.etapa === "propuesta"; }).length;
+  $("nVentas").textContent = LISTA.filter(function (p) { return p.etapa === "ganado" && p.cerradoEl >= mes; }).length;
+  const sig = abiertos.map(function (p) { return loQueSigue(p); }).filter(function (s) { return s && s.cuando > ya; }).sort(function (a, b) { return a.cuando - b.cuando; })[0];
+  $("heTit").textContent = n ? (n === 1 ? "Tienes 1 mensaje por enviar" : "Tienes " + n + " mensajes por enviar") : "Hoy no hay mensajes pendientes";
+  $("heTxt").textContent = n ? "Toca el botón verde: WhatsApp se abre con el mensaje escrito." : sig ? "El siguiente se puede enviar " + cuando(sig.cuando) + "." : "Cuando alguien pida cotización en la página, aparece aquí.";
+  document.querySelectorAll("[data-v]").forEach(function (b) { b.setAttribute("aria-selected", b.dataset.v === VISTA); });
+  $("vista").innerHTML = { hoy: vHoy, embudo: vEmbudo, clientes: vClientes, mensajes: vMensajes }[VISTA]();
+  const e = document.querySelector(".ct-etapas [aria-selected=true]"); if (e) e.parentNode.scrollLeft = e.offsetLeft - e.parentNode.offsetLeft - 40;
+  if (pedido) { const p = buscarP(pedido); pedido = ""; if (p) ficha(p); }
+}
+function filtra(l) {
+  const q = $("busca").value.toLowerCase().trim(), num = soloNumeros(q);
+  return !q ? l : l.filter(function (p) { return (p.nombre + " " + p.nombreClub).toLowerCase().includes(q) || (num.length > 3 && p.telefono.includes(num)); });
+}
+
+function vHoy() {
+  const ya = Date.now(), l = filtra(LISTA).map(function (p) { return { p: p, s: loQueSigue(p) }; }).filter(function (x) { return x.s; });
+  const hoy = l.filter(function (x) { return x.s.cuando <= ya; }).sort(function (a, b) { return (a.p.tipo === "nuevo" && !a.p.paso ? 0 : 1) - (b.p.tipo === "nuevo" && !b.p.paso ? 0 : 1) || b.p.creado - a.p.creado; });
+  const luego = l.filter(function (x) { return x.s.cuando > ya; }).sort(function (a, b) { return a.s.cuando - b.s.cuando; });
+  return '<div class="ct-lista">' + (hoy.map(tarjeta).join("") || '<div class="ct-vacio"><b>' + ($("busca").value ? "Nadie coincide para hoy" : "Todo enviado") + "</b>" + (luego.length ? "Abajo está cuándo se le puede volver a escribir a cada uno." : "Nadie más espera un mensaje.") + "</div>") + "</div>" +
+    (luego.length ? '<h2 class="ct-sub">Esperando su turno <span>' + luego.length + '</span></h2><div class="ct-lista">' + luego.map(tarjeta).join("") + "</div>" : "");
+}
+function tarjeta(x) {
+  const p = x.p, s = x.s, libre = s.cuando <= Date.now(), hist = p.historial.filter(function (h) { return h.q === "mensaje"; }), ult = hist[hist.length - 1];
+  return '<article class="ct-club"><div class="ct-av" aria-hidden="true">' + iniciales(p.nombreClub) + '</div><button type="button" class="ct-quien" data-a="ver" data-id="' + p.id + '"><h3>' + escH(p.nombreClub) + '</h3><p class="sub">' + bandera(p) + " " + escH(p.nombre || "Sin nombre") + "</p></button>" +
+    '<div class="ct-chips"><span class="ct-chip ' + (p.etapa === "nuevo" ? "hoy" : p.etapa === "seguimiento" ? "" : "bien") + '">' + ETAPAS[p.etapa] + '</span><span class="ct-chip">' + TIPOS[p.tipo] + "</span>" + (p.pedidos > 1 ? '<span class="ct-chip ojo">Pidió cotización ' + p.pedidos + " veces</span>" : "") + "</div>" +
+    '<div class="ct-tel"><b>Mensaje ' + s.n + " de " + s.total + ": " + escH(s.m.t) + "</b><small>" + (ult ? "El anterior salió " + cuando(ms(ult.f)) + ", lo envió " + escH(ult.por) + "." : "Todavía no se le ha escrito.") + (libre ? "" : " Se abre " + cuando(s.cuando) + ".") + "</small></div>" +
+    '<div class="ct-bots">' + (libre ? '<button type="button" class="btn ct-wa" data-a="enviar" data-id="' + p.id + '"><i class="fa-brands fa-whatsapp"></i> Enviar</button>' : '<button type="button" class="btn ct-cerrado" disabled><i class="fa-solid fa-lock"></i> En espera</button>') +
+    (p.paso || p.etapa !== "nuevo" ? '<button type="button" class="btn btn-ghost" data-a="' + (p.etapa === "conversando" || p.etapa === "propuesta" ? "venta" : "respondio") + '" data-id="' + p.id + '">' + (p.etapa === "conversando" || p.etapa === "propuesta" ? "Venta cerrada" : "Me respondió") + "</button>" : '<button type="button" class="btn btn-ghost" data-a="leer" data-id="' + p.id + '">Leer mensaje</button>') +
+    '<button type="button" class="btn btn-ghost ct-mas" data-a="ver" data-id="' + p.id + '" aria-label="Más opciones de ' + escH(p.nombreClub) + '"><i class="fa-solid fa-ellipsis"></i></button></div></article>';
+}
+
+function vEmbudo() {
+  const l = filtra(LISTA), E = ["nuevo", "seguimiento", "conversando", "propuesta", "perdido"];
+  const de = function (e) { return l.filter(function (p) { return p.etapa === e; }).sort(function (a, b) { return Math.max(b.ultimoEnvio, b.creado) - Math.max(a.ultimoEnvio, a.creado); }); };
+  return '<div class="ct-tabs ct-etapas">' + E.map(function (e) { return '<button type="button" data-e="' + e + '" aria-selected="' + (e === ETAPA) + '">' + ETAPAS[e] + "<span>" + de(e).length + "</span></button>"; }).join("") + '</div><div class="ct-embudo">' + E.map(function (e) {
+    const x = de(e); return '<section class="ct-col' + (e === ETAPA ? " ve" : "") + '"><h3>' + ETAPAS[e] + "<span>" + x.length + "</span></h3>" + (x.map(function (p) {
+      const s = loQueSigue(p), ya = s && s.cuando <= Date.now();
+      return '<button type="button" class="ct-ficha" data-a="ver" data-id="' + p.id + '"><b>' + escH(p.nombreClub) + "</b><small>" + bandera(p) + " " + escH(p.nombre || "Sin nombre") + '</small><span class="ct-chip ' + (ya ? "hoy" : "") + '">' + (p.noEscribir ? "Pidió no recibir mensajes" : !p.telefono ? "Sin WhatsApp" : e === "perdido" ? "Cerrado" : ya ? "Mensaje " + s.n + " listo" : s ? "Se abre " + cuando(s.cuando) : "Recibió todos los mensajes") + "</span></button>";
+    }).join("") || "<p>Nadie en esta etapa.</p>") + "</section>";
+  }).join("") + "</div>";
+}
+
+function vClientes() {
+  const l = filtra(LISTA.filter(function (p) { return p.etapa === "ganado"; })).sort(function (a, b) { return b.cerradoEl - a.cerradoEl; });
+  return '<div class="ct-lista">' + (l.map(function (p) {
+    const c = p.club, d = diasHasta(c.proximoPago);
+    return '<article class="ct-club"><div class="ct-av" aria-hidden="true">' + iniciales(p.nombreClub) + '</div><button type="button" class="ct-quien" data-a="ver" data-id="' + p.id + '"><h3>' + escH(p.nombreClub) + '</h3><p class="sub">' + bandera(p) + " " + escH(p.nombre) + '</p></button><div class="ct-chips"><span class="ct-chip bien">Cliente' + (p.cerradoEl ? " desde el " + formatFecha(p.cerradoEl) : "") + '</span><span class="ct-chip ' + (d < 0 ? "mal" : "") + '">Próximo pago: ' + formatFecha(c.proximoPago) + '</span></div><div class="ct-bots"><a class="btn btn-ghost" href="cliente.html?id=' + c.id + '">' + (c.authUid ? "Abrir su ficha" : "Crear su acceso") + "</a></div></article>";
+  }).join("") || '<div class="ct-vacio"><b>Aquí quedan las ventas del embudo</b>Cuando marques una venta cerrada, el club pasa a Clubes y a Cobros con sus recordatorios de pago.</div>') + "</div>";
+}
+
+function vMensajes() {
+  const envios = {};
+  LISTA.forEach(function (p) { p.historial.forEach(function (h) { if (h.q === "mensaje") (envios[h.m] = envios[h.m] || []).push({ p: p, h: h }); }); });
+  const ejemplo = { tipo: TIPO, nombre: "Carlos", nombreClub: "Club Los Halcones", pais: "Colombia" };
+  return '<div class="ct-barra"><div class="ct-tabs">' + Object.keys(TIPOS).map(function (t) { return '<button type="button" data-t="' + t + '" aria-selected="' + (t === TIPO) + '">' + TIPOS[t] + "</button>"; }).join("") + "</div>" +
+    (esDueno() ? '<button type="button" class="btn btn-ghost" data-a="ajustes"><i class="fa-solid fa-sliders"></i> Ritmo y firma</button>' : "") + "</div>" +
+    MENSAJES[TIPO].map(function (m, i) {
+      const k = TIPO + "_" + i, e = (envios[k] || []).sort(function (a, b) { return ms(b.h.f) - ms(a.h.f); }), h = espera(m, AJ), fin = i === MENSAJES[TIPO].length - 1;
+      return '<article class="ct-msj"><i>' + (i + 1) + "</i><div><h3>" + m.t + " <small>" + m.g + "</small></h3><p class=\"sub\">" + (fin ? "Es el último de la serie." : "Después se espera " + (h < 48 ? h + " horas" : Math.round(h / 24) + " días") + " para el siguiente.") + '</p><div class="ct-globo">' + escH(textoMensaje(ejemplo, i, AJ, asesor() || "Laura")) + "</div>" +
+        (e.length ? "<details><summary>" + (e.length === 1 ? "Lo recibió 1 persona" : "Lo recibieron " + e.length + " personas") + "</summary><ul>" + e.map(function (x) { return "<li>" + escH(x.p.nombreClub) + "<span>" + cuando(ms(x.h.f)) + "<br>" + escH(x.h.por) + "</span></li>"; }).join("") + "</ul></details>" : '<p class="sub" style="margin-top:10px">Nadie lo ha recibido todavía.</p>') +
+        (esDueno() ? '<button type="button" class="btn btn-ghost btn-sm" style="margin-top:10px" data-a="editar" data-n="' + i + '">Cambiar el texto</button>' : "") + "</div></article>";
+    }).join("");
+}
+
+// ── Guardar ──
+function ref(p) { return db.collection("prospectos").doc(p.id); }
+function guardar(p, cambios, h) {
+  const base = { tipo: p.tipo, etapa: p.etapa, paso: p.paso, noEscribir: p.noEscribir, cambio: TS.now() };
+  if (!p.existe) base.creado = TS.fromMillis(p.creado || Date.now());
+  if (p.clubId) base.clienteId = p.clubId;
+  if (h) base.historial = FV.arrayUnion(h);
+  return ref(p).set(Object.assign(base, cambios), { merge: true });
+}
+function hito(q, t, mas) { return Object.assign({ f: TS.now(), q: q, t: t, por: quienSoy() }, mas); }
+function fallo(e) { avisar(e.code === "permission-denied" ? "No se guardó: a esta persona ya le escribieron hace poco, o faltan las reglas nuevas en Firebase." : "No se pudo guardar: " + e.message, 0, 0, true); }
+
+const ACC = {
+  // Un toque: abre WhatsApp y deja registrado qué se envió, cuándo y quién.
+  enviar: function (p) {
+    const s = loQueSigue(p); if (!s) return;
+    if (s.cuando > Date.now()) { avisar("Todavía no: se puede enviar " + cuando(s.cuando) + "."); return; }
+    window.open("https://wa.me/" + p.telefono + "?text=" + encodeURIComponent(textoMensaje(p, p.paso, AJ, asesor())), "_blank");
+    const h = hito("mensaje", s.m.t, { m: p.tipo + "_" + p.paso }), d = p.doc, sigue = Date.now() + espera(s.m, AJ) * HORA;
+    guardar(p, { ultimoEnvio: FV.serverTimestamp(), bloqueadoHasta: TS.fromMillis(sigue), proximo: null, paso: p.paso + 1, etapa: p.etapa === "nuevo" ? "seguimiento" : p.etapa }, h).then(function () {
+      avisar("Registrado. El siguiente se abre " + cuando(sigue) + ".", "No lo envié", function () {
+        ref(p).update({ ultimoEnvio: d.ultimoEnvio || FV.delete(), bloqueadoHasta: d.bloqueadoHasta || FV.delete(), proximo: d.proximo || null, paso: p.paso, etapa: p.etapa, historial: FV.arrayRemove(h) }).then(function () { avisar("Listo, quedó como no enviado."); }).catch(fallo);
+      });
+    }).catch(fallo);
+  },
+  leer: function (p) {
+    const s = loQueSigue(p); if (!s) return;
+    const d = hoja("Mensaje " + s.n + " de " + s.total, '<p class="ct-txt"><b>' + s.m.t + "</b>, para " + escH(p.nombreClub) + '</p><div class="ct-globo">' + escH(textoMensaje(p, p.paso, AJ, asesor())) + '</div><div class="ct-bot" style="margin-top:16px"><button type="button" class="btn ct-wa"><i class="fa-brands fa-whatsapp"></i> Enviar</button></div>');
+    d.querySelector(".ct-wa").onclick = function () { d.close(); ACC.enviar(p); };
+  },
+  chat: function (p) { window.open("https://wa.me/" + p.telefono, "_blank"); },
+  respondio: function (p) { guardar(p, { etapa: "conversando", proximo: TS.fromMillis(Date.now() + 72 * HORA) }, hito("etapa", "Respondió")).then(function () { avisar("Pasó a Conversando. Si en 3 días no se cierra, te aviso."); }).catch(fallo); },
+  propuesta: function (p) { guardar(p, { etapa: "propuesta", proximo: TS.fromMillis(Date.now() + 48 * HORA) }, hito("etapa", "Se le envió la propuesta")).then(function () { avisar("Pasó a Propuesta enviada. En 2 días te aviso."); }).catch(fallo); },
+  perdido: function (p) {
+    const M = ["Le pareció costoso", "Usa otra aplicación", "No es el momento", "No responde"];
+    const d = hoja("No compró", '<fieldset class="ct-op"><legend>¿Por qué?</legend>' + M.map(function (m, i) { return '<label><input type="radio" name="mp" value="' + m + '"' + (i ? "" : " checked") + "> " + m + "</label>"; }).join("") + '</fieldset><label class="ct-si"><input type="checkbox" id="noMas"> <span>Pidió no recibir más mensajes<small>Se bloquea el envío para esta persona.</small></span></label><div class="ct-bot"><button type="button" class="btn btn-primary">Cerrar prospecto</button></div>');
+    d.querySelector(".btn-primary").onclick = function () { const m = d.querySelector("[name=mp]:checked").value, no = d.querySelector("#noMas").checked; guardar(p, { etapa: "perdido", noEscribir: no, cerradoEl: TS.now() }, hito("etapa", "No compró: " + m + (no ? ". Pidió no recibir mensajes" : ""))).then(function () { d.close(); avisar("Quedó en No compró."); }).catch(fallo); };
+  },
+  reabrir: function (p) { guardar(p, { etapa: "seguimiento", noEscribir: false, cerradoEl: null, proximo: null }, hito("etapa", "Se retomó")).then(function () { avisar("Volvió al embudo."); }).catch(fallo); },
+  recordar: function (p) {
+    const O = [[1, "Mañana"], [3, "En 3 días"], [7, "En una semana"], [30, "En un mes"]];
+    const d = hoja("¿Cuándo te aviso?", '<div class="ct-menu">' + O.map(function (o) { return '<button type="button" data-d="' + o[0] + '"><i class="fa-regular fa-bell"></i> ' + o[1] + "</button>"; }).join("") + "</div>");
+    d.onclick = function (e) { const b = e.target.closest("[data-d]"); if (!b) return; const t = Date.now() + b.dataset.d * 24 * HORA; guardar(p, { proximo: TS.fromMillis(t) }, hito("nota", "Aviso para " + new Date(t).toLocaleDateString("es-CO", { day: "numeric", month: "long" }))).then(function () { d.close(); avisar("Te aviso " + cuando(Math.max(t, p.bloqueo)) + "."); }).catch(fallo); };
+  },
+  venta: venta, ver: ficha, ajustes: ajustes
+};
+
+function ficha(p) {
+  const s = loQueSigue(p), libre = s && s.cuando <= Date.now(), cerrado = p.etapa === "perdido", gano = p.etapa === "ganado", habla = p.etapa === "conversando" || p.etapa === "propuesta";
+  const B = function (a, i, t, x, c) { return '<button type="button" class="' + (c || "") + '" data-a="' + a + '"><i class="' + i + '"></i><span>' + t + (x ? "<small>" + x + "</small>" : "") + "</span></button>"; };
+  const h = p.historial.slice().sort(function (a, b) { return ms(b.f) - ms(a.f); });
+  const d = hoja(p.nombreClub, '<p class="ct-txt"><b>' + escH(p.nombre || "Sin nombre") + "</b><br>" + bandera(p) + " " + escH(p.pais) + ", " + (p.telefono ? "+" + p.telefono : "sin WhatsApp") + (p.interes ? "<br>Le interesa: " + escH(p.interes) : "") + (p.ultimoPedido ? "<br>Pidió cotización " + cuando(p.ultimoPedido) : "") + '</p><div class="ct-chips" style="margin:0 0 16px"><span class="ct-chip ' + (gano ? "bien" : "") + '">' + ETAPAS[p.etapa] + '</span><span class="ct-chip">' + TIPOS[p.tipo] + "</span>" + (p.noEscribir ? '<span class="ct-chip mal">No escribirle</span>' : "") + '</div><div class="ct-menu">' +
+    (s ? libre ? B("enviar", "fa-brands fa-whatsapp", "Enviar mensaje " + s.n + " de " + s.total, s.m.t) : '<button type="button" disabled style="cursor:default"><i class="fa-solid fa-lock"></i><span>Mensaje ' + s.n + " en espera<small>Se abre " + cuando(s.cuando) + "</small></span></button>" : "") +
+    (s ? B("leer", "fa-regular fa-eye", "Leer el mensaje que sigue") : "") + (habla && p.telefono ? B("chat", "fa-regular fa-comments", "Abrir el chat", "Para seguir la conversación") : "") +
+    (!cerrado && !gano ? (habla ? "" : B("respondio", "fa-solid fa-reply", "Me respondió")) + (p.etapa === "propuesta" ? "" : B("propuesta", "fa-solid fa-file-lines", "Le envié la propuesta")) + B("venta", "fa-solid fa-trophy", "Venta cerrada", "Pasa a clientes que pagan") + B("recordar", "fa-regular fa-bell", "Avisarme otro día") : "") +
+    (cerrado ? B("reabrir", "fa-solid fa-rotate-left", "Volver a intentarlo") + B("venta", "fa-solid fa-trophy", "Venta cerrada") : "") +
+    (p.clubId ? '<a href="cliente.html?id=' + p.clubId + '"><i class="fa-solid fa-address-card"></i> Abrir la ficha del club</a>' : B("corregir", "fa-solid fa-pen", "Corregir sus datos")) + (!cerrado && !gano ? B("perdido", "fa-solid fa-circle-xmark", "No compró", "", "mal") : "") + "</div>" +
+    '<form class="ct-barra" style="margin:18px 0 4px" id="fNota"><label class="ct-busca" style="flex:1"><i class="fa-regular fa-note-sticky"></i><input maxlength="300" placeholder="Escribe una nota" aria-label="Nota" required></label><button class="btn btn-ghost">Guardar</button></form>' +
+    '<h3 class="ct-sub">Historial</h3>' + (h.length ? '<ul class="ct-hist">' + h.map(function (x) { return '<li class="' + x.q + '">' + (x.q === "mensaje" ? "Mensaje enviado: " : "") + escH(x.t) + "<small>" + cuando(ms(x.f)) + ", " + escH(x.por) + "</small></li>"; }).join("") + "</ul>" : '<p class="ct-txt">Todavía no hay movimientos.</p>'));
+  d.querySelector(".ct-menu").addEventListener("click", function (e) { const b = e.target.closest("[data-a]"); if (!b) return; d.close(); (b.dataset.a === "corregir" ? datos : ACC[b.dataset.a])(p); });
+  d.querySelector("#fNota").onsubmit = function (e) { e.preventDefault(); const t = this.querySelector("input").value.trim(); if (t) guardar(p, {}, hito("nota", t)).then(function () { d.close(); ficha(buscarP(p.id) || p); }).catch(fallo); };
+}
+
+// ── Venta cerrada: el club pasa a clientes que pagan ──
+function venta(p) {
+  const c = p.club || {}, hoy = new Date(), iso = hoy.getFullYear() + "-" + String(hoy.getMonth() + 1).padStart(2, "0") + "-" + String(hoy.getDate()).padStart(2, "0");
+  const d = hoja("Venta cerrada", '<form id="fv"><p class="ct-txt"><b>' + escH(p.nombreClub) + '</b> pasa a clientes que pagan, con su próximo cobro y sus recordatorios.</p><div class="field-row"><div class="field"><label for="vDep">Deportistas</label><input id="vDep" type="number" inputmode="numeric" min="1" required value="' + (Number(c.numSocios) || "") + '"></div><div class="field"><label for="vPlan">Plan</label><select id="vPlan">' + Object.keys(PLANES).map(function (k) { return '<option value="' + k + '">' + PLANES[k].label.split(",")[0] + "</option>"; }).join("") + '</select></div></div>' +
+    '<fieldset class="ct-op"><legend>¿Cómo paga?</legend><label><input type="radio" name="vm" value="1" checked> Cada mes</label><label><input type="radio" name="vm" value="12"> Un año completo, paga 10 meses</label></fieldset><div class="field-row"><div class="field"><label for="vVal">Valor que pagó</label><input id="vVal" type="number" inputmode="decimal" min="1" step="any" required></div><div class="field"><label for="vMon">Moneda</label><select id="vMon"></select></div></div><div class="field"><label for="vFec">Fecha del pago</label><input id="vFec" type="date" required value="' + iso + '"></div><p class="ct-tel" id="vProx"></p><div class="ct-bot" style="margin-top:14px"><button class="btn btn-primary">Confirmar la venta</button></div></form>');
+  const q = function (x) { return d.querySelector(x); };
+  llenarSelectMonedasPago(q("#vMon"), c.monedaPago || monedaPagoSugerida(p.pais));
+  let planTocado = false;
+  function anual() { return q("[name=vm]:checked").value === "12"; }
+  function proximo() { const f = new Date(q("#vFec").value + "T12:00:00"); if (isNaN(f)) return null; if (anual()) f.setFullYear(f.getFullYear() + 1); else f.setDate(f.getDate() + 30); return f; }
+  function calcular(e) {
+    if (e && e.target.id === "vPlan") planTocado = true;
+    if (!planTocado && q("#vDep").value) q("#vPlan").value = planClavePorNumSocios(q("#vDep").value);
+    if (!e || (e.target.id !== "vVal" && e.target.id !== "vFec" && e.target.id !== "vMon")) {
+      const propio = c.id && (q("#vPlan").value === planClaveDeClub(c) || tienePrecioEspecial(c)) ? mensualidadDeClub(c, q("#vDep").value) : precioPlan(q("#vPlan").value, p.pais);
+      q("#vVal").value = q("#vDep").value && propio ? propio * (anual() ? 10 : 1) : "";
+    }
+    const f = proximo(); q("#vProx").innerHTML = f ? "Su próximo pago queda para el <b>" + f.toLocaleDateString("es-CO", { day: "numeric", month: "long", year: "numeric" }) + "</b>." : "";
+  }
+  if (c.id && planClaveDeClub(c)) { q("#vPlan").value = planClaveDeClub(c); planTocado = true; }
+  q("#fv").addEventListener("input", calcular); calcular();
+  q("#fv").onsubmit = function (e) {
+    e.preventDefault(); const b = q(".btn-primary"); b.disabled = true;
+    const fecha = new Date(q("#vFec").value + "T12:00:00"), pago = { fecha: TS.fromDate(fecha), valor: Number(q("#vVal").value), moneda: q("#vMon").value };
+    const lote = db.batch(), cr = c.id ? db.collection("clientes").doc(c.id) : db.collection("clientes").doc(), marca = cr.collection("publico").doc("marca");
+    const datosPago = { estado: "activo", accesoSuspendido: false, plan: q("#vPlan").value, numSocios: Number(q("#vDep").value), monedaPago: pago.moneda, proximoPago: TS.fromDate(proximo()), pagos: FV.arrayUnion(pago) };
+    if (c.id) { lote.update(cr, datosPago); lote.set(marca, { accesoSuspendido: false }, { merge: true }); }
+    else {
+      lote.set(cr, Object.assign({ clubNombre: p.nombreClub, clubPais: p.pais, moneda: monedaDePais(p.pais), repNombre: p.nombre, repTelefono: p.telefono, fechaRegistro: FV.serverTimestamp(), modulosActivos: { equipos: true } }, datosPago));
+      lote.set(marca, { clubNombre: p.nombreClub, clubPais: p.pais, moneda: monedaDePais(p.pais) }, { merge: true });
+    }
+    lote.set(ref(p), Object.assign({ tipo: p.tipo, etapa: "ganado", clienteId: cr.id, cerradoEl: TS.now(), cambio: TS.now(), proximo: null, historial: FV.arrayUnion(hito("venta", "Venta cerrada por " + formatMoneda(pago.valor, pago.moneda))) }, p.existe ? {} : { creado: TS.fromMillis(p.creado || Date.now()) }), { merge: true });
+    lote.commit().then(function () {
+      registrarAuditoria("Venta cerrada desde el embudo", cr.id, p.nombreClub, formatMoneda(pago.valor, pago.moneda)); d.close();
+      const l = hoja("¡Venta cerrada!", '<p class="ct-txt"><b>' + escH(p.nombreClub) + "</b> ya es cliente. Salió del embudo y quedó en Clubes y en Cobros.</p><div class=\"ct-bot\"><a class=\"btn btn-primary\" href=\"cliente.html?id=" + cr.id + '">' + (c.authUid ? "Abrir su ficha" : "Crear su acceso a la app") + "</a></div>"); l.querySelector("a").focus();
+    }).catch(function (x) { b.disabled = false; fallo(x); });
+  };
+}
+
+// ── Agregar o corregir un prospecto ──
+function datos(p) {
+  const n = !p.id;
+  const d = hoja(n ? "Agregar prospecto" : "Corregir sus datos", '<form id="fp"><div class="field"><label for="pNom">Nombre de la persona</label><input id="pNom" maxlength="80" required autocomplete="off"></div><div class="field"><label for="pClub">Club o escuela</label><input id="pClub" maxlength="100" required autocomplete="off"></div><div class="field"><label for="pPais">País</label><select id="pPais"></select></div><div class="field"><label for="pTel">WhatsApp</label><div class="ct-numero"><span id="pPre"></span><input id="pTel" type="tel" inputmode="numeric" required></div><small>Sin el 0 de adelante.</small></div>' + (n ? '<div class="field"><label for="pOri">¿De dónde llegó?</label><select id="pOri"><option>Instagram o Facebook</option><option>Referido</option><option>Visita o llamada</option><option>WhatsApp</option><option>Otro</option></select></div>' : "") + '<div class="ct-bot"><button class="btn btn-primary">Guardar</button></div></form>');
+  const q = function (x) { return d.querySelector(x); };
+  telConectar(q("#pPais"), q("#pPre"), q("#pTel"), p.pais);
+  if (!n) { q("#pNom").value = p.nombre; q("#pClub").value = p.nombreClub; q("#pTel").value = telLimpio(p.pais, p.telefono); }
+  q("#fp").onsubmit = function (e) {
+    e.preventDefault(); const pais = q("#pPais").value, er = telError(pais, q("#pTel").value); if (er) { avisar(er, 0, 0, true); return; }
+    const tel = telCompleto(pais, q("#pTel").value), ya = LISTA.find(function (x) { return x.telefono === tel && x.id !== p.id; });
+    if (ya) { d.close(); avisar("Ese WhatsApp ya está en el embudo."); ficha(ya); return; }
+    const v = { nombre: q("#pNom").value.trim(), club: q("#pClub").value.trim(), pais: pais };
+    (n ? db.collection("prospectos").add(Object.assign(v, { telefono: tel, interes: q("#pOri").value, tipo: "nuevo", etapa: "nuevo", paso: 0, noEscribir: false, creado: TS.now(), cambio: TS.now(), historial: [hito("nota", "Agregado a mano")] })) : guardar(p, Object.assign(v, { telefonoNuevo: tel }), hito("nota", "Se corrigieron sus datos"))).then(function () { d.close(); avisar("Guardado."); }).catch(fallo);
+  };
+}
+
+// ── Mensajes a tu manera (solo el propietario) ──
+function ajustes() {
+  const d = hoja("Ritmo y firma", '<form id="fa"><fieldset class="ct-op"><legend>¿Cada cuánto escribir?</legend>' + [["0.6", "Rápido", "Acorta las esperas, nunca menos de 24 horas"], ["1", "Normal", "Lo recomendado"], ["1.6", "Tranquilo", "Deja más días entre mensajes"]].map(function (r) { return '<label><input type="radio" name="r" value="' + r[0] + '"' + (String(AJ.ritmo || 1) === r[0] ? " checked" : "") + "><span>" + r[1] + '<small style="display:block;color:var(--gray)">' + r[2] + "</small></span></label>"; }).join("") + '</fieldset><div class="field"><label for="aFir">Tu nombre en los mensajes</label><input id="aFir" maxlength="40" value="' + escH(AJ.firma || "") + '" placeholder="Ej: Juan"><small>La persona de ventas firma con el suyo.</small></div><div class="ct-bot"><button class="btn btn-primary">Guardar</button></div></form>');
+  d.querySelector("#fa").onsubmit = function (e) { e.preventDefault(); db.collection("ventas").doc("ajustes").set({ ritmo: Number(d.querySelector("[name=r]:checked").value), firma: d.querySelector("#aFir").value.trim() }, { merge: true }).then(function () { d.close(); avisar("Guardado."); }).catch(fallo); };
+}
+function editar(i) {
+  const k = TIPO + "_" + i, m = MENSAJES[TIPO][i], propio = (AJ.textos || {})[k];
+  const d = hoja(m.t, '<form id="fe"><div class="field"><label for="eTx">Texto del mensaje</label><textarea id="eTx" rows="11" maxlength="1500" required></textarea><small>{nombre}, {club}, {precio}, {demo} y {saludo} se llenan solos.</small></div><div class="ct-bot">' + (propio ? '<button type="button" class="btn btn-ghost">Volver al original</button>' : "") + '<button class="btn btn-primary">Guardar</button></div></form>');
+  const g = function (v) { const x = {}; x[k] = v; db.collection("ventas").doc("ajustes").set({ textos: x }, { merge: true }).then(function () { d.close(); avisar("Guardado."); }).catch(fallo); };
+  d.querySelector("textarea").value = propio || m.m; d.querySelector("#fe").onsubmit = function (e) { e.preventDefault(); g(d.querySelector("textarea").value.trim()); };
+  if (propio) d.querySelector(".btn-ghost").onclick = function () { g(FV.delete()); };
+}
+
+$("btnNuevo").onclick = function () { datos({}); };
+$("vistas").onclick = function (e) { const b = e.target.closest("[data-v]"); if (b) { VISTA = b.dataset.v; pintar(); } };
+$("busca").oninput = pintar;
+$("vista").addEventListener("click", function (e) {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.e) { ETAPA = b.dataset.e; pintar(); return; }
+  if (b.dataset.t) { TIPO = b.dataset.t; pintar(); return; }
+  if (b.dataset.a === "editar") { editar(+b.dataset.n); return; }
+  if (b.dataset.a === "ajustes") { ajustes(); return; }
+  const p = buscarP(b.dataset.id); if (p && ACC[b.dataset.a]) ACC[b.dataset.a](p);
+});
+</script>
+</body>
+</html>

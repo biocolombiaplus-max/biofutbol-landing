@@ -6,9 +6,11 @@
 <meta name="color-scheme" content="light">
 <title>Cliente | Panel BioFutbol</title>
 <meta name="robots" content="noindex, nofollow">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Figtree:wght@400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <link rel="stylesheet" href="admin.css?v=20261229">
+<link rel="stylesheet" href="panel.css?v=4">
+<link rel="stylesheet" href="central.css?v=1">
 <style>
 .pago-row{display:flex;align-items:center;gap:10px;background:var(--card2);border:1px solid var(--card-b2);border-radius:10px;padding:10px 12px;margin-bottom:8px}
 .pago-row-info{flex:1;min-width:0}
@@ -35,19 +37,9 @@
 .pay-method-toggle span{font-weight:700;font-size:.86rem}
 </style>
 </head>
-<body>
+<body data-titulo="Ficha del club">
 <div class="container">
-  <div class="topbar">
-    <div class="logo">
-      <svg class="logo-icon" viewBox="0 0 100 140"><rect x="4" y="4" width="92" height="132" rx="24" fill="#0B1626" stroke="#18A83A" stroke-width="5"/><rect x="16" y="26" width="68" height="90" rx="6" fill="#18A83A"/><line x1="16" y1="71" x2="84" y2="71" stroke="#fff" stroke-width="2.4" opacity=".85"/><circle cx="50" cy="71" r="15" fill="none" stroke="#fff" stroke-width="2.4" opacity=".85"/></svg>
-      <span class="bio">Bio</span>Futbol
-      <span class="badge-admin">Panel administrativo</span>
-    </div>
-    <div class="top-actions">
-      <span class="user-email" id="userLabel">—</span>
-      <button class="btn btn-ghost btn-sm" onclick="cerrarSesion()"><i class="fa-solid fa-right-from-bracket"></i> Salir</button>
-    </div>
-  </div>
+  <div class="topbar"></div>
 
   <a href="index.html" class="back-link" style="margin-top:22px"><i class="fa-solid fa-arrow-left"></i> Volver al panel</a>
   <div class="section-head" style="margin-top:0">
@@ -351,6 +343,7 @@
   </div>
 </div>
 
+<script src="js/central.js?v=1"></script>
 <script src="https://www.gstatic.com/firebasejs/10.13.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.13.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.13.1/firebase-firestore-compat.js"></script>
@@ -361,7 +354,7 @@
 <script src="js/cloudinary-config.js"></script>
 <script src="js/plans.js?v=2"></script>
 <script src="js/paises.js"></script>
-<script src="js/audit.js"></script>
+<script src="js/audit.js?v=2"></script>
 <script src="js/contract.js"></script>
 <script src="js/recibo.js"></script>
 <script>

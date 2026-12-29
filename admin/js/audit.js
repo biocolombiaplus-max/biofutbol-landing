@@ -28,7 +28,12 @@ function requireSuperAdmin(soloPropietario) {
   return requireAuth().then(function (user) {
     return db.collection("admins").doc(user.uid).get().then(function (doc) {
       if (doc.exists) {
-        if (doc.data().rol === "comercial") {
+        window.ADMIN = doc.data();
+        if (window.ADMIN.activo === false) {
+          mostrarBloqueoAcceso("Tu acceso está cerrado", "La administración de BioFutbol cerró el acceso de esta cuenta. Si crees que es un error, escríbele a quien te la creó.", null);
+          return Promise.reject(new Error("bloqueado"));
+        }
+        if (window.ADMIN.rol === "comercial") {
           if (soloPropietario) {
             window.location.href = "index.html";
             return Promise.reject(new Error("bloqueado"));
@@ -214,7 +219,7 @@ function requireClub() {
 function requireAccesoCliente(clienteId) {
   return requireAuth().then(function (user) {
     return db.collection("admins").doc(user.uid).get().then(function (adminDoc) {
-      if (adminDoc.exists) return { user: user, esSuperAdmin: true };
+      if (adminDoc.exists && adminDoc.data().activo !== false) return { user: user, esSuperAdmin: true };
       return db.collection("clientes").doc(clienteId).get().then(function (clienteDoc) {
         if (clienteDoc.exists && clienteDoc.data().authUid === user.uid) {
           return { user: user, esSuperAdmin: false };

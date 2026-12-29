@@ -6,9 +6,11 @@
 <meta name="color-scheme" content="light">
 <title>CRM de cobros | BioFutbol</title>
 <meta name="robots" content="noindex, nofollow">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Figtree:wght@400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <link rel="stylesheet" href="admin.css?v=20261229">
+<link rel="stylesheet" href="panel.css?v=4">
+<link rel="stylesheet" href="central.css?v=1">
 <style>
 .auto-banner{display:none;align-items:center;gap:10px;background:rgba(24,168,58,.1);border:1px solid rgba(24,168,58,.35);color:var(--green-d);border-radius:12px;padding:12px 18px;margin:18px 0;font-size:.86rem;font-weight:700}
 .pipeline{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:8px}
@@ -35,31 +37,16 @@
 .setup-warn code{background:rgba(11,22,38,.08);padding:2px 6px;border-radius:5px;font-size:.78rem}
 </style>
 </head>
-<body>
+<body data-titulo="Cobros">
 <div class="container">
-  <div class="topbar">
-    <div class="logo">
-      <svg class="logo-icon" viewBox="0 0 100 140"><rect x="4" y="4" width="92" height="132" rx="24" fill="#0B1626" stroke="#18A83A" stroke-width="5"/><rect x="16" y="26" width="68" height="90" rx="6" fill="#18A83A"/><line x1="16" y1="71" x2="84" y2="71" stroke="#fff" stroke-width="2.4" opacity=".85"/><circle cx="50" cy="71" r="15" fill="none" stroke="#fff" stroke-width="2.4" opacity=".85"/></svg>
-      <span class="bio">Bio</span>Futbol
-      <span class="badge-admin">CRM de cobros</span>
-    </div>
-    <div class="top-actions">
-      <a data-propietario href="finanzas.html" class="btn btn-ghost btn-sm"><i class="fa-solid fa-chart-line"></i> Finanzas</a>
-      <a href="index.html" class="btn btn-ghost btn-sm"><i class="fa-solid fa-arrow-left"></i> Clientes</a>
-      <span class="user-email" id="userLabel">—</span>
-      <button class="btn btn-ghost btn-sm" onclick="cerrarSesion()"><i class="fa-solid fa-right-from-bracket"></i> Salir</button>
-    </div>
-  </div>
+  <div class="topbar"></div>
 
   <div class="section-head" style="margin-top:28px">
     <h2>Cobros a clubes</h2>
   </div>
 
   <div id="setupWarn" class="setup-warn" style="display:none">
-    <i class="fa-solid fa-triangle-exclamation"></i>
-    Los recordatorios automáticos por correo todavía no están activos: falta configurar EmailJS en <code>js/firebase-config.js</code>
-    (<code>EMAILJS_PUBLIC_KEY</code>, <code>EMAILJS_SERVICE_ID</code> y <code>EMAILJS_TEMPLATE_ID_COBRO</code>). Mientras tanto,
-    puedes usar el botón de WhatsApp de cada club para escribirles tú mismo.
+    Los recordatorios por correo todavía no están conectados. Usa el botón de WhatsApp de cada club.
   </div>
 
   <div id="autoBanner" class="auto-banner"><i class="fa-solid fa-circle-check"></i> <span id="autoBannerTxt"></span></div>
@@ -87,13 +74,15 @@
   </div>
 </div>
 
+<script src="js/central.js?v=1"></script>
 <script src="https://www.gstatic.com/firebasejs/10.13.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.13.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.13.1/firebase-firestore-compat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script src="js/firebase-config.js"></script>
 <script src="js/plans.js?v=2"></script>
-<script src="js/audit.js"></script>
+<script src="js/audit.js?v=2"></script>
+<script src="js/embudo.js?v=1"></script>
 <script>
 const WHATSAPP_COBRO_NUM = "573505457420";
 let TODOS = [];
@@ -152,6 +141,7 @@ function pintarPipeline(activos) {
   porVencer.sort(function (a, b) { return diasHasta(a.proximoPago) - diasHasta(b.proximoPago); });
 
   document.getElementById("statVencidos").textContent = vencidos.length;
+  ponerAviso("cobros", vencidos.length);
   document.getElementById("statPorVencer").textContent = porVencer.length;
   document.getElementById("statAlDia").textContent = alDia.length;
   document.getElementById("cntVencidos").textContent = vencidos.length;
@@ -181,6 +171,7 @@ function tarjetaCobro(c) {
     '<button type="button" class="btn btn-primary btn-sm" onclick="enviarWhatsappRecordatorio(\'' + c.id + '\')"><i class="fa-brands fa-whatsapp"></i> WhatsApp</button>' +
     '<button type="button" class="btn btn-ghost btn-sm" onclick="enviarCorreoManual(\'' + c.id + '\', this)" ' + (c.repEmail ? '' : 'disabled') + '><i class="fa-regular fa-paper-plane"></i> Correo</button>' +
     '<a href="cliente.html?id=' + c.id + '" class="btn btn-ghost btn-sm" style="flex:1;text-align:center"><i class="fa-solid fa-eye"></i> Ver</a>' +
+    (dias !== null && dias < 0 ? '<button type="button" class="btn btn-ghost btn-sm" style="flex:1 0 100%" onclick="hojaPasarAlEmbudo(TODOS.find(function(x){return x.id===\'' + c.id + '\'}))"><i class="fa-solid fa-filter-circle-dollar"></i> Pasar al embudo de ventas</button>' : "") +
     '</div></div>';
 }
 
