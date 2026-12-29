@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <link rel="stylesheet" href="admin.css?v=20261229">
 <link rel="stylesheet" href="panel.css?v=4">
-<link rel="stylesheet" href="central.css?v=1">
+<link rel="stylesheet" href="central.css?v=2">
 </head>
 <body data-titulo="Embudo de ventas">
 <div class="container">
@@ -29,7 +29,7 @@
   </div>
   <main id="vista" aria-live="off"></main>
 </div>
-<script src="js/central.js?v=1"></script>
+<script src="js/central.js?v=2"></script>
 <script src="https://www.gstatic.com/firebasejs/10.13.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.13.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.13.1/firebase-firestore-compat.js"></script>
@@ -37,7 +37,7 @@
 <script src="js/plans.js?v=2"></script>
 <script src="js/paises.js"></script>
 <script src="js/telefono.js?v=1"></script>
-<script src="js/audit.js?v=2"></script>
+<script src="js/audit.js?v=3"></script>
 <script src="js/embudo.js?v=1"></script>
 <script>
 const $ = function (id) { return document.getElementById(id); }, FV = firebase.firestore.FieldValue, TS = firebase.firestore.Timestamp;
@@ -221,7 +221,8 @@ function venta(p) {
     e.preventDefault(); const b = q(".btn-primary"); b.disabled = true;
     const fecha = new Date(q("#vFec").value + "T12:00:00"), pago = { fecha: TS.fromDate(fecha), valor: Number(q("#vVal").value), moneda: q("#vMon").value };
     const lote = db.batch(), cr = c.id ? db.collection("clientes").doc(c.id) : db.collection("clientes").doc(), marca = cr.collection("publico").doc("marca");
-    const datosPago = { estado: "activo", accesoSuspendido: false, plan: q("#vPlan").value, numSocios: Number(q("#vDep").value), monedaPago: pago.moneda, proximoPago: TS.fromDate(proximo()), pagos: FV.arrayUnion(pago) };
+    const comercial = datosComerciales(c, pago, true);
+    const datosPago = { estado: "activo", accesoSuspendido: false, plan: q("#vPlan").value, numSocios: Number(q("#vDep").value), monedaPago: pago.moneda, proximoPago: TS.fromDate(proximo()), pagos: FV.arrayUnion(pago) }; Object.assign(datosPago, comercial);
     if (c.id) { lote.update(cr, datosPago); lote.set(marca, { accesoSuspendido: false }, { merge: true }); }
     else {
       lote.set(cr, Object.assign({ clubNombre: p.nombreClub, clubPais: p.pais, moneda: monedaDePais(p.pais), repNombre: p.nombre, repTelefono: p.telefono, fechaRegistro: FV.serverTimestamp(), modulosActivos: { equipos: true } }, datosPago));

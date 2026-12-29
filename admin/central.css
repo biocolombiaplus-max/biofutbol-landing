@@ -66,3 +66,5 @@ body.central{background:#F3F6F4;font-size:16px}
 @media(min-width:1000px){.ct-aviso{bottom:26px}}
 .ct-falta{background:#FFF0BF;border-radius:16px;padding:16px 18px;margin-bottom:14px;color:#4A3500}.ct-falta b{display:block}
 @media(prefers-reduced-motion:reduce){.ct-lado,.ct-velo{transition:none}}
+
+.ct-volver{display:flex;align-items:center;gap:9px;margin:0 10px 10px;padding:11px 12px;border-radius:10px;background:#ffffff1a;color:#fff;font-weight:600;text-decoration:none}.ct-volver:hover{background:#ffffff2b}

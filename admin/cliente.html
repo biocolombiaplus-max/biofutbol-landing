@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <link rel="stylesheet" href="admin.css?v=20261229">
 <link rel="stylesheet" href="panel.css?v=4">
-<link rel="stylesheet" href="central.css?v=1">
+<link rel="stylesheet" href="central.css?v=2">
 <style>
 .pago-row{display:flex;align-items:center;gap:10px;background:var(--card2);border:1px solid var(--card-b2);border-radius:10px;padding:10px 12px;margin-bottom:8px}
 .pago-row-info{flex:1;min-width:0}
@@ -343,7 +343,7 @@
   </div>
 </div>
 
-<script src="js/central.js?v=1"></script>
+<script src="js/central.js?v=2"></script>
 <script src="https://www.gstatic.com/firebasejs/10.13.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.13.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.13.1/firebase-firestore-compat.js"></script>
@@ -354,7 +354,7 @@
 <script src="js/cloudinary-config.js"></script>
 <script src="js/plans.js?v=2"></script>
 <script src="js/paises.js"></script>
-<script src="js/audit.js?v=2"></script>
+<script src="js/audit.js?v=3"></script>
 <script src="js/contract.js"></script>
 <script src="js/recibo.js"></script>
 <script>
@@ -1330,12 +1330,12 @@ document.getElementById("btnRegistrarPago").addEventListener("click", function (
     btn.innerHTML = '<span class="spinner"></span> Guardando...';
     const nuevoPago = { fecha: firebase.firestore.Timestamp.fromDate(fechaPago), valor: valor, moneda: moneda };
     if (recibo.url) nuevoPago.reciboUrl = recibo.url;
-    return db.collection("clientes").doc(clienteId).update({
+    return db.collection("clientes").doc(clienteId).update(Object.assign(datosComerciales(clienteActual, nuevoPago), {
       proximoPago: firebase.firestore.Timestamp.fromDate(proximo),
       estado: "activo",
       monedaPago: moneda,
       pagos: firebase.firestore.FieldValue.arrayUnion(nuevoPago)
-    }).then(function () { return recibo; });
+    })).then(function () { return recibo; });
   }).then(function (recibo) {
     registrarAuditoria("Pago registrado", clienteId, clienteActual.clubNombre, formatMoneda(valor, moneda));
     registrandoPago = false;

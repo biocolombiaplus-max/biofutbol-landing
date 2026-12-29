@@ -1,5 +1,6 @@
 // Menú de la central de BioFutbol: barra lateral en computador, barra inferior y
 // menú deslizable en el celular. Reemplaza la .topbar de cada página.
+const BIOFACTURA = "https://bi-ofactura.vercel.app/";
 (function () {
   const G = [
     ["Clubes", [["index", "shield-halved", "Clubes"], ["crm-cobros", "sack-dollar", "Cobros", 0, "cobros"]]],
@@ -16,6 +17,9 @@
   lado.innerHTML = '<a class="ct-marca" href="index.html"><img src="icon-192.png" alt="" width="40" height="40"><span>BioFutbol<small>Central</small></span></a><nav aria-label="Menú">' +
     G.map(function (g) { return "<div" + (g[1].every(function (x) { return x[3]; }) ? " data-propietario" : "") + "><h4>" + g[0] + "</h4>" + g[1].map(lnk).join("") + "</div>"; }).join("") +
     '</nav><div class="ct-pie"><span id="userLabel"></span><button type="button" onclick="cerrarSesion()"><i class="fa-solid fa-right-from-bracket"></i> Cerrar sesión</button></div>';
+  // Entró desde BIOfactura: un camino de vuelta siempre a la vista.
+  let deBio = false; try { deBio = localStorage.getItem("bf_biofactura") === "1"; } catch (e) { /* navegación privada */ }
+  if (deBio) lado.querySelector("nav").insertAdjacentHTML("beforebegin", '<a class="ct-volver" href="' + BIOFACTURA + '"><i class="fa-solid fa-arrow-left"></i> Volver a BIOfactura</a>');
   const velo = document.createElement("div"); velo.className = "ct-velo";
   const abajo = document.createElement("nav"); abajo.className = "ct-abajo"; abajo.setAttribute("aria-label", "Accesos");
   abajo.innerHTML = [["index", "shield-halved", "Clubes"], ["embudo", "filter-circle-dollar", "Ventas", 0, "ventas"], ["crm-cobros", "sack-dollar", "Cobros", 0, "cobros"], ["cotizacion", "file-invoice-dollar", "Cotizar"]].map(lnk).join("") +
@@ -71,5 +75,21 @@ function hojaPasarAlEmbudo(c) {
       d.close(); avisar((c.clubNombre || "El club") + " ya está en el embudo.", "Ver", function () { location.href = "embudo.html?ver=cli_" + c.id; });
     }).catch(function (e) { b.disabled = false; avisar("No se pudo pasar: " + e.message, 0, 0, true); });
   };
+}
+// El propietario elige quién atiende el club. Con eso BIOfactura sabe a quién le cuenta la comisión.
+function hojaQuienAtiende(c) {
+  db.collection("admins").where("rol", "==", "comercial").get().then(function (s) {
+    const g = s.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); }).filter(function (x) { return x.activo !== false || x.id === c.comercial; });
+    if (!g.length) return avisar("Todavía no hay nadie en el equipo comercial.", "Crear", function () { location.href = "equipo.html"; });
+    const op = function (id, t) { return '<label><input type="radio" name="qa" value="' + escH(id) + '"' + ((c.comercial || "") === id ? " checked" : "") + "> " + escH(t) + "</label>"; };
+    const d = hoja("Quién atiende este club", '<p class="ct-txt">Los pagos de <b>' + escH(c.clubNombre) + '</b> desde hoy aparecen en BIOfactura a nombre de esa persona, para su comisión.</p><fieldset class="ct-op"><legend>¿Quién lo atiende?</legend>' + op("", "Nadie del equipo, lo atiendo yo") + g.map(function (x) { return op(x.id, x.nombre || x.correo); }).join("") + '</fieldset><label class="ct-si"><input type="checkbox" id="qaV"' + (c.vendidoPor ? " checked" : "") + '> <span>También consiguió este cliente<small>El primer pago del club le cuenta como venta nueva.</small></span></label><div class="ct-bot"><button type="button" class="btn btn-ghost" data-no>Cancelar</button><button type="button" class="btn btn-primary" data-si>Guardar</button></div>');
+    d.querySelector("[data-no]").onclick = function () { d.close(); };
+    d.querySelector("[data-si]").onclick = function () {
+      const id = d.querySelector("[name=qa]:checked").value, x = g.find(function (y) { return y.id === id; }), no = firebase.firestore.FieldValue.delete();
+      const cambios = { comercial: x ? id : no, comercialNombre: x ? x.nombre || "" : no, vendidoPor: x && d.querySelector("#qaV").checked ? id : no };
+      if (!x) cambios.comercialDesde = no; else if (c.comercial !== id) cambios.comercialDesde = firebase.firestore.Timestamp.now();
+      db.collection("clientes").doc(c.id).update(cambios).then(function () { registrarAuditoria("Club asignado a " + (x ? x.nombre : "nadie"), c.id, c.clubNombre); d.close(); avisar("Guardado."); }).catch(function (e) { avisar("No se pudo guardar: " + e.message, 0, 0, true); });
+    };
+  }).catch(function (e) { avisar("No se pudo cargar el equipo: " + e.message, 0, 0, true); });
 }
 function quienSoy() { return (window.ADMIN && window.ADMIN.nombre) || (auth.currentUser && nombreAdmin(auth.currentUser.email)) || "BioFutbol"; }

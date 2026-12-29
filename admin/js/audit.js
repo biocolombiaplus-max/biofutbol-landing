@@ -375,3 +375,17 @@ function requireAccesoProfesor() {
 function cerrarSesionProfesor() {
   auth.signOut().then(function () { window.location.href = "profesor-login.html"; });
 }
+
+// BIOfactura calcula las comisiones con esto: quién registró el pago, qué
+// vencimiento cubre, quién consiguió el club y quién lo atiende. Completa el
+// pago y devuelve los datos que también se guardan en el club.
+function datosComerciales(c, pago, recupera) {
+  const u = auth.currentUser, a = window.ADMIN || {}, club = {};
+  pago.por = u.uid;
+  if (c.proximoPago) pago.corte = c.proximoPago;
+  if (a.rol !== "comercial") return club;
+  const primero = !(c.pagos || []).length;
+  if (primero && !c.vendidoPor && (!c.comercial || c.comercial === u.uid)) club.vendidoPor = u.uid;
+  if ((primero || recupera) && !c.comercial) { club.comercial = u.uid; club.comercialNombre = a.nombre || ""; club.comercialDesde = pago.fecha; }
+  return club;
+}

@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <link rel="stylesheet" href="admin.css?v=20261229">
 <link rel="stylesheet" href="panel.css?v=4">
-<link rel="stylesheet" href="central.css?v=1">
+<link rel="stylesheet" href="central.css?v=2">
 <style>
 .modal-overlay{display:none;position:fixed;inset:0;background:rgba(4,8,6,.72);backdrop-filter:blur(3px);z-index:9998;align-items:center;justify-content:center;padding:20px}
 .modal-card{background:var(--card);border:1px solid var(--card-b);border-radius:var(--radius);padding:28px;width:100%;max-width:420px;box-shadow:0 24px 60px rgba(11,22,38,.25)}
@@ -63,7 +63,7 @@
   </div>
 </div>
 
-<script src="js/central.js?v=1"></script>
+<script src="js/central.js?v=2"></script>
 <script src="https://www.gstatic.com/firebasejs/10.13.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.13.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.13.1/firebase-firestore-compat.js"></script>
@@ -73,7 +73,7 @@
 <script src="js/cloudinary-config.js"></script>
 <script src="js/plans.js?v=2"></script>
 <script src="js/paises.js"></script>
-<script src="js/audit.js?v=2"></script>
+<script src="js/audit.js?v=3"></script>
 <script src="js/recibo.js"></script>
 <script src="js/embudo.js?v=1"></script>
 <script>
@@ -156,11 +156,12 @@ document.getElementById("tabs").addEventListener("click", function (e) { const b
 document.getElementById("searchInput").addEventListener("input", pintarLista);
 
 const ACC = {
-  cobrar: function (c) { enviarWhatsappRecordatorio(c.id); }, pago: function (c) { abrirModalPago(c.id); }, embudo: hojaPasarAlEmbudo,
+  cobrar: function (c) { enviarWhatsappRecordatorio(c.id); }, pago: function (c) { abrirModalPago(c.id); }, embudo: hojaPasarAlEmbudo, atiende: hojaQuienAtiende,
   suspender: function (c) { suspenderAcceso(c.id); }, reactivar: function (c) { reactivarAcceso(c.id); },
   mas: function (c) {
     const d = hoja(c.clubNombre || "Club", '<div class="ct-menu"><a href="cliente.html?id=' + c.id + '"><i class="fa-solid fa-address-card"></i> Abrir su ficha</a><button type="button" data-a="pago"><i class="fa-solid fa-circle-check"></i> Confirmar un pago</button><button type="button" data-a="cobrar"><i class="fa-brands fa-whatsapp"></i> Recordarle el pago</button>' +
       '<button type="button" data-a="embudo"><i class="fa-solid fa-filter-circle-dollar"></i><span>Pasar al embudo de ventas<small>Pagó y no volvió a pagar: recupéralo con mensajes</small></span></button>' +
+      (window.ADMIN && window.ADMIN.rol !== "comercial" ? '<button type="button" data-a="atiende"><i class="fa-solid fa-user-tie"></i><span>Quién lo atiende<small>' + (c.comercial ? escH(c.comercialNombre || "Asesor comercial") : "Nadie de ventas. Elige a quién le cuenta la comisión") + "</small></span></button>" : "") +
       (c.accesoSuspendido ? '<button type="button" data-a="reactivar"><i class="fa-solid fa-lock-open"></i> Reactivar su acceso</button>' : '<button type="button" class="mal" data-a="suspender"><i class="fa-solid fa-lock"></i> Suspender su acceso</button>') + "</div>");
     d.addEventListener("click", function (e) { const b = e.target.closest("[data-a]"); if (b) { d.close(); ACC[b.dataset.a](c); } });
   }
@@ -336,14 +337,15 @@ document.getElementById("btnConfirmarPago").addEventListener("click", function (
   }).then(function (recibo) {
     const nuevoPago = { fecha: firebase.firestore.Timestamp.fromDate(fechaPago), valor: valor, moneda: moneda };
     if (recibo.url) nuevoPago.reciboUrl = recibo.url;
+    const comercial = datosComerciales(c, nuevoPago);
     const writes = [
-      db.collection("clientes").doc(c.id).update({
+      db.collection("clientes").doc(c.id).update(Object.assign(comercial, {
         proximoPago: firebase.firestore.Timestamp.fromDate(proximo),
         estado: "activo",
         accesoSuspendido: false,
         monedaPago: moneda,
         pagos: firebase.firestore.FieldValue.arrayUnion(nuevoPago)
-      })
+      }))
     ];
     if (estabaSuspendido) writes.push(db.collection("clientes").doc(c.id).collection("publico").doc("marca").set({ accesoSuspendido: false }, { merge: true }));
     return Promise.all(writes).then(function () { return recibo; });
