@@ -22,7 +22,7 @@ const TOUR_PASOS = [
   { tab: "nomina", selector: "#tab-nomina .md-heroe", titulo: "La nómina de tu equipo, sin Excel", texto: "Revisas, apruebas y pagas. Cada persona firma su recibo y el gasto queda sumado solo." },
   { tab: "informe", selector: "#tab-informe .md-heroe", titulo: "Un informe que las familias agradecen", texto: "El entrenador valora con cinco toques y la familia recibe asistencia, partidos y un mensaje." },
   { tab: "alineacion", selector: "#tab-alineacion .md-cancha", titulo: "Arma el equipo y envía la convocatoria", texto: "Toca un puesto, elige al jugador y compártela por WhatsApp. El día del partido anotas en vivo." },
-  { tab: "miclub", selector: "#tab-miclub #mcLogoBox", titulo: "Con tu escudo y tus colores", texto: "Toda la app toma la imagen de tu club, con tu mensualidad y tus datos de pago." },
+  { tab: "miclub", selector: "#tab-miclub #mcLogoBox", accion: function () { abrirConfig("escudo"); }, titulo: "Con tu escudo y tus colores", texto: "Toda la app toma la imagen de tu club, con tu mensualidad y tus datos de pago." },
   { tab: "medida", selector: "#tab-medida .md-menu", titulo: "Y se ajusta a lo que tu club necesita", texto: "Marca las funciones que quieres, cuéntanos cómo trabajas y te armamos la app a la medida." }
 ];
 

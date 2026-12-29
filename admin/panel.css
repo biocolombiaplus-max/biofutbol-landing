@@ -150,3 +150,33 @@ h2,h3,.ht-name,.club-hdr-name,.stat .n,.hero-stat .n,.ch-title,.ch-stat b{font-f
 .md-inf-fam .md-informe h4{font-size:1.45rem}#mdAviso{z-index:10000}
 @media(max-width:760px){.md-heroe .md-controles input[type=month]{width:100%}.md-heroe .md-controles label{min-width:130px}}
 @media(max-width:520px){#miClubCaja .md-item{flex-wrap:wrap}#miClubCaja .md-item>div:first-child{flex:1 1 100%}#miClubCaja .md-item .btn{margin-left:auto}}
+
+/* Cobros: deportistas primero */
+.cobro-aviso{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;padding:16px 20px;border-radius:16px;background:#FFF6D6;margin-bottom:18px}.cobro-aviso p{flex:1 1 280px}
+.cobro-busca{display:flex;gap:10px;margin-bottom:14px}.cobro-busca .search-input{flex:1;min-width:0;min-height:48px;font-size:1rem}#btnCobroFiltros{display:none;flex:none}
+.cobro-filtros{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin-bottom:14px}.cobro-filtros label{font-weight:600;font-size:.9rem;color:var(--gray)}
+.cobro-filtros select{display:block;width:100%;margin-top:4px;min-height:44px;padding:0 10px;border:1px solid var(--card-b2);border-radius:11px;background:#fff;color:var(--tinta);font:500 .97rem var(--f,inherit)}.cobro-filtros select.puesto{border-color:var(--campo);background:var(--menta);font-weight:600}
+.cobro-puestos{display:flex;gap:8px;flex-wrap:wrap}.cobro-puestos:not(:empty){margin-bottom:14px}.cobro-puestos button{border:0;border-radius:9px;min-height:38px;padding:0 12px;background:var(--menta);color:var(--campo);font-weight:600}.cobro-puestos .todo{background:none;text-decoration:underline;color:var(--tinta)}
+.cobro-linea{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--card-b)}#btnColaWhatsapp:disabled{opacity:1;background:var(--card2);color:var(--gray)}
+.cobro-fila{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:16px 0;border-bottom:1px solid var(--card-b)}.cobro-fila>img{width:46px;height:46px;border-radius:12px;object-fit:cover;background:var(--card2)}
+.cobro-quien{line-height:1.35}.cobro-quien a{color:inherit;font-weight:700;text-decoration:none;display:block;font-size:1.05rem}.cobro-quien span{color:var(--gray);font-size:.93rem}.cobro-quien em{font-style:normal;font-weight:600;color:var(--campo)}.cobro-cuanto{text-align:right}.cobro-cuanto b{display:block;font:700 1.1rem var(--t);margin-bottom:4px}
+.cobro-botones{grid-column:2/-1;display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}#btnCobroMas{margin-top:14px}
+.cobro-mas{margin-top:18px;border:1px solid var(--card-b);border-radius:16px;background:#fff}.cobro-mas summary{display:flex;align-items:center;gap:10px;min-height:56px;padding:0 20px;font-weight:700;cursor:pointer;list-style:none}.cobro-mas summary::-webkit-details-marker{display:none}.cobro-mas summary>i:first-child{color:var(--campo)}.cobro-mas .chev{margin-left:auto}.cobro-mas[open] .chev{transform:rotate(180deg)}.cobro-mas-cuerpo{padding:4px 20px 20px}
+
+/* Mi club: configuración por secciones */
+.cfg{display:grid;grid-template-columns:300px minmax(0,1fr);gap:0 28px;align-items:start}.cfg-avance{grid-column:1/-1}.cfg-avance>div{flex:1 1 300px}.cfg-barra{height:8px;border-radius:8px;background:#ffffff33;margin-top:14px;overflow:hidden;max-width:520px}.cfg-barra i{display:block;height:100%;border-radius:8px;background:var(--am)}
+.cfg-nav h3{font:700 .95rem var(--t);color:var(--gray);margin:18px 12px 6px}.cfg-nav h3:first-child{margin-top:0}
+.cfg-nav button{display:flex;align-items:center;gap:14px;width:100%;min-height:60px;padding:9px 12px;border:0;border-radius:13px;background:none;color:var(--tinta);text-align:left}.cfg-nav button>i:first-child{width:22px;text-align:center;color:var(--campo);font-size:1.1rem}.cfg-nav span{flex:1;min-width:0;line-height:1.3}.cfg-nav b,.cfg-nav small{display:block}.cfg-nav small{color:var(--gray);font-size:.9rem;overflow-wrap:anywhere}.cfg-nav .falta{color:#8A5A00;font-weight:600}
+.cfg-nav button>i:last-child{color:#A9B8AF;font-size:.85rem}.cfg-nav button>i.si:last-child{color:var(--campo);font-size:1.05rem}.cfg-nav button:hover{background:var(--card2)}.cfg-volver{display:none}
+.cfg-detalle .card{margin-bottom:18px}
+@media(min-width:861px){.cfg-nav [aria-current=true]{background:var(--menta)}}
+@media(max-width:860px){
+  .cfg{display:block}.cfg-detalle{display:none}.cfg.dentro .cfg-detalle{display:block}.cfg.dentro .cfg-nav,.cfg.dentro .cfg-avance,#tab-miclub:has(.cfg.dentro)>.md-cab{display:none}.cfg-volver{display:inline-flex;margin-bottom:14px}
+  .cfg-nav{background:#fff;border:1px solid var(--card-b);border-radius:18px;padding:16px 6px 8px}
+}
+@media(max-width:760px){
+  #btnCobroFiltros{display:inline-flex}.cobro-filtros{display:none;grid-template-columns:1fr 1fr}.cobro-filtros.abierto{display:grid}.cobro-linea .btn{width:100%}
+  .cobro-fila{grid-template-columns:42px minmax(0,1fr);gap:4px 12px}.cobro-fila>img{width:42px;height:42px;align-self:start}.cobro-cuanto{grid-column:2;display:flex;align-items:center;gap:12px;text-align:left}.cobro-cuanto b{margin:0}.cobro-botones{grid-column:1/-1;flex-wrap:nowrap}.cobro-botones .btn{flex:1 1 auto;padding-inline:10px}.cobro-botones .ficha:not(:only-child),.cobro-botones .correo span{display:none}.cobro-botones .correo{flex:0 0 46px}
+  #pagosResumen{padding:16px 18px}#pagosResumen dl{display:none}#pagosResumen .md-heroe-top{flex-wrap:nowrap;align-items:center}#pagosResumen .btn{flex:none;width:auto;font-size:0;gap:0;padding:0 15px}#pagosResumen .btn i{font-size:1.1rem}#pagosResumen .btn::after{content:"Cuentas";font-size:.97rem;margin-left:8px}
+}
+@media(max-width:760px){#tab-miclub .field-row{gap:0}#tab-miclub .field{margin:0 0 14px}}

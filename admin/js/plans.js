@@ -79,7 +79,8 @@ function formatFecha(ts) {
 
 function diasHasta(ts) {
   if (!ts) return null;
-  const d = ts.toDate ? ts.toDate() : new Date(ts);
+  // "2026-12-29" sola se leería en hora de Londres: en América quedaba un día antes.
+  const d = ts.toDate ? ts.toDate() : new Date(/^\d{4}-\d\d-\d\d$/.test(ts) ? ts + "T12:00:00" : ts);
   const hoy = new Date();
   d.setHours(0, 0, 0, 0);
   hoy.setHours(0, 0, 0, 0);

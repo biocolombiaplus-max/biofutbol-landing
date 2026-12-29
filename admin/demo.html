@@ -468,7 +468,7 @@ body{padding-top:env(safe-area-inset-top)}
 .pay-method-toggle input{width:20px;height:20px;accent-color:var(--green-l);flex-shrink:0}
 .pay-method-toggle span{font-weight:700;font-size:.86rem}
 </style>
-<link rel="stylesheet" href="panel.css?v=3">
+<link rel="stylesheet" href="panel.css?v=4">
 </head>
 <body>
 <div class="demo-banner">
@@ -513,7 +513,7 @@ body{padding-top:env(safe-area-inset-top)}
       <button class="tab-group-btn" data-group="entrenamientos"><i class="fa-solid fa-stopwatch"></i> Entrenamientos</button>
       <button class="tab-group-btn" data-group="partidos"><i class="fa-solid fa-futbol"></i> Partidos</button>
       <button class="tab-group-btn" data-group="comunicacion"><i class="fa-solid fa-bullhorn"></i> Comunicación</button>
-      <button class="tab-group-btn" data-group="administracion"><i class="fa-solid fa-gear"></i> Administración</button>
+      <button class="tab-group-btn" data-group="administracion"><i class="fa-solid fa-gear"></i> Mi club</button>
     </div>
 
     <!-- Navegación móvil tipo app: barra fija abajo, visible solo en celular
@@ -533,7 +533,7 @@ body{padding-top:env(safe-area-inset-top)}
       <button class="tab-group-btn" data-group="medida"><i class="fa-solid fa-wand-magic-sparkles"></i> A tu medida</button>
       <button class="tab-group-btn" data-group="entrenamientos"><i class="fa-solid fa-stopwatch"></i> Entrenamientos</button>
       <button class="tab-group-btn" data-group="comunicacion"><i class="fa-solid fa-bullhorn"></i> Comunicación</button>
-      <button class="tab-group-btn" data-group="administracion"><i class="fa-solid fa-gear"></i> Administración</button>
+      <button class="tab-group-btn" data-group="administracion"><i class="fa-solid fa-gear"></i> Mi club</button>
     </div>
 
     <div class="tabs-wrap">
@@ -560,9 +560,8 @@ body{padding-top:env(safe-area-inset-top)}
         <button class="tab-btn" data-tab="goleadores" data-group="partidos"><i class="fa-solid fa-futbol"></i> Goleadores</button>
         <button class="tab-btn" data-tab="llave" data-group="partidos"><i class="fa-solid fa-sitemap"></i> Llave</button>
         <button class="tab-btn" data-tab="torneos" data-group="partidos"><i class="fa-solid fa-medal"></i> Torneos</button>
+        <button class="tab-btn" data-tab="miclub" data-group="administracion"><i class="fa-solid fa-gear"></i> Configuración</button>
         <button class="tab-btn" data-tab="informes" data-group="administracion"><i class="fa-solid fa-file-lines"></i> Informes</button>
-        <button class="tab-btn" data-tab="miclub" data-group="administracion"><i class="fa-solid fa-gear"></i> Mi club</button>
-        <button class="tab-btn" data-tab="configuracion" data-group="administracion"><i class="fa-solid fa-sliders"></i> Configuración</button>
       </div>
     </div>
 
@@ -723,7 +722,7 @@ body{padding-top:env(safe-area-inset-top)}
         <button type="button" class="quick-tile qt-6" data-goto="miclub">
           <div class="qt-ico"><i class="fa-solid fa-gear"></i></div>
           <div class="qt-title">Mi club</div>
-          <div class="qt-sub">Datos y colores</div>
+          <div class="qt-sub">Datos, cuentas y colores</div>
         </button>
       </div>
     </div>
@@ -853,91 +852,10 @@ body{padding-top:env(safe-area-inset-top)}
       </div>
     </div>
 
-    <div class="tab-panel" id="tab-cobros">
-      <div class="card">
-        <h3><i class="fa-solid fa-chart-pie"></i> Resumen de cartera</h3>
-        <p style="font-size:.8rem;color:var(--gray);margin-bottom:6px">De un vistazo, cómo va la cartera del club este mes.</p>
-        <div class="stat-grid" id="pagosResumen" style="margin:16px 0 0"></div>
-      </div>
-
-      <div class="card" style="margin-top:18px">
-        <h3><i class="fa-solid fa-money-bill-wave"></i> Cobro a socios</h3>
-        <p style="font-size:.8rem;color:var(--gray);margin-bottom:14px">A dónde le paga cada socio. Se usa en los recordatorios de pago y en el portal del deportista.</p>
-        <div class="field"><label id="mcMensualidadLabel">Mensualidad por socio (COP)</label><input type="number" id="mcMensualidad" min="0" step="1000"></div>
-
-        <div class="pay-method">
-          <div class="pay-method-head pm-nequi"><i class="fa-solid fa-mobile-screen-button"></i> Billetera digital</div>
-          <div class="field-row">
-            <div class="field"><label>Cuál (Nequi, Yape, Mercado Pago...)</label><input type="text" id="mcNequiApp" placeholder="Ej: Nequi"></div>
-            <div class="field"><label>Número o usuario</label><input type="text" id="mcNequiNumero" placeholder="300 123 4567"></div>
-          </div>
-          <div class="field"><label>A nombre de</label><input type="text" id="mcNequiTitular"></div>
-        </div>
-
-        <div class="pay-method">
-          <div class="pay-method-head pm-banco"><i class="fa-solid fa-building-columns"></i> Cuenta bancaria</div>
-          <div class="field-row">
-            <div class="field"><label>Banco</label><input type="text" id="mcBancoNombre" list="listaBancos" placeholder="Ej: Bancolombia"></div>
-            <div class="field"><label>Tipo de cuenta</label>
-              <select id="mcBancoTipo">
-                <option value="">Selecciona...</option>
-                <option value="Ahorros">Ahorros</option>
-                <option value="Corriente">Corriente</option>
-              </select>
-            </div>
-          </div>
-          <div class="field-row">
-            <div class="field"><label>Número de cuenta</label><input type="text" id="mcBancoNumero" placeholder="Ej: 123-456789-00"></div>
-            <div class="field"><label>A nombre de</label><input type="text" id="mcBancoTitular"></div>
-          </div>
-          <div class="field"><label id="mcBancoDocumentoLabel">Cédula o NIT del titular (opcional)</label><input type="text" id="mcBancoDocumento" placeholder="Ej: 900.123.456-7"></div>
-          <datalist id="listaBancos"></datalist>
-        </div>
-
-        <div class="pay-method">
-          <div class="pay-method-head pm-efectivo"><i class="fa-solid fa-money-bill-1-wave"></i> Efectivo</div>
-          <label class="pay-method-toggle">
-            <input type="checkbox" id="mcEfectivo">
-            <span>Aceptamos pago en efectivo</span>
-          </label>
-          <div class="field" style="margin-top:12px"><label>Instrucciones (opcional)</label><input type="text" id="mcEfectivoNota" placeholder="Ej: Con el profesor, en la cancha"></div>
-        </div>
-
-        <div class="pay-method">
-          <div class="pay-method-head pm-link"><i class="fa-solid fa-link"></i> Link de pago</div>
-          <div class="field"><label id="mcWompiLabel">Wompi, PSE, tarjeta u otro</label><input type="url" id="mcWompiLink" placeholder="https://checkout.wompi.co/l/..."></div>
-        </div>
-
-        <button type="button" class="btn btn-primary btn-sm" id="btnGuardarCobro"><i class="fa-solid fa-floppy-disk"></i> Guardar cobro</button>
-      </div>
-
-      <div class="card" style="margin-top:18px">
-        <h3><i class="fa-solid fa-robot"></i> Recordatorios automáticos por correo</h3>
-        <p style="font-size:.8rem;color:var(--gray);margin-bottom:14px">Actívalos y olvídate de escribirle a cada papá — cada vez que abras el panel, se envía solo a quien le toque ese día, con el valor y a dónde pagar. No tienes que hacer nada manual.</p>
-        <label class="pay-method-toggle" style="margin-bottom:14px">
-          <input type="checkbox" id="recAutoActivo">
-          <span>Activar recordatorios automáticos por correo</span>
-        </label>
-        <div class="field-row">
-          <div class="field"><label>Empezar (días antes del vencimiento)</label><input type="number" id="recAutoDiasAntes" min="0" max="30" placeholder="Ej: 3"></div>
-          <div class="field"><label>Dejar de enviar (días después)</label><input type="number" id="recAutoDiasDespues" min="0" max="60" placeholder="Ej: 5"></div>
-        </div>
-        <small style="color:var(--gray-d);font-size:.72rem;display:block;margin-bottom:14px" id="recAutoResumen"></small>
-        <button type="button" class="btn btn-primary btn-sm" id="btnGuardarRecAuto"><i class="fa-solid fa-floppy-disk"></i> Guardar configuración</button>
-        <div id="recAutoSetupWarn" style="display:none;margin-top:12px;font-size:.76rem;color:var(--gold-text);background:rgba(255,201,51,.1);border:1px solid rgba(255,201,51,.3);border-radius:10px;padding:10px 12px">
-          <i class="fa-solid fa-triangle-exclamation"></i> Falta que BioFutbol configure el correo (EmailJS) para que los recordatorios automáticos empiecen a salir.
-        </div>
-      </div>
-
-      <div class="card" style="margin-top:18px">
-        <h3><i class="fa-brands fa-whatsapp"></i> CRM de cobro</h3>
-        <p style="font-size:.8rem;color:var(--gray);margin-bottom:14px">A quién le debes recordar el pago y a quién enviarle el soporte de lo que ya pagó — todo por WhatsApp primero, correo como respaldo.</p>
-        <div class="crm-toolbar">
-          <input type="text" class="search-input" id="pagosBuscar" placeholder="Buscar socio por nombre...">
-          <button class="btn btn-primary btn-sm" id="btnColaWhatsapp"><i class="fa-brands fa-whatsapp"></i> Enviar recordatorios pendientes</button>
-          <button class="btn btn-ghost btn-sm" id="btnRecordarMasivoCorreo"><i class="fa-solid fa-envelope"></i> Recordar por correo a todos los pendientes</button>
-        </div>
-        <div id="colaWhatsapp" class="card" style="display:none;margin-bottom:14px;border:1px solid rgba(24,168,58,.35);background:rgba(24,168,58,.08)">
+    <div class="tab-panel md" id="tab-cobros">
+      <div class="md-heroe col" id="pagosResumen"></div>
+      <div class="cobro-aviso" id="cobroAviso" hidden><p><b>Falta decir a dónde te pagan.</b> Pon la mensualidad y tus cuentas una sola vez. Salen solas en cada recordatorio.</p><button type="button" class="btn btn-primary btn-sm" data-cfgir="cobros">Ponerlas ahora</button></div>
+        <div id="colaWhatsapp" class="card" style="display:none;margin-bottom:18px;border:2px solid var(--campo)">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
             <b style="font-size:.82rem" id="colaWhatsappTitulo">Recordatorio 1 de 1</b>
             <button type="button" class="btn btn-ghost btn-sm" id="btnColaWhatsappCerrar" style="padding:4px 10px"><i class="fa-solid fa-xmark"></i></button>
@@ -948,18 +866,24 @@ body{padding-top:env(safe-area-inset-top)}
             <button type="button" class="btn btn-ghost btn-sm" id="btnColaWhatsappSaltar">Saltar</button>
           </div>
         </div>
-        <div class="tpl-pills">
-          <button type="button" class="tpl-pill on" data-pagofiltro="todos">Todos</button>
-          <button type="button" class="tpl-pill" data-pagofiltro="vencidos">Vencidos</button>
-          <button type="button" class="tpl-pill" data-pagofiltro="porvencer">Por vencer</button>
-          <button type="button" class="tpl-pill" data-pagofiltro="aldia">Al día</button>
-          <button type="button" class="tpl-pill" data-pagofiltro="becados">Becados</button>
+      <div class="card cobro-caja">
+        <div class="cobro-busca">
+          <input type="search" class="search-input" id="pagosBuscar" placeholder="Buscar deportista" aria-label="Buscar deportista">
+          <button type="button" class="btn btn-ghost" id="btnCobroFiltros" aria-expanded="false" aria-controls="cobroFiltros"></button>
+        </div>
+        <div class="cobro-filtros" id="cobroFiltros"></div>
+        <div class="cobro-puestos" id="cobroPuestos"></div>
+        <div class="md-seg" id="cobroEstados" role="group" aria-label="Estado de pago"></div>
+        <div class="cobro-linea">
+          <p id="cobroCuenta" aria-live="polite"></p>
+          <button type="button" class="btn btn-primary" id="btnColaWhatsapp"></button>
         </div>
         <div id="listaPagos"><p class="empty">Cargando...</p></div>
       </div>
 
-      <div class="card" style="margin-top:18px">
-        <h3><i class="fa-solid fa-sack-dollar"></i> Reporte de cartera</h3>
+      <details class="cobro-mas">
+        <summary><i class="fa-solid fa-file-pdf"></i> Reporte de cartera y envío por correo <i class="fa-solid fa-chevron-down chev"></i></summary>
+        <div class="cobro-mas-cuerpo">
         <p style="font-size:.8rem;color:var(--gray);margin-bottom:16px">PDF con quién debe, cuánto y hace cuánto está vencido, más un resumen para saber cómo va la cartera del club de un vistazo.</p>
         <div class="field-row">
           <div class="field"><label>Estado</label>
@@ -973,7 +897,9 @@ body{padding-top:env(safe-area-inset-top)}
         </div>
         <div class="field"><label>Vence hasta (opcional)</label><input type="date" id="repCarHasta"></div>
         <button type="button" class="btn btn-primary btn-block btn-sm" id="btnReporteCartera"><i class="fa-solid fa-file-pdf"></i> Generar PDF de cartera</button>
-      </div>
+          <button type="button" class="btn btn-ghost btn-block btn-sm" id="btnRecordarMasivoCorreo" style="margin-top:10px"><i class="fa-solid fa-envelope"></i> Recordar por correo a todos los pendientes</button>
+        </div>
+      </details>
     </div>
 
     <div class="tab-panel" id="tab-finanzas">
@@ -1245,8 +1171,8 @@ body{padding-top:env(safe-area-inset-top)}
 
       <div class="card" style="margin-top:18px" id="entSedesHorariosAviso">
         <h3><i class="fa-solid fa-map-location-dot"></i> Sedes y horario semanal</h3>
-        <p style="font-size:.8rem;color:var(--gray);margin-bottom:14px">Se configuran una sola vez desde <b>Configuración</b> — ahí agregas las sedes donde entrenan y el horario semanal fijo.</p>
-        <button type="button" class="btn btn-ghost btn-sm" onclick="document.querySelector('.tab-btn[data-tab=&quot;configuracion&quot;]').click()"><i class="fa-solid fa-sliders"></i> Ir a Configuración</button>
+        <p style="font-size:.8rem;color:var(--gray);margin-bottom:14px">Se configuran una sola vez en <b>Mi club</b> — ahí agregas las sedes donde entrenan y el horario semanal fijo.</p>
+        <button type="button" class="btn btn-ghost btn-sm" data-cfgir="sedes"><i class="fa-solid fa-sliders"></i> Ir a Mi club</button>
       </div>
 
       <div class="card" style="margin-top:18px" id="festivosCard">
@@ -1313,8 +1239,8 @@ body{padding-top:env(safe-area-inset-top)}
     <div class="tab-panel" id="tab-fixture">
       <div class="card" id="uniFormAviso">
         <h3><i class="fa-solid fa-shirt"></i> Uniformes del club</h3>
-        <p style="font-size:.8rem;color:var(--gray);margin-bottom:14px">Se configuran una sola vez desde <b>Configuración</b> — ahí puedes agregar el titular, el alterno, el de portero y todos los que necesites.</p>
-        <button type="button" class="btn btn-ghost btn-sm" onclick="document.querySelector('.tab-btn[data-tab=&quot;configuracion&quot;]').click()"><i class="fa-solid fa-sliders"></i> Ir a Configuración</button>
+        <p style="font-size:.8rem;color:var(--gray);margin-bottom:14px">Se configuran una sola vez en <b>Mi club</b> — ahí puedes agregar el titular, el alterno, el de portero y todos los que necesites.</p>
+        <button type="button" class="btn btn-ghost btn-sm" data-cfgir="uniformes"><i class="fa-solid fa-sliders"></i> Ir a Mi club</button>
       </div>
 
       <div class="card" style="margin-top:18px">
@@ -1530,7 +1456,14 @@ body{padding-top:env(safe-area-inset-top)}
       </div>
     </div>
 
-    <div class="tab-panel" id="tab-miclub">
+    <div class="tab-panel md" id="tab-miclub">
+      <header class="md-cab"><h2>Mi club</h2><p>Todo lo fijo de tu club se pone aquí, una sola vez.</p></header>
+      <div class="cfg" id="cfgCaja">
+        <div class="md-heroe cfg-avance" id="cfgAvance"></div>
+        <nav class="cfg-nav" id="cfgNav" aria-label="Configuración del club"></nav>
+        <div class="cfg-detalle" id="cfgDetalle">
+          <button type="button" class="btn btn-ghost btn-sm cfg-volver" data-cfg=""><i class="fa-solid fa-chevron-left"></i> Mi club</button>
+          <section data-cfgsec="datos">
       <div class="card">
         <h3><i class="fa-solid fa-shield-halved"></i> Datos del club</h3>
         <div class="field"><label>Nombre del club o escuela</label><input type="text" id="mcNombre"></div>
@@ -1541,19 +1474,9 @@ body{padding-top:env(safe-area-inset-top)}
         <div class="field"><label>Dirección</label><input type="text" id="mcDireccion"></div>
         <button type="button" class="btn btn-primary btn-sm" id="btnGuardarDatosClub"><i class="fa-solid fa-floppy-disk"></i> Guardar datos</button>
       </div>
-
-      <div class="card" style="margin-top:18px">
-        <h3><i class="fa-solid fa-key"></i> Seguridad de la cuenta</h3>
-        <p style="font-size:.8rem;color:var(--gray);margin-bottom:16px">Cambia la clave con la que entras a este panel administrativo. Por seguridad, primero te pedimos tu clave actual.</p>
-        <div class="field"><label>Clave actual</label><input type="password" id="segClaveActual" autocomplete="current-password" placeholder="••••••••"></div>
-        <div class="field-row">
-          <div class="field"><label>Clave nueva (mínimo 6 caracteres)</label><input type="password" id="segClaveNueva" autocomplete="new-password" minlength="6" placeholder="••••••••"></div>
-          <div class="field"><label>Repite la clave nueva</label><input type="password" id="segClaveNuevaConfirmar" autocomplete="new-password" minlength="6" placeholder="••••••••"></div>
-        </div>
-        <button type="button" class="btn btn-primary btn-sm" id="btnCambiarClave"><i class="fa-solid fa-key"></i> Cambiar clave</button>
-      </div>
-
-      <div class="card" style="margin-top:18px">
+          </section>
+          <section data-cfgsec="escudo" hidden>
+      <div class="card">
         <h3><i class="fa-solid fa-image"></i> Escudo, imagen y colores</h3>
         <p style="font-size:.8rem;color:var(--gray);margin-bottom:14px">Se usan en el carnet digital, el fixture, las imágenes para redes y el panel del club.</p>
         <div class="field-row">
@@ -1584,9 +1507,132 @@ body{padding-top:env(safe-area-inset-top)}
         <div class="field"><label>Color terciario (opcional)</label><input type="color" id="mcColorTerciario" style="height:44px;padding:4px;cursor:pointer;max-width:200px"></div>
         <div id="mcColorStatus" style="font-size:.76rem;color:var(--green-l);display:none;margin-top:4px"><i class="fa-solid fa-check"></i> Colores guardados</div>
       </div>
-    </div>
+          </section>
+          <section data-cfgsec="uniformes" hidden>
+      <div class="card">
+        <h3>Tus uniformes</h3>
+        <div id="listaUniformes"></div>
+      </div>
+      <div class="card">
+        <h3><i class="fa-solid fa-shirt"></i> <span id="uniFormTitulo">Agregar uniforme</span></h3>
+        <p style="font-size:.8rem;color:var(--gray);margin-bottom:16px">Crea los uniformes del club (titular, alterno, portero...) para elegir rápido cuál usar en cada partido. Puedes agregar los que necesites.</p>
+        <div class="field"><label>Nombre</label><input type="text" id="uniNombre" placeholder="Ej: Titular verde"></div>
+        <div class="field-row">
+          <div class="field"><label>Color de camiseta</label><input type="color" id="uniColorCamiseta" value="#18A83A" style="height:46px;padding:4px"></div>
+          <div class="field"><label>Color de pantaloneta</label><input type="color" id="uniColorPantaloneta" value="#0B1626" style="height:46px;padding:4px"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label>Color de medias</label><input type="color" id="uniColorMedias" value="#0B1626" style="height:46px;padding:4px"></div>
+          <div class="field"><label>Otros colores (opcional)</label><input type="text" id="uniColorOtros" placeholder="Ej: detalles dorados en el cuello"></div>
+        </div>
+        <div class="field">
+          <label>Foto (opcional)</label>
+          <div class="upload-box" id="uniFotoBox" style="height:100px" onclick="document.getElementById('uniFotoInput').click()">
+            <img id="uniFotoPreview" class="upload-preview" style="display:none;object-fit:contain">
+            <div class="upload-empty" id="uniFotoEmpty"><i class="fa-solid fa-shirt"></i><span>Subir foto</span></div>
+          </div>
+          <input type="file" id="uniFotoInput" accept="image/*" style="display:none">
+        </div>
+        <div style="display:flex;gap:8px">
+          <button type="button" class="btn btn-primary btn-sm" id="btnGuardarUniforme"><i class="fa-solid fa-plus"></i> Guardar uniforme</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnCancelarEdicionUni" style="display:none">Cancelar edición</button>
+        </div>
+      </div>
+          </section>
+          <section data-cfgsec="cobros" hidden>
+      <div class="card">
+        <h3><i class="fa-solid fa-money-bill-wave"></i> Mensualidad y cuentas</h3>
+        <p style="font-size:.8rem;color:var(--gray);margin-bottom:14px">A dónde le paga cada socio. Se usa en los recordatorios de pago y en el portal del deportista.</p>
+        <div class="field"><label id="mcMensualidadLabel">Mensualidad por socio (COP)</label><input type="number" id="mcMensualidad" min="0" step="1000"></div>
 
-    <div class="tab-panel" id="tab-configuracion">
+        <div class="pay-method">
+          <div class="pay-method-head pm-nequi"><i class="fa-solid fa-mobile-screen-button"></i> Billetera digital</div>
+          <div class="field-row">
+            <div class="field"><label>Cuál (Nequi, Yape, Mercado Pago...)</label><input type="text" id="mcNequiApp" placeholder="Ej: Nequi"></div>
+            <div class="field"><label>Número o usuario</label><input type="text" id="mcNequiNumero" placeholder="300 123 4567"></div>
+          </div>
+          <div class="field"><label>A nombre de</label><input type="text" id="mcNequiTitular"></div>
+        </div>
+
+        <div class="pay-method">
+          <div class="pay-method-head pm-banco"><i class="fa-solid fa-building-columns"></i> Cuenta bancaria</div>
+          <div class="field-row">
+            <div class="field"><label>Banco</label><input type="text" id="mcBancoNombre" list="listaBancos" placeholder="Ej: Bancolombia"></div>
+            <div class="field"><label>Tipo de cuenta</label>
+              <select id="mcBancoTipo">
+                <option value="">Selecciona...</option>
+                <option value="Ahorros">Ahorros</option>
+                <option value="Corriente">Corriente</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label>Número de cuenta</label><input type="text" id="mcBancoNumero" placeholder="Ej: 123-456789-00"></div>
+            <div class="field"><label>A nombre de</label><input type="text" id="mcBancoTitular"></div>
+          </div>
+          <div class="field"><label id="mcBancoDocumentoLabel">Cédula o NIT del titular (opcional)</label><input type="text" id="mcBancoDocumento" placeholder="Ej: 900.123.456-7"></div>
+          <datalist id="listaBancos"></datalist>
+        </div>
+
+        <div class="pay-method">
+          <div class="pay-method-head pm-efectivo"><i class="fa-solid fa-money-bill-1-wave"></i> Efectivo</div>
+          <label class="pay-method-toggle">
+            <input type="checkbox" id="mcEfectivo">
+            <span>Aceptamos pago en efectivo</span>
+          </label>
+          <div class="field" style="margin-top:12px"><label>Instrucciones (opcional)</label><input type="text" id="mcEfectivoNota" placeholder="Ej: Con el profesor, en la cancha"></div>
+        </div>
+
+        <div class="pay-method">
+          <div class="pay-method-head pm-link"><i class="fa-solid fa-link"></i> Link de pago</div>
+          <div class="field"><label id="mcWompiLabel">Wompi, PSE, tarjeta u otro</label><input type="url" id="mcWompiLink" placeholder="https://checkout.wompi.co/l/..."></div>
+        </div>
+
+        <button type="button" class="btn btn-primary btn-sm" id="btnGuardarCobro"><i class="fa-solid fa-floppy-disk"></i> Guardar cobro</button>
+      </div>
+          </section>
+          <section data-cfgsec="recordatorios" hidden>
+      <div class="card">
+        <h3><i class="fa-solid fa-robot"></i> Recordatorios automáticos por correo</h3>
+        <p style="font-size:.8rem;color:var(--gray);margin-bottom:14px">Actívalos y olvídate de escribirle a cada papá — cada vez que abras el panel, se envía solo a quien le toque ese día, con el valor y a dónde pagar. No tienes que hacer nada manual.</p>
+        <label class="pay-method-toggle" style="margin-bottom:14px">
+          <input type="checkbox" id="recAutoActivo">
+          <span>Activar recordatorios automáticos por correo</span>
+        </label>
+        <div class="field-row">
+          <div class="field"><label>Empezar (días antes del vencimiento)</label><input type="number" id="recAutoDiasAntes" min="0" max="30" placeholder="Ej: 3"></div>
+          <div class="field"><label>Dejar de enviar (días después)</label><input type="number" id="recAutoDiasDespues" min="0" max="60" placeholder="Ej: 5"></div>
+        </div>
+        <small style="color:var(--gray-d);font-size:.72rem;display:block;margin-bottom:14px" id="recAutoResumen"></small>
+        <button type="button" class="btn btn-primary btn-sm" id="btnGuardarRecAuto"><i class="fa-solid fa-floppy-disk"></i> Guardar configuración</button>
+        <div id="recAutoSetupWarn" style="display:none;margin-top:12px;font-size:.76rem;color:var(--gold-text);background:rgba(255,201,51,.1);border:1px solid rgba(255,201,51,.3);border-radius:10px;padding:10px 12px">
+          <i class="fa-solid fa-triangle-exclamation"></i> Falta que BioFutbol configure el correo (EmailJS) para que los recordatorios automáticos empiecen a salir.
+        </div>
+      </div>
+          </section>
+          <section data-cfgsec="categorias" hidden>
+      <div class="card">
+        <h3><i class="fa-solid fa-list-check"></i> Categorías estándar</h3>
+        <p style="font-size:.8rem;color:var(--gray);margin-bottom:14px">Las 16 categorías de Sub-6 a Mayores vienen listas de una vez, pero puedes renombrar o quitar las que tu club no use — se actualiza al instante en todos los formularios y filtros.</p>
+        <div class="goles-list" id="mcCategoriasEstandar" style="justify-content:flex-start"></div>
+        <button type="button" class="btn btn-ghost btn-sm" id="btnRestaurarCategorias" style="margin-top:14px"><i class="fa-solid fa-rotate-left"></i> Restaurar las 16 categorías estándar</button>
+      </div>
+      <div class="card">
+        <h3><i class="fa-solid fa-layer-group"></i> Categorías personalizadas</h3>
+        <p style="font-size:.8rem;color:var(--gray);margin-bottom:14px">Súmale a las categorías estándar (Sub-6 a Mayores) las propias de tu escuela — por ejemplo Iniciación, Cebollitas o Baby. Quedan disponibles al instante en todos los formularios y filtros del club, incluyendo el registro de socios y profesores.</p>
+        <div class="field-row" style="align-items:flex-end">
+          <div class="field" style="margin-bottom:0"><label>Nueva categoría</label><input type="text" id="mcNuevaCategoria" placeholder="Ej: Cebollitas" maxlength="30"></div>
+          <button type="button" class="btn btn-primary btn-sm" id="btnAgregarCategoria" style="height:44px"><i class="fa-solid fa-plus"></i> Agregar</button>
+        </div>
+        <div class="goles-list" id="mcCategoriasPersonalizadas" style="justify-content:flex-start;margin-top:14px"></div>
+        <small style="color:var(--gray-d);font-size:.72rem;display:block;margin-top:6px" id="mcCategoriasVacio">Aún no has agregado categorías propias.</small>
+      </div>
+          </section>
+          <section data-cfgsec="sedes" hidden>
+      <div class="card">
+        <h3>Tus sedes</h3>
+        <div id="listaSedes"></div>
+      </div>
       <div class="card">
         <h3><i class="fa-solid fa-map-location-dot"></i> <span id="sedeFormTitulo">Agregar sede / lugar de entrenamiento</span></h3>
         <p style="font-size:.8rem;color:var(--gray);margin-bottom:16px">Si entrenan en más de un sitio, agrégalos aquí para poder elegirlos al crear un horario. Se configura una sola vez.</p>
@@ -1598,10 +1644,14 @@ body{padding-top:env(safe-area-inset-top)}
           <button type="button" class="btn btn-primary btn-sm" id="btnGuardarSede"><i class="fa-solid fa-plus"></i> Guardar sede</button>
           <button type="button" class="btn btn-ghost btn-sm" id="btnCancelarEdicionSede" style="display:none">Cancelar edición</button>
         </div>
-        <div id="listaSedes" style="margin-top:16px"></div>
       </div>
-
-      <div class="card" style="margin-top:18px">
+          </section>
+          <section data-cfgsec="horarios" hidden>
+      <div class="card">
+        <h3><i class="fa-solid fa-calendar-days"></i> Horario semanal</h3>
+        <div id="listaHorarios"><p class="empty">Todavía no has programado horarios de entrenamiento.</p></div>
+      </div>
+      <div class="card">
         <h3><i class="fa-solid fa-calendar-week"></i> <span id="horarioFormTitulo">Agregar horario de entrenamiento</span></h3>
         <p style="font-size:.8rem;color:var(--gray);margin-bottom:16px">Se muestra a los padres y deportistas en su panel y en el de inicio del club. Se configura una sola vez; los ajustes del día a día (cancelar un entrenamiento puntual, agregar uno extra) se hacen desde Entrenamientos.</p>
         <div class="field-row">
@@ -1626,55 +1676,20 @@ body{padding-top:env(safe-area-inset-top)}
           <button type="button" class="btn btn-ghost btn-sm" id="btnCancelarEdicionHorario" style="display:none">Cancelar edición</button>
         </div>
       </div>
-
-      <div class="card" style="margin-top:18px">
-        <h3><i class="fa-solid fa-calendar-days"></i> Horario semanal</h3>
-        <div id="listaHorarios"><p class="empty">Todavía no has programado horarios de entrenamiento.</p></div>
-      </div>
-
-      <div class="card" style="margin-top:18px">
-        <h3><i class="fa-solid fa-shirt"></i> <span id="uniFormTitulo">Agregar uniforme</span></h3>
-        <p style="font-size:.8rem;color:var(--gray);margin-bottom:16px">Crea los uniformes del club (titular, alterno, portero...) para elegir rápido cuál usar en cada partido. Puedes agregar los que necesites.</p>
-        <div class="field"><label>Nombre</label><input type="text" id="uniNombre" placeholder="Ej: Titular verde"></div>
+          </section>
+          <section data-cfgsec="clave" hidden>
+      <div class="card">
+        <h3><i class="fa-solid fa-key"></i> Seguridad de la cuenta</h3>
+        <p style="font-size:.8rem;color:var(--gray);margin-bottom:16px">Cambia la clave con la que entras a este panel administrativo. Por seguridad, primero te pedimos tu clave actual.</p>
+        <div class="field"><label>Clave actual</label><input type="password" id="segClaveActual" autocomplete="current-password" placeholder="••••••••"></div>
         <div class="field-row">
-          <div class="field"><label>Color de camiseta</label><input type="color" id="uniColorCamiseta" value="#18A83A" style="height:46px;padding:4px"></div>
-          <div class="field"><label>Color de pantaloneta</label><input type="color" id="uniColorPantaloneta" value="#0B1626" style="height:46px;padding:4px"></div>
+          <div class="field"><label>Clave nueva (mínimo 6 caracteres)</label><input type="password" id="segClaveNueva" autocomplete="new-password" minlength="6" placeholder="••••••••"></div>
+          <div class="field"><label>Repite la clave nueva</label><input type="password" id="segClaveNuevaConfirmar" autocomplete="new-password" minlength="6" placeholder="••••••••"></div>
         </div>
-        <div class="field-row">
-          <div class="field"><label>Color de medias</label><input type="color" id="uniColorMedias" value="#0B1626" style="height:46px;padding:4px"></div>
-          <div class="field"><label>Otros colores (opcional)</label><input type="text" id="uniColorOtros" placeholder="Ej: detalles dorados en el cuello"></div>
-        </div>
-        <div class="field">
-          <label>Foto (opcional)</label>
-          <div class="upload-box" id="uniFotoBox" style="height:100px" onclick="document.getElementById('uniFotoInput').click()">
-            <img id="uniFotoPreview" class="upload-preview" style="display:none;object-fit:contain">
-            <div class="upload-empty" id="uniFotoEmpty"><i class="fa-solid fa-shirt"></i><span>Subir foto</span></div>
-          </div>
-          <input type="file" id="uniFotoInput" accept="image/*" style="display:none">
-        </div>
-        <div style="display:flex;gap:8px">
-          <button type="button" class="btn btn-primary btn-sm" id="btnGuardarUniforme"><i class="fa-solid fa-plus"></i> Guardar uniforme</button>
-          <button type="button" class="btn btn-ghost btn-sm" id="btnCancelarEdicionUni" style="display:none">Cancelar edición</button>
-        </div>
-        <div id="listaUniformes" style="margin-top:16px"></div>
+        <button type="button" class="btn btn-primary btn-sm" id="btnCambiarClave"><i class="fa-solid fa-key"></i> Cambiar clave</button>
       </div>
-
-      <div class="card" style="margin-top:18px">
-        <h3><i class="fa-solid fa-list-check"></i> Categorías estándar</h3>
-        <p style="font-size:.8rem;color:var(--gray);margin-bottom:14px">Las 16 categorías de Sub-6 a Mayores vienen listas de una vez, pero puedes renombrar o quitar las que tu club no use — se actualiza al instante en todos los formularios y filtros.</p>
-        <div class="goles-list" id="mcCategoriasEstandar" style="justify-content:flex-start"></div>
-        <button type="button" class="btn btn-ghost btn-sm" id="btnRestaurarCategorias" style="margin-top:14px"><i class="fa-solid fa-rotate-left"></i> Restaurar las 16 categorías estándar</button>
-      </div>
-
-      <div class="card" style="margin-top:18px">
-        <h3><i class="fa-solid fa-layer-group"></i> Categorías personalizadas</h3>
-        <p style="font-size:.8rem;color:var(--gray);margin-bottom:14px">Súmale a las categorías estándar (Sub-6 a Mayores) las propias de tu escuela — por ejemplo Iniciación, Cebollitas o Baby. Quedan disponibles al instante en todos los formularios y filtros del club, incluyendo el registro de socios y profesores.</p>
-        <div class="field-row" style="align-items:flex-end">
-          <div class="field" style="margin-bottom:0"><label>Nueva categoría</label><input type="text" id="mcNuevaCategoria" placeholder="Ej: Cebollitas" maxlength="30"></div>
-          <button type="button" class="btn btn-primary btn-sm" id="btnAgregarCategoria" style="height:44px"><i class="fa-solid fa-plus"></i> Agregar</button>
+          </section>
         </div>
-        <div class="goles-list" id="mcCategoriasPersonalizadas" style="justify-content:flex-start;margin-top:14px"></div>
-        <small style="color:var(--gray-d);font-size:.72rem;display:block;margin-top:6px" id="mcCategoriasVacio">Aún no has agregado categorías propias.</small>
       </div>
     </div>
   </div>
@@ -1729,6 +1744,8 @@ body{padding-top:env(safe-area-inset-top)}
 <script src="js/avatar.js"></script>
 <script src="js/tema.js"></script>
 <script src="js/partidos.js"></script>
+<script src="js/cobros.js"></script>
+<script src="js/config-club.js"></script>
 <script src="js/audit.js"></script>
 <script src="js/pwa-icon.js"></script>
 <script src="js/cobros-demo-wa.js"></script>
@@ -1737,9 +1754,9 @@ window.BIOAGENTE_FAQ = [
   { q: "¿Cómo matriculo un nuevo socio?", a: "Ve a Socios → sección Matrículas y envía el link de matrícula por WhatsApp. El padre lo completa desde su celular y aparece directo en tu lista, sin que tengas que digitar nada." },
   { q: "¿Cómo le recuerdo el pago a un socio?", a: "Ve a Cobros → Centro de cobros. Ahí ves quién debe, quién está por vencer y quién ya pagó, y puedes enviarle el recordatorio por WhatsApp con un clic — o usar la cola de WhatsApp para enviarlos todos seguidos." },
   { q: "¿Cómo registro que un socio ya pagó?", a: "Desde el Centro de cobros o la ficha del socio, usa el botón \"Marcar pagado\" — la fecha de cobro se mantiene en su ciclo original aunque el pago llegue atrasado." },
-  { q: "¿Cómo cambio mi clave de administrador?", a: "Ve a Mi club y usa el botón \"Cambiar clave\", ahí mismo sin salir del panel." },
+  { q: "¿Cómo cambio mi clave de administrador?", a: "Ve a Mi club y abre \"Cambiar la clave\", ahí mismo sin salir del panel." },
   { q: "¿Cómo agrego un profesor?", a: "Ve a Socios → Profesores y envía el link de registro por WhatsApp." },
-  { q: "¿Cómo subo el logo y los colores de mi club?", a: "Ve a Mi club y sube tu escudo y elige tus colores — todo el panel adopta la identidad de tu club automáticamente." }
+  { q: "¿Cómo subo el logo y los colores de mi club?", a: "Ve a Mi club, abre \"Escudo y colores\", sube tu escudo y elige tus colores — todo el panel adopta la identidad de tu club automáticamente." }
 ];
 </script>
 <script src="js/bioagente.js"></script>
@@ -1769,7 +1786,6 @@ let profFotoUrl = "";
 let profCategoriasSeleccionadas = [];
 let ultimaClaveProfCreada = "";
 let socioSeleccionado = null;
-let filtroPagos = "todos";
 let moduloEquiposActivo = false;
 const TABS_MODULO_EQUIPOS = ["equipos", "fixture", "tabla", "goleadores", "llave", "torneos"];
 
@@ -1929,7 +1945,7 @@ const TAB_GRUPOS = {
   entrenamientos: ["entrenamientos", "equipos"],
   partidos: ["fixture", "tabla", "goleadores", "llave", "torneos"],
   comunicacion: ["imagenes", "patrocinadores"],
-  administracion: ["informes", "miclub", "configuracion"]
+  administracion: ["miclub", "informes"]
 };
 
 function grupoDeTab(tab) {
@@ -1959,6 +1975,8 @@ function irATab(tab) {
   } else {
     document.getElementById("tab-" + tab).classList.add("on");
   }
+  if (tab === "miclub") abrirConfig(null, true);
+  if (tab === "cobros") pintarListaPagos();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
@@ -2013,7 +2031,7 @@ function esc(s) {
   });
 }
 function mostrarError(msg) { const b = document.getElementById("errorBox"); b.textContent = msg; b.style.display = "block"; window.scrollTo({ top: 0, behavior: "smooth" }); }
-function mostrarExito(msg) { const b = document.getElementById("successBox"); b.textContent = msg; b.style.display = "block"; setTimeout(function () { b.style.display = "none"; }, 3000); }
+function mostrarExito(msg) { const b = document.getElementById("successBox"); b.textContent = msg; b.style.display = "block"; setTimeout(function () { b.style.display = "none"; }, 3000); pintarConfig(); }
 
 function escucharEquipos() {
   db.collection("clientes").doc(clubActual.id).collection("equipos").orderBy("nombre").onSnapshot(function (snap) {
@@ -2262,6 +2280,7 @@ function colorCamisetaUniforme(u) {
 }
 
 function pintarUniformes() {
+  pintarConfig();
   const box = document.getElementById("listaUniformes");
   if (!UNIFORMES.length) { box.innerHTML = '<p class="empty">Todavía no has creado uniformes.</p>'; return; }
   box.innerHTML = UNIFORMES.map(function (u) {
@@ -2519,6 +2538,7 @@ function escucharProfesores() {
     PROFESORES = [];
     snap.forEach(function (d) { PROFESORES.push(Object.assign({ id: d.id }, d.data())); });
     pintarProfesores();
+    pintarListaPagos();
   });
 }
 
@@ -3284,6 +3304,7 @@ function mensajeRecordatorioWhatsapp(socio) {
 document.getElementById("btnFichaIrPagos").addEventListener("click", function () {
   if (!socioSeleccionado) return;
   irATab("cobros");
+  cobroF = { estado: "todos", orden: cobroF.orden };
   document.getElementById("pagosBuscar").value = socioSeleccionado.nombre || "";
   pintarListaPagos();
 });
@@ -3448,26 +3469,6 @@ function categoriaPago(s) {
   if (dias < 0) return "vencidos";
   if (dias <= 5) return "porvencer";
   return "aldia";
-}
-
-function pintarResumenPagos() {
-  const cont = document.getElementById("pagosResumen");
-  if (!cont) return;
-  const conCobro = SOCIOS.filter(function (s) { return !s.becado && !!s.pagoProximo; });
-  const esperado = conCobro.reduce(function (acc, s) { return acc + valorCobroSocio(s, clubActual); }, 0);
-  const socioVencidos = SOCIOS.filter(function (s) { return categoriaPago(s) === "vencidos"; });
-  const enMora = socioVencidos.reduce(function (acc, s) { return acc + valorCobroSocio(s, clubActual); }, 0);
-  const porVencer = SOCIOS.filter(function (s) { return categoriaPago(s) === "porvencer"; }).length;
-  const becados = SOCIOS.filter(function (s) { return s.becado; }).length;
-  const hoy = new Date().toISOString().slice(0, 10);
-  const contactadosHoy = SOCIOS.filter(function (s) { return s.fechaUltimoRecordatorio === hoy; }).length;
-  cont.innerHTML =
-    '<div class="stat ok"><div class="n">' + formatMoneda(esperado, clubActual.moneda) + '</div><div class="l">Esperado este mes</div></div>' +
-    '<div class="stat bad"><div class="n">' + formatMoneda(enMora, clubActual.moneda) + '</div><div class="l">En mora (' + socioVencidos.length + ')</div></div>' +
-    '<div class="stat warn"><div class="n">' + porVencer + '</div><div class="l">Por vencer (5 días)</div></div>' +
-    '<div class="stat ok"><div class="n">' + contactadosHoy + '</div><div class="l">Contactados hoy</div></div>' +
-    '<div class="stat"><div class="n">' + becados + '</div><div class="l">Becados</div></div>';
-  pintarControlFinanciero();
 }
 
 // ── Control financiero: ingresos reales vs. gastos del club ──
@@ -3655,83 +3656,14 @@ document.getElementById("btnReporteFinanciero").addEventListener("click", functi
   registrarAuditoria("Informe financiero generado", clubActual.id, clubActual.clubNombre, periodoTexto);
 });
 
-function filaPago(s, cat) {
-  const ep = estadoPagoSocioCrm(s);
-  const foto = s.fotoUrl || avatarJerseyDataUrl(clubActual, s.camiseta);
-  const valor = valorCobroSocio(s, clubActual);
-  const contactadoHoy = s.fechaUltimoRecordatorio === new Date().toISOString().slice(0, 10);
-  let acciones;
-  if (cat === "vencidos" || cat === "porvencer") {
-    acciones = '<button type="button" class="btn btn-primary btn-sm" onclick="enviarRecordatorioWhatsapp(\'' + s.id + '\',this)"><i class="fa-brands fa-whatsapp"></i> Recordar por WhatsApp</button>' +
-      '<button type="button" class="btn btn-ghost btn-sm" onclick="enviarRecordatorioCorreoLista(\'' + s.id + '\',this)"><i class="fa-solid fa-envelope"></i> Recordar por correo</button>' +
-      '<button type="button" class="btn btn-ghost btn-sm" onclick="abrirModalPagoSocio(\'' + s.id + '\')"><i class="fa-solid fa-check-double"></i> Marcar pagado</button>';
-  } else if (cat === "aldia") {
-    acciones = (s.historialPagosSocio || []).length
-      ? '<button type="button" class="btn btn-primary btn-sm" onclick="enviarSoporteWhatsapp(\'' + s.id + '\',this)"><i class="fa-brands fa-whatsapp"></i> Enviar soporte por WhatsApp</button>' +
-        '<button type="button" class="btn btn-ghost btn-sm" onclick="enviarSoporteCorreo(\'' + s.id + '\',this)"><i class="fa-solid fa-envelope"></i> Enviar soporte por correo</button>'
-      : '<small style="color:var(--gray-d);font-size:.72rem">Sin pagos registrados todavía.</small>';
-  } else if (cat === "becados") {
-    acciones = '<small style="color:var(--gray-d);font-size:.72rem">Becado — no genera cobros.</small>';
-  } else {
-    acciones = '<small style="color:var(--gray-d);font-size:.72rem">Configura el cobro desde su ficha completa.</small>';
-  }
-  return '<div class="pago-item">' +
-    '<div class="pago-item-top">' +
-      '<img class="socio-row-avatar" src="' + foto + '" alt="">' +
-      '<div class="pago-item-info"><b>' + esc(s.nombre || "Sin nombre") + '</b><small>' + esc(s.categoria || "—") + (contactadoHoy ? ' · <span style="color:var(--green)"><i class="fa-solid fa-check"></i> Contactado hoy</span>' : '') + '</small></div>' +
-      '<div class="pago-item-right"><span class="pill ' + ep.clase + '">' + ep.texto + '</span>' + (valor ? '<span class="pago-item-valor">' + formatMoneda(valor, clubActual.moneda) + '</span>' : '') + '</div>' +
-    '</div>' +
-    '<div class="pago-item-actions">' + acciones + '<a class="btn btn-ghost btn-sm" href="socio.html?cliente=' + clubActual.id + '&id=' + s.id + '"><i class="fa-solid fa-id-card"></i> Ficha</a></div>' +
-  '</div>';
-}
-
-function pintarListaPagos() {
-  const box = document.getElementById("listaPagos");
-  if (!box) return;
-  pintarResumenPagos();
-  const q = (document.getElementById("pagosBuscar").value || "").toLowerCase().trim();
-  let lista = SOCIOS.filter(function (s) { return !q || (s.nombre || "").toLowerCase().includes(q); });
-  if (filtroPagos !== "todos") lista = lista.filter(function (s) { return categoriaPago(s) === filtroPagos; });
-
-  if (!lista.length) { box.innerHTML = '<p class="empty">No hay socios para mostrar.</p>'; return; }
-
-  const grupos = [
-    { key: "vencidos", titulo: "Vencidos", icono: "fa-triangle-exclamation" },
-    { key: "porvencer", titulo: "Por vencer", icono: "fa-clock" },
-    { key: "aldia", titulo: "Al día", icono: "fa-circle-check" },
-    { key: "becados", titulo: "Becados", icono: "fa-star" },
-    { key: "sindefinir", titulo: "Sin cobro definido", icono: "fa-circle-question" }
-  ];
-
-  let html = "";
-  grupos.forEach(function (g) {
-    const items = lista.filter(function (s) { return categoriaPago(s) === g.key; });
-    if (!items.length) return;
-    html += '<div class="pago-group-hdr"><i class="fa-solid ' + g.icono + '"></i> ' + g.titulo + ' (' + items.length + ')</div>';
-    html += items.map(function (s) { return filaPago(s, g.key); }).join("");
-  });
-  box.innerHTML = html || '<p class="empty">No hay socios para mostrar.</p>';
-}
-
-document.getElementById("pagosBuscar").addEventListener("input", pintarListaPagos);
-document.querySelectorAll(".tpl-pill[data-pagofiltro]").forEach(function (btn) {
-  btn.addEventListener("click", function () {
-    document.querySelectorAll(".tpl-pill[data-pagofiltro]").forEach(function (b) { b.classList.remove("on"); });
-    btn.classList.add("on");
-    filtroPagos = btn.dataset.pagofiltro;
-    pintarListaPagos();
-  });
-});
-
 // ── Cola de WhatsApp: un socio pendiente a la vez, sin buscar fila por fila ──
 let colaWhatsappLista = [];
 let colaWhatsappIdx = 0;
 let colaWhatsappEnviados = 0;
 
 document.getElementById("btnColaWhatsapp").addEventListener("click", function () {
-  colaWhatsappLista = SOCIOS.filter(function (s) {
-    return !s.becado && (categoriaPago(s) === "vencidos" || categoriaPago(s) === "porvencer");
-  });
+  // Solo a quienes están a la vista con los filtros puestos.
+  colaWhatsappLista = cobroLista().filter(cobroPendiente);
   if (!colaWhatsappLista.length) { mostrarExito("No hay recordatorios pendientes por enviar."); return; }
   colaWhatsappIdx = 0;
   colaWhatsappEnviados = 0;
@@ -4921,6 +4853,7 @@ function nombreSede(id) {
 }
 
 function pintarSedes() {
+  pintarConfig();
   const box = document.getElementById("listaSedes");
   if (!SEDES.length) { box.innerHTML = '<p class="empty">Todavía no has agregado sedes.</p>'; return; }
   box.innerHTML = SEDES.map(function (s) {
@@ -5015,6 +4948,7 @@ function pintarSelectHorariosImg() {
 }
 
 function pintarHorarios() {
+  pintarConfig();
   const box = document.getElementById("listaHorarios");
   if (!HORARIOS.length) { box.innerHTML = '<p class="empty">Todavía no has programado horarios de entrenamiento.</p>'; return; }
   const ordenados = HORARIOS.slice().sort(function (a, b) {
