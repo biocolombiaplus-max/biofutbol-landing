@@ -24,8 +24,15 @@
    (scroll chaining hacia el body/historial) sin desactivar ningún
    pull-to-refresh del navegador que el usuario pueda querer usar — este
    proyecto no implementa ninguno propio, así que no hay nada que romper. */
-html{scroll-behavior:smooth;overflow-x:hidden;max-width:100vw;overscroll-behavior-x:none;overscroll-behavior-y:contain}
-body{font-family:'Poppins',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--white);min-height:100vh;overflow-x:hidden;max-width:100vw;overscroll-behavior-x:none;overscroll-behavior-y:contain}
+/* overflow-y explícito a propósito: algunos navegadores embebidos
+   (el navegador interno de WhatsApp en Android es el más común) tienen un
+   bug conocido donde "overflow-x:hidden" sin un overflow-y explícito se
+   interpreta como "overflow:hidden" en los DOS ejes, dejando la página
+   totalmente sin scroll vertical. Declarar overflow-y:auto evita ese bug
+   sin cambiar nada del comportamiento normal en navegadores que sí
+   cumplen el estándar. */
+html{scroll-behavior:smooth;overflow-x:hidden;overflow-y:auto;max-width:100vw;overscroll-behavior-x:none;overscroll-behavior-y:contain}
+body{font-family:'Poppins',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--white);min-height:100vh;overflow-x:hidden;overflow-y:auto;max-width:100vw;overscroll-behavior-x:none;overscroll-behavior-y:contain}
 a{color:inherit;text-decoration:none}
 button,input,select,textarea{font-family:inherit;font-size:inherit}
 /* manipulation: quita el retraso de ~300ms antes de disparar el "click" que
