@@ -175,7 +175,15 @@ img[src*="club-heroes"]{clip-path:circle(47%)}
 .pide label{font-weight:600;display:block;margin-bottom:8px}.fila{display:flex;gap:10px}.fila input{flex:1;height:60px;border:0;border-radius:12px;background:#fff;color:var(--tinta);padding:0 18px;font:800 26px var(--t);font-stretch:112%}.fila input::placeholder{color:#6B7F74;font-weight:600;font-size:20px}.fila .btn{min-height:60px}.medida #medidaNota{font-size:15px}.medida #medidaNota:empty{display:none}
 @media(max-width:760px){.medida{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){.fila{flex-direction:column}.fila input{flex:none;width:100%}}
 .ajusta{padding-block:clamp(56px,8vw,104px)}.ajusta .caja{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px clamp(32px,6vw,88px);align-items:center}.ajusta h2+p{margin-top:14px;font-size:19px;color:var(--gris);max-width:44ch}
-.ajusta ul{list-style:none;padding:0;margin:28px 0 30px;display:grid;grid-template-columns:1fr 1fr;gap:20px 28px}.ajusta li{color:var(--gris);line-height:1.45}.ajusta li b{display:block;color:var(--tinta);font-size:18px}.ajusta .acciones{display:flex;flex-wrap:wrap;gap:12px}.btn.bo{background:none;color:var(--campo);box-shadow:inset 0 0 0 2px var(--campo)}.btn.bo:hover{background:#EAF5EE}
+.ajusta ul{list-style:none;padding:0;margin:28px 0 30px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.ajusta li{background:#fff;border:1px solid var(--linea);border-radius:18px;padding:22px;color:var(--gris);line-height:1.45;box-shadow:0 14px 30px rgba(6,48,26,.08);transition:transform .2s,box-shadow .2s}
+.ajusta li:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(6,48,26,.14)}
+.ajusta .aj-ic{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;margin-bottom:14px;color:#fff}
+.ajusta .aj-ic .i{width:26px;height:26px}
+.ajusta .aj-ic.c1{background:linear-gradient(145deg,var(--campo2),var(--noche));box-shadow:0 10px 20px -6px rgba(6,48,26,.55)}
+.ajusta .aj-ic.c2{background:linear-gradient(145deg,var(--am),#E8B800);color:var(--noche);box-shadow:0 10px 20px -6px rgba(232,184,0,.5)}
+.ajusta li b{display:block;color:var(--tinta);font-size:18px;margin-bottom:4px}
+.ajusta .acciones{display:flex;flex-wrap:wrap;gap:12px}.btn.bo{background:none;color:var(--campo);box-shadow:inset 0 0 0 2px var(--campo)}.btn.bo:hover{background:#EAF5EE}
 .dos-cel{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}.dos-cel .cel{height:auto;width:100%;border:7px solid var(--noche);border-radius:30px;overflow:hidden;padding:0;background:#F5F9F6}.dos-cel .cel+.cel{margin-top:44px}.dos-cel img{display:block;width:100%;height:auto}
 @media(max-width:900px){.ajusta .caja{grid-template-columns:minmax(0,1fr)}.dos-cel{max-width:480px}}@media(max-width:480px){.ajusta ul{grid-template-columns:1fr;gap:16px}.dos-cel{gap:12px}.dos-cel .cel{border-width:5px;border-radius:22px}.ajusta .btn{width:100%}}
 .pf{border:0;padding:0;margin:auto;width:min(460px,calc(100vw - 32px));max-height:calc(100dvh - 32px);border-radius:24px;color:var(--tinta);overflow:hidden}.pf[open]{display:flex;flex-direction:column}.pf::backdrop{background:#03140bbf}
@@ -233,6 +241,12 @@ fbq('track', 'PageView');
   <symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 5.500h16v10.500H10l-4.500 3.800v-3.800H4Z"/></symbol>
   <symbol id="i-chart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.300" stroke-linecap="round" d="M5 20V11M12 20V4M19 20v-6.500"/></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3.200 18.500 6v5.500c0 5-3 7.800-6.500 8.800-3.500-1-6.500-3.800-6.500-8.800V6Z"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6Z"/><path d="M15 3v4h4"/><path d="M9 13l2 2 4-4.500"/></g></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.500h14a2 2 0 0 1 2 2v8.500H4Z"/><path d="M4 7.500V6a2 2 0 0 1 2-2h9"/><circle cx="16.500" cy="13" r="1.200"/></g></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.500 16a7.500 7.500 0 1 1 15 0"/><path d="M12 16 15.500 11"/><circle cx="12" cy="16" r="1.100"/></g></symbol>
+  <symbol id="i-report" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.500h10v17H7Z"/><path d="M9.500 3.500V2.300a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v1.200"/><path d="M9.500 13l2 2 3.500-4"/></g></symbol>
+  <symbol id="i-tactics" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="3.500" width="17" height="17" rx="2"/><path d="M3.500 12h17"/><circle cx="8" cy="7.500" r="1"/><circle cx="16" cy="7.500" r="1"/><circle cx="12" cy="16.500" r="1"/></g></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.200"/><path d="M8 11V7.500a4 4 0 0 1 8 0V11"/></g></symbol>
 </svg>
 
 <nav id="nav" aria-label="Principal"><div class="caja">
@@ -291,7 +305,14 @@ fbq('track', 'PageView');
   <p class="centro-b"><a href="admin/demo.html" class="btn ve gr">Recorre la demo completa</a></p></div></section>
 
 <section class="ajusta" id="ajusta"><div class="caja"><div><h2>Se ajusta a como trabaja tu club</h2><p>Cada escuela es distinta. Pide lo que necesitas y lo activamos en tu app.</p>
-  <ul><li><b>Firmas y documentos</b>Permisos, excusas y convenios firmados desde el celular.</li><li><b>Nómina</b>Pagos a tu equipo, adelantos y recibos.</li><li><b>Presupuesto</b>Un tope por categoría y aviso antes de pasarte.</li><li><b>Informe mensual</b>Cada familia recibe cómo le fue a su deportista.</li><li><b>Alineación</b>Convocatoria, formación y marcador desde la cancha.</li><li><b>Permisos por cargo</b>Cada persona ve solo lo suyo.</li></ul>
+  <ul>
+  <li><span class="aj-ic c1"><svg class="i" aria-hidden="true"><use href="#i-doc"/></svg></span><b>Firmas y documentos</b>Permisos, excusas y convenios firmados desde el celular.</li>
+  <li><span class="aj-ic c2"><svg class="i" aria-hidden="true"><use href="#i-wallet"/></svg></span><b>Nómina</b>Pagos a tu equipo, adelantos y recibos.</li>
+  <li><span class="aj-ic c1"><svg class="i" aria-hidden="true"><use href="#i-gauge"/></svg></span><b>Presupuesto</b>Un tope por categoría y aviso antes de pasarte.</li>
+  <li><span class="aj-ic c2"><svg class="i" aria-hidden="true"><use href="#i-report"/></svg></span><b>Informe mensual</b>Cada familia recibe cómo le fue a su deportista.</li>
+  <li><span class="aj-ic c1"><svg class="i" aria-hidden="true"><use href="#i-tactics"/></svg></span><b>Alineación</b>Convocatoria, formación y marcador desde la cancha.</li>
+  <li><span class="aj-ic c2"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg></span><b>Permisos por cargo</b>Cada persona ve solo lo suyo.</li>
+  </ul>
   <div class="acciones"><a href="https://wa.me/573505457420?text=Hola%2C%20quiero%20BioFutbol%20ajustado%20a%20mi%20club.%20Necesito%20que%20la%20app%20tenga%3A%20" class="btn ve gr" target="_blank" rel="noopener">Contar qué necesito</a><a href="admin/demo.html" class="btn bo gr">Probarlo en la demo</a></div></div>
   <div class="dos-cel"><div class="cel"><img src="img/manual/m-firmas.webp" width="640" height="1247" loading="lazy" alt="Pantalla de firmas y documentos en BioFutbol"></div><div class="cel"><img src="img/manual/m-alineacion.webp" width="640" height="1247" loading="lazy" alt="Pantalla de alineación en BioFutbol"></div></div>
 </div></section>
