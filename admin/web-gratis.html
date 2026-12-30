@@ -3,193 +3,336 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="dark">
 <title>Tu página web gratis | BioFutbol PRO</title>
 <meta name="description" content="Pon el escudo de tu club y mira en segundos cómo se vería tu página web profesional, de regalo con BioFutbol PRO.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="../img/promo/mascota-cara.webp">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Figtree:wght@400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--campo:#0B6B37;--campo2:#0D743D;--noche:#06301A;--am:#FFD21E;--tinta:#0A2114;--gris:#4C6156;--linea:#D5E2DA;--menta:#EAF5EE;--t:Archivo,"Arial Black",Arial,sans-serif;
-  --marca:#0B6B37;--marca2:#06301A}
+:root{
+  --noche:#040E08;--noche2:#06301A;--campo:#0B6B37;--campo2:#0FA355;--lima:#7CF55A;--am:#FFD21E;--am2:#FF9D00;
+  --tinta:#EFFBF2;--gris:#9FB8A8;--linea:rgba(255,255,255,.12);--vidrio:rgba(255,255,255,.06);
+  --t:Archivo,"Arial Black",Arial,sans-serif;--mono:'Space Mono',monospace
+}
 *{box-sizing:border-box;min-width:0;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font:17px/1.55 Figtree,system-ui,sans-serif;color:var(--tinta);background:#fff;overflow-x:clip}
+body{font:17px/1.55 Archivo,system-ui,sans-serif;font-weight:450;color:var(--tinta);background:var(--noche);overflow-x:clip;position:relative}
 img{max-width:100%;display:block}
 a{color:inherit}
-.caja{max-width:1180px;margin:0 auto;padding:0 24px}
-h1,h2,h3{font-family:var(--t);font-stretch:112%;letter-spacing:-.01em;line-height:1.06}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 28px;border-radius:14px;background:var(--marca);color:#fff;font-weight:700;font-size:16px;border:none;cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .2s;box-shadow:0 10px 24px -8px rgba(6,48,26,.5)}
-.btn:hover{transform:translateY(-2px)}
-.btn.am{background:linear-gradient(135deg,var(--am),#E8B800);color:var(--noche);box-shadow:0 10px 24px -8px rgba(232,184,0,.55)}
-.btn.gr{height:62px;padding:0 34px;font-size:17px}
-.btn.bo{background:#fff;color:var(--marca);box-shadow:inset 0 0 0 2px var(--marca)}
+.caja{max-width:1220px;margin:0 auto;padding:0 24px;position:relative;z-index:2}
+h1,h2,h3{font-family:var(--t);font-weight:800;font-stretch:120%;letter-spacing:-.02em;line-height:1.02}
+b,strong{font-weight:800}
+
+/* ── Grano + fondo global ── */
+.grano{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.045;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
 .i{width:1.2em;height:1.2em;flex:none}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:60px;padding:0 30px;border-radius:999px;background:linear-gradient(135deg,var(--lima),var(--campo2));color:#031A0C;font-weight:800;font-size:16.5px;border:none;cursor:pointer;text-decoration:none;overflow:hidden;transition:transform .25s cubic-bezier(.2,.9,.3,1.4),box-shadow .25s;box-shadow:0 0 0 1px rgba(124,245,90,.25),0 20px 44px -14px rgba(16,220,110,.55)}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.65) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s}
+.btn:hover{transform:translateY(-3px) scale(1.015);box-shadow:0 0 0 1px rgba(124,245,90,.4),0 26px 54px -12px rgba(16,220,110,.7)}
+.btn:hover::after{transform:translateX(120%)}
+.btn.am{background:linear-gradient(135deg,var(--am),var(--am2));box-shadow:0 0 0 1px rgba(255,210,30,.3),0 20px 44px -14px rgba(255,157,0,.55)}
+.btn.am:hover{box-shadow:0 0 0 1px rgba(255,210,30,.45),0 26px 54px -12px rgba(255,157,0,.7)}
+.btn.gh{background:rgba(255,255,255,.06);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22)}
+.btn.lg{height:68px;padding:0 38px;font-size:18px}
+
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
 
 /* ── NAV ── */
-#nav{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--linea)}
-#nav .caja{height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}
-.logo{display:flex;align-items:center;gap:10px;font-family:var(--t);font-weight:800;font-size:20px;font-stretch:112%}
-.logo img{height:34px;width:34px;border-radius:9px}
-.badge-pro{font-family:var(--t);font-size:12px;font-weight:800;letter-spacing:.04em;background:var(--noche);color:var(--am);padding:4px 10px;border-radius:8px;margin-left:2px}
+#nav{position:sticky;top:0;z-index:40;background:rgba(4,14,8,.65);backdrop-filter:blur(18px) saturate(1.3);border-bottom:1px solid var(--linea)}
+#nav .caja{height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.logo{display:flex;align-items:center;gap:11px;font-family:var(--t);font-weight:800;font-size:21px}
+.logo img{height:38px;width:38px;border-radius:11px;box-shadow:0 0 0 2px rgba(124,245,90,.4),0 6px 18px rgba(124,245,90,.3)}
+.badge-pro{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.06em;background:linear-gradient(135deg,var(--am),var(--am2));color:#241800;padding:4px 10px;border-radius:7px;margin-left:2px}
+
+/* ── AURORA / fondo animado ── */
+.aurora{position:absolute;inset:0;overflow:hidden;z-index:0}
+.aurora i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;animation:drift 22s ease-in-out infinite alternate}
+.aurora .b1{width:620px;height:620px;background:var(--campo2);top:-220px;left:-160px;animation-duration:26s}
+.aurora .b2{width:520px;height:520px;background:var(--am);top:10%;right:-200px;animation-duration:19s;animation-delay:-4s}
+.aurora .b3{width:460px;height:460px;background:var(--lima);bottom:-220px;left:25%;animation-duration:31s;animation-delay:-11s}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(60px,-40px) scale(1.12)}100%{transform:translate(-50px,30px) scale(.95)}}
+.grid-bg{position:absolute;inset:0;z-index:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:46px 46px;mask-image:radial-gradient(900px 600px at 50% 10%,#000,transparent 85%)}
 
 /* ── HERO ── */
-.hero{position:relative;padding:56px 0 30px;background:radial-gradient(1100px 500px at 50% -10%,#DFF3E6,transparent 65%),#fff;overflow:hidden}
-.hero .caja{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
-.kicker{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--marca);background:var(--menta);border:1px solid #BFE4CC;padding:7px 14px;border-radius:999px;margin-bottom:18px}
-.kicker .dot{width:7px;height:7px;border-radius:50%;background:#D8232A;animation:pulse 1.6s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
-.hero h1{font-size:clamp(32px,4.4vw,52px)}
-.hero h1 em{font-style:normal;color:var(--marca)}
-.hero p.lead{font-size:19px;color:var(--gris);margin:18px 0 26px;max-width:46ch}
-.beneficios{list-style:none;display:grid;gap:12px;margin-bottom:28px}
-.beneficios li{display:flex;gap:12px;align-items:flex-start;font-weight:600;font-size:15.5px}
-.beneficios .ok{flex:none;width:24px;height:24px;border-radius:50%;background:var(--marca);color:#fff;display:grid;place-items:center;margin-top:1px}
+.hero{position:relative;padding:76px 0 40px;overflow:hidden}
+.hero .caja{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.kicker{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--lima);background:rgba(124,245,90,.1);border:1px solid rgba(124,245,90,.35);padding:8px 16px;border-radius:999px;margin-bottom:22px}
+.kicker .dot{width:7px;height:7px;border-radius:50%;background:#FF4D4D;box-shadow:0 0 0 0 rgba(255,77,77,.6);animation:ping 1.5s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,77,77,.6)}70%{box-shadow:0 0 0 9px rgba(255,77,77,0)}100%{box-shadow:0 0 0 0 rgba(255,77,77,0)}}
+.hero h1{font-size:clamp(38px,5.4vw,66px)}
+.grad-txt{background:linear-gradient(100deg,var(--lima),var(--am) 60%,var(--lima));background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 5s linear infinite}
+@keyframes shimmer{to{background-position:220% center}}
+.hero p.lead{font-size:19px;color:var(--gris);margin:20px 0 28px;max-width:48ch;font-weight:450}
+.beneficios{list-style:none;display:grid;gap:13px;margin-bottom:30px}
+.beneficios li{display:flex;gap:13px;align-items:flex-start;font-weight:650;font-size:15.5px;color:#DCEFE3}
+.beneficios .ok{flex:none;width:25px;height:25px;border-radius:50%;background:linear-gradient(135deg,var(--lima),var(--campo2));color:#042811;display:grid;place-items:center;margin-top:1px;box-shadow:0 4px 12px -2px rgba(124,245,90,.5)}
 .beneficios .ok svg{width:13px;height:13px}
-.hero-mascota{position:relative;display:flex;justify-content:center}
-.hero-mascota img{width:min(360px,80%);filter:drop-shadow(0 30px 50px rgba(6,48,26,.35))}
-.globo{position:absolute;z-index:3;background:#fff;border:2px solid var(--noche);border-radius:18px;padding:12px 16px;font-weight:700;font-size:14.5px;box-shadow:0 14px 30px rgba(6,48,26,.18);max-width:220px}
-.globo.g1{top:6%;right:0}
-.globo.g2{bottom:10%;left:-4%}
-.cuenta{margin-top:14px;font-weight:700;color:var(--noche);font-size:15.5px;line-height:1.5}
-.cuenta b{font-family:var(--t);font-size:22px;color:#D8232A;padding:0 2px}
+.cuenta{margin-top:16px;padding:14px 18px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--linea);display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:15px;color:#DCEFE3}
+.cuenta b{font-family:var(--mono);font-size:21px;color:var(--am);padding:0 2px}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
 
-/* ── PROMO STRIP ── */
-.promo{background:linear-gradient(100deg,var(--noche),var(--campo2));color:#fff;padding:18px 0;text-align:center;font-weight:700;font-size:15px}
-.promo b{color:var(--am)}
+/* ── MASCOTA animada ── */
+.escenario{position:relative;display:flex;justify-content:center;align-items:center;perspective:1200px}
+.halo{position:absolute;width:430px;height:430px;border-radius:50%;background:conic-gradient(from 0deg,var(--lima),var(--am),var(--campo2),var(--lima));filter:blur(50px);opacity:.45;animation:spin 10s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.piso{position:absolute;bottom:-6%;width:260px;height:46px;border-radius:50%;background:radial-gradient(ellipse,rgba(124,245,90,.45),transparent 70%);filter:blur(4px);animation:piso-pulso 3.4s ease-in-out infinite}
+@keyframes piso-pulso{0%,100%{transform:scaleX(1);opacity:.55}50%{transform:scaleX(.78);opacity:.3}}
+.mascota-tilt{position:relative;transform-style:preserve-3d;transition:transform .25s ease-out}
+.mascota-float{animation:float 4.2s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-1.3deg)}50%{transform:translateY(-22px) rotate(1.3deg)}}
+.mascota-float img{width:min(400px,78vw);filter:drop-shadow(0 40px 60px rgba(0,0,0,.55)) drop-shadow(0 0 40px rgba(124,245,90,.25))}
+.ojos{position:absolute;left:49%;top:30.5%;width:30%;height:7%;transform:translateX(-50%);display:flex;justify-content:space-between;pointer-events:none}
+.ojos i{flex:1;max-width:30%;aspect-ratio:1/1.5;border-radius:50%;background:radial-gradient(circle,#B6FF8E,transparent 70%);filter:blur(5px);animation:parpadeo 4.5s ease-in-out infinite}
+@keyframes parpadeo{0%,92%,100%{opacity:.9;transform:scaleY(1)}94%,96%{opacity:.2;transform:scaleY(.08)}}
+.globo{position:absolute;z-index:5;background:rgba(10,30,18,.85);backdrop-filter:blur(10px);border:1px solid rgba(124,245,90,.4);border-radius:18px;padding:13px 17px;font-weight:700;font-size:14.5px;color:#EFFBF2;box-shadow:0 18px 36px rgba(0,0,0,.4);max-width:230px;animation:bob 3.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.globo.g1{top:4%;right:-2%;animation-delay:-1s}
+.globo.g2{bottom:12%;left:-8%;animation-delay:-2.4s}
+.globo b{color:var(--lima)}
+
+/* ── TICKER promo ── */
+.ticker-wrap{background:linear-gradient(100deg,var(--noche2),var(--campo));border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);padding:15px 0;overflow:hidden;position:relative;z-index:2}
+.ticker{display:flex;width:max-content;animation:scroll-left 22s linear infinite;gap:0}
+.ticker span{display:flex;align-items:center;gap:14px;font-family:var(--mono);font-weight:700;font-size:14.5px;letter-spacing:.02em;white-space:nowrap;padding:0 28px}
+.ticker span i{color:var(--am)}
+@keyframes scroll-left{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
 /* ── PERSONALIZADOR ── */
-.pers{padding:clamp(56px,8vw,96px) 0}
-.pers .cabeza{text-align:center;max-width:680px;margin:0 auto 40px}
-.pers .cabeza h2{font-size:clamp(28px,3.6vw,40px)}
-.pers .cabeza p{color:var(--gris);font-size:18px;margin-top:14px}
-.taller{display:grid;grid-template-columns:.86fr 1.14fr;gap:36px;align-items:start}
-.panel{background:var(--menta);border-radius:24px;padding:28px;position:sticky;top:90px}
-.campo-f{margin-bottom:20px}
-.campo-f label{display:block;font-weight:800;font-size:13px;letter-spacing:.03em;text-transform:uppercase;color:var(--marca);margin-bottom:8px}
-.campo-f input[type=text]{width:100%;height:54px;border-radius:12px;border:1.5px solid var(--linea);background:#fff;padding:0 16px;font-size:16px;font-family:inherit;color:var(--tinta)}
-.campo-f input[type=text]:focus{outline:2px solid var(--marca);outline-offset:1px}
-.subida{display:flex;align-items:center;gap:14px;background:#fff;border:1.5px dashed #9FC9AD;border-radius:14px;padding:14px;cursor:pointer;transition:.15s}
-.subida:hover{border-color:var(--marca)}
-.subida .prev{width:52px;height:52px;border-radius:12px;background:#F2F6F3;display:grid;place-items:center;overflow:hidden;flex:none;border:1px solid var(--linea)}
+.pers{padding:clamp(70px,9vw,120px) 0;position:relative}
+.pers .cabeza{text-align:center;max-width:720px;margin:0 auto 46px}
+.pers .cabeza .kicker{margin-bottom:18px}
+.pers .cabeza h2{font-size:clamp(30px,4vw,46px)}
+.pers .cabeza p{color:var(--gris);font-size:18px;margin-top:16px}
+.taller{display:grid;grid-template-columns:.9fr 1.1fr;gap:30px;align-items:start}
+.panel{background:rgba(255,255,255,.055);backdrop-filter:blur(22px);border:1px solid var(--linea);border-radius:26px;padding:30px;position:sticky;top:96px;box-shadow:0 30px 70px -30px rgba(0,0,0,.6)}
+.campo-f{margin-bottom:22px}
+.campo-f label{display:block;font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--lima);margin-bottom:9px}
+.campo-f input[type=text]{width:100%;height:56px;border-radius:13px;border:1.5px solid var(--linea);background:rgba(0,0,0,.25);padding:0 17px;font-size:16px;font-family:inherit;color:#fff;transition:.2s}
+.campo-f input[type=text]:focus{outline:none;border-color:var(--lima);box-shadow:0 0 0 4px rgba(124,245,90,.15)}
+.campo-f input[type=text]::placeholder{color:#6B8577}
+.subida{display:flex;align-items:center;gap:15px;background:rgba(0,0,0,.25);border:1.5px dashed rgba(124,245,90,.4);border-radius:15px;padding:15px;cursor:pointer;transition:.2s}
+.subida:hover{border-color:var(--lima);background:rgba(124,245,90,.06)}
+.subida .prev{width:54px;height:54px;border-radius:13px;background:rgba(255,255,255,.06);display:grid;place-items:center;overflow:hidden;flex:none;border:1px solid var(--linea)}
 .subida .prev img{width:100%;height:100%;object-fit:contain}
-.subida span{font-weight:700;font-size:14.5px;color:var(--marca)}
+.subida span{font-weight:700;font-size:14.5px;color:var(--lima)}
 .subida small{display:block;font-weight:500;color:var(--gris);font-size:12.5px;margin-top:2px}
 .subida input{display:none}
 .colores{display:flex;gap:14px}
-.color-pick{flex:1;background:#fff;border:1.5px solid var(--linea);border-radius:12px;padding:10px 12px;display:flex;align-items:center;gap:10px}
-.color-pick input[type=color]{width:34px;height:34px;border:none;border-radius:8px;padding:0;background:none;cursor:pointer}
+.color-pick{flex:1;background:rgba(0,0,0,.25);border:1.5px solid var(--linea);border-radius:13px;padding:11px 13px;display:flex;align-items:center;gap:11px;transition:box-shadow .3s}
+.color-pick.flash{box-shadow:0 0 0 4px rgba(124,245,90,.35)}
+.color-pick input[type=color]{width:36px;height:36px;border:none;border-radius:9px;padding:0;background:none;cursor:pointer}
 .color-pick span{font-size:12.5px;font-weight:700;color:var(--gris)}
-.magia{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--marca);font-weight:700;margin-top:6px}
-.cta-form .btn{width:100%;margin-top:6px}
-.nota-form{font-size:12.5px;color:var(--gris);margin-top:12px;text-align:center}
+.magia{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--lima);font-weight:700;margin-top:9px}
+.magia svg{animation:spin 3s linear infinite}
+.cta-form .btn{width:100%;margin-top:8px}
+.nota-form{font-size:12.5px;color:var(--gris);margin-top:14px;text-align:center}
 
-/* ── PANTALLA / NAVEGADOR CON LA PREVIEW ── */
-.nav-frame{border-radius:22px;overflow:hidden;box-shadow:0 30px 70px -20px rgba(6,48,26,.3);border:1px solid var(--linea);background:#fff}
-.nav-bar{background:#EDF2EE;padding:12px 16px;display:flex;align-items:center;gap:8px}
+/* ── PANTALLA / NAVEGADOR CON LA PREVIEW (con tilt 3D) ── */
+.escena-wrap{perspective:1600px}
+.nav-frame{border-radius:24px;overflow:hidden;box-shadow:0 50px 100px -30px rgba(0,0,0,.65),0 0 0 1px rgba(124,245,90,.15);border:1px solid var(--linea);background:#fff;color:#111;transform-style:preserve-3d;transition:transform .2s ease-out}
+.nav-bar{background:#EDF2EE;padding:13px 17px;display:flex;align-items:center;gap:8px}
 .nav-bar .d{width:10px;height:10px;border-radius:50%}
 .nav-bar .d1{background:#FF5F57}.nav-bar .d2{background:#FEBC2E}.nav-bar .d3{background:#28C840}
-.nav-bar .url{flex:1;margin-left:10px;background:#fff;border-radius:7px;padding:6px 12px;font-size:12.5px;color:var(--gris);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.previa{max-height:560px;overflow-y:auto;scrollbar-width:thin}
-.p-nav{display:flex;align-items:center;justify-content:space-between;padding:16px 22px;background:#fff}
-.p-marca{display:flex;align-items:center;gap:10px;font-family:var(--t);font-weight:800;font-size:17px;color:var(--pv-tinta,var(--noche))}
-.p-marca .esc{width:38px;height:38px;border-radius:9px;background:var(--pv1,var(--marca));display:grid;place-items:center;overflow:hidden;flex:none}
+.nav-bar .url{flex:1;margin-left:10px;background:#fff;border-radius:7px;padding:6px 12px;font-family:var(--mono);font-size:12px;color:#5C6B64;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.previa{max-height:580px;overflow-y:auto;scrollbar-width:thin}
+.p-nav{display:flex;align-items:center;justify-content:space-between;padding:17px 24px;background:#fff}
+.p-marca{display:flex;align-items:center;gap:11px;font-family:var(--t);font-weight:800;font-size:17px;color:var(--pv2,#06301A)}
+.p-marca .esc{width:40px;height:40px;border-radius:10px;background:var(--pv1,#0B6B37);display:grid;place-items:center;overflow:hidden;flex:none;box-shadow:0 6px 16px -4px var(--pv1,#0B6B37)}
 .p-marca .esc img{width:100%;height:100%;object-fit:contain}
-.p-marca .esc svg{width:20px;height:20px;color:#fff}
-.p-menu{display:flex;gap:22px;font-size:13.5px;font-weight:700;color:var(--gris)}
-.p-hero{position:relative;padding:50px 24px 60px;text-align:center;color:#fff;background:linear-gradient(145deg,var(--pv1,var(--marca)),var(--pv2,var(--noche)));overflow:hidden}
-.p-hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(120deg,transparent 0 60px,rgba(255,255,255,.05) 60px 68px);pointer-events:none}
-.p-hero h3{position:relative;font-size:clamp(24px,4vw,34px);max-width:16ch;margin:0 auto}
-.p-hero p{position:relative;opacity:.88;margin-top:12px;font-size:14.5px}
-.p-hero .acc{position:relative;display:flex;gap:10px;justify-content:center;margin-top:22px;flex-wrap:wrap}
-.p-hero .acc a{padding:11px 20px;border-radius:11px;font-weight:700;font-size:13.5px;text-decoration:none}
-.p-hero .acc .a1{background:#fff;color:var(--pv1,var(--marca))}
-.p-hero .acc .a2{background:rgba(255,255,255,.14);color:#fff;border:1.5px solid rgba(255,255,255,.5)}
-.p-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;background:#fff;border-bottom:1px solid var(--linea)}
-.p-stats div{text-align:center;padding:20px 10px;border-right:1px solid var(--linea)}
+.p-marca .esc svg{width:21px;height:21px;color:#fff}
+.p-menu{display:flex;gap:24px;font-size:13.5px;font-weight:700;color:#5C6B64}
+.p-hero{position:relative;padding:54px 24px 64px;text-align:center;color:#fff;background:linear-gradient(145deg,var(--pv1,#0B6B37),var(--pv2,#06301A));overflow:hidden}
+.p-hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(120deg,transparent 0 60px,rgba(255,255,255,.06) 60px 68px);animation:slide-stripes 7s linear infinite}
+@keyframes slide-stripes{from{background-position:0 0}to{background-position:200px 0}}
+.p-hero h3{position:relative;font-family:var(--t);font-weight:800;font-size:clamp(25px,4vw,36px);max-width:16ch;margin:0 auto}
+.p-hero p{position:relative;opacity:.9;margin-top:13px;font-size:14.5px}
+.p-hero .acc{position:relative;display:flex;gap:11px;justify-content:center;margin-top:24px;flex-wrap:wrap}
+.p-hero .acc a{padding:12px 22px;border-radius:12px;font-weight:700;font-size:13.5px;text-decoration:none;transition:transform .2s}
+.p-hero .acc a:hover{transform:translateY(-2px)}
+.p-hero .acc .a1{background:#fff;color:var(--pv1,#0B6B37)}
+.p-hero .acc .a2{background:rgba(255,255,255,.16);color:#fff;border:1.5px solid rgba(255,255,255,.55)}
+.p-stats{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-bottom:1px solid #E7EDE9}
+.p-stats div{text-align:center;padding:22px 10px;border-right:1px solid #E7EDE9}
 .p-stats div:last-child{border-right:0}
-.p-stats b{display:block;font-family:var(--t);font-size:24px;color:var(--pv1,var(--marca))}
-.p-stats span{font-size:12px;color:var(--gris);font-weight:600}
-.p-sec{padding:34px 24px;background:#fff}
-.p-sec h4{font-size:19px;margin-bottom:16px;text-align:center}
+.p-stats b{display:block;font-family:var(--t);font-weight:800;font-size:25px;color:var(--pv1,#0B6B37)}
+.p-stats span{font-size:12px;color:#5C6B64;font-weight:600}
+.p-sec{padding:36px 24px;background:#fff}
+.p-sec h4{font-family:var(--t);font-weight:800;font-size:19px;margin-bottom:17px;text-align:center}
 .p-cats{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.p-cats span{background:var(--menta);color:var(--pv1,var(--marca));font-weight:700;font-size:12.5px;padding:7px 14px;border-radius:999px;border:1px solid #d9ecdf}
-.p-foto{background:#F4F7F5;padding:30px 24px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.p-foto i{display:block;aspect-ratio:1;border-radius:10px;background:linear-gradient(145deg,var(--pv1,var(--marca)),var(--pv2,var(--noche)));opacity:.85}
-.p-foot{background:var(--pv2,var(--noche));color:#fff;padding:26px 24px;text-align:center;font-size:13px}
-.p-foot b{display:block;font-family:var(--t);font-size:16px;margin-bottom:4px}
-.p-foot .redes{display:flex;gap:10px;justify-content:center;margin-top:12px}
-.p-foot .redes span{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center}
+.p-cats span{background:#EAF5EE;color:var(--pv1,#0B6B37);font-weight:700;font-size:12.5px;padding:8px 15px;border-radius:999px;border:1px solid #d9ecdf}
+.p-foto{background:#F4F7F5;padding:30px 24px;display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.p-foto i{display:block;aspect-ratio:1;border-radius:11px;background:linear-gradient(145deg,var(--pv1,#0B6B37),var(--pv2,#06301A));opacity:.88}
+.p-foot{background:var(--pv2,#06301A);color:#fff;padding:28px 24px;text-align:center;font-size:13px}
+.p-foot b{display:block;font-family:var(--t);font-weight:800;font-size:16.5px;margin-bottom:4px}
+.p-foot .redes{display:flex;gap:10px;justify-content:center;margin-top:13px}
+.p-foot .redes span{width:35px;height:35px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center}
 .p-foot .redes svg{width:16px;height:16px}
 
-/* ── CTA FINAL ── */
-.final{background:linear-gradient(135deg,var(--noche),var(--campo2));color:#fff;padding:clamp(56px,8vw,100px) 0;text-align:center;position:relative;overflow:hidden}
-.final .caja{position:relative;max-width:680px}
-.final h2{font-size:clamp(28px,4vw,42px)}
-.final p{color:#CFE7D8;font-size:18px;margin:16px 0 30px}
-.final .mini{display:flex;align-items:center;gap:14px;justify-content:center;margin-top:26px;font-size:13px;color:#BFDDC9}
-.final .mini img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.4)}
+/* ── Secciones extra de la vitrina: asimétricas, con textura y profundidad ── */
+.p-hero{clip-path:polygon(0 0,100% 0,100% 92%,0 100%)}
+.p-flotante{position:relative;margin:-38px 20px 0;z-index:3;background:#fff;border-radius:18px;box-shadow:0 20px 50px -18px rgba(0,0,0,.25);padding:20px 22px;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:4px;transform:rotate(-.6deg)}
+.p-flotante div{text-align:center;padding:4px 6px}
+.p-flotante div:first-child{text-align:left;border-right:1px solid #ECF1ED}
+.p-flotante b{display:block;font-family:var(--t);font-weight:800;font-size:22px;color:var(--pv1,#0B6B37)}
+.p-flotante span{font-size:11px;color:#5C6B64;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+.p-nos{position:relative;padding:54px 24px 40px;background:#fff;display:grid;grid-template-columns:1fr .86fr;gap:26px;align-items:center;overflow:hidden}
+.p-nos .blob{position:absolute;width:260px;height:260px;right:-60px;top:-40px;background:var(--pv1,#0B6B37);opacity:.1;border-radius:42% 58% 70% 30%/45% 45% 55% 55%}
+.p-nos .txt{position:relative}
+.p-nos .kick{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--pv1,#0B6B37);display:block;margin-bottom:8px}
+.p-nos h4{font-family:var(--t);font-weight:800;font-size:19px;margin-bottom:9px;text-align:left}
+.p-nos p{font-size:13px;color:#5C6B64;line-height:1.55}
+.p-nos .graf{position:relative;aspect-ratio:1/1.08;border-radius:20px;background:linear-gradient(155deg,var(--pv1,#0B6B37),var(--pv2,#06301A));display:grid;place-items:center;transform:rotate(2deg);box-shadow:0 20px 40px -16px rgba(0,0,0,.3)}
+.p-nos .graf svg{width:46%;opacity:.9}
+.p-cats2{padding:10px 22px 40px;background:#F8FAF8}
+.p-cats2 .cab{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:16px}
+.p-cats2 h4{font-family:var(--t);font-weight:800;font-size:19px;text-align:left}
+.p-cats2 .ver{font-size:11.5px;font-weight:700;color:var(--pv1,#0B6B37)}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:70px;gap:9px}
+.bento div{border-radius:13px;padding:11px 13px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;font-weight:700;font-size:13px;position:relative;overflow:hidden}
+.bento div::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.08) 0 10px,transparent 10px 20px)}
+.bento b{position:relative;font-family:var(--t);font-size:11px;font-weight:800;letter-spacing:.02em}
+.bento .b1{grid-column:span 2;grid-row:span 2;background:linear-gradient(150deg,var(--pv1,#0B6B37),var(--pv2,#06301A));justify-content:space-between;padding-top:14px}
+.bento .b1 span{position:relative;font-size:22px}
+.bento .b2{grid-column:span 2;background:#C96A2B}
+.bento .b3{grid-column:span 1;background:#2E6FB0}
+.bento .b4{grid-column:span 1;background:#A13C6B}
+.p-partido{margin:0 22px 40px;border-radius:18px;background:linear-gradient(100deg,var(--pv2,#06301A),var(--pv1,#0B6B37));color:#fff;padding:22px;position:relative;overflow:hidden;clip-path:polygon(0 0,100% 4%,100% 100%,0 96%)}
+.p-partido .tag{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#FFD21E;display:block;margin-bottom:12px}
+.p-partido .vs{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.p-partido .eq{text-align:center;flex:1}
+.p-partido .esc2{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.16);margin:0 auto 7px;display:grid;place-items:center;border:2px solid rgba(255,255,255,.4)}
+.p-partido .eq span{font-size:11.5px;font-weight:700;display:block}
+.p-partido .fecha{font-family:var(--t);font-weight:800;font-size:17px;flex:none}
+.p-galeria{padding:34px 22px;background:#fff}
+.p-galeria h4{font-family:var(--t);font-weight:800;font-size:19px;margin-bottom:16px;text-align:left}
+.masonry{display:grid;grid-template-columns:1.2fr 1fr;grid-template-rows:90px 90px;gap:9px}
+.masonry i{display:block;border-radius:14px;opacity:.9}
+.masonry i:nth-child(1){grid-row:span 2;background:linear-gradient(160deg,var(--pv1,#0B6B37),#1a1a1a)}
+.masonry i:nth-child(2){background:linear-gradient(160deg,var(--pv2,#06301A),#444)}
+.masonry i:nth-child(3){background:linear-gradient(160deg,#C96A2B,#5c2a0f)}
+.p-patro{padding:30px 22px;background:#F8FAF8;position:relative}
+.p-patro::before{content:"";position:absolute;top:0;left:0;right:0;height:14px;background:#fff;clip-path:polygon(0 0,100% 0,100% 0,0 100%)}
+.p-patro .lbl{display:block;text-align:center;font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:#8A9A91;margin-bottom:16px}
+.p-patro .fila{display:flex;justify-content:center;gap:22px;flex-wrap:wrap}
+.p-patro .fila span{width:54px;height:54px;border-radius:13px;background:#E3EAE5;display:grid;place-items:center;color:#9FB0A6}
+.p-cita{margin:0 22px 36px;padding:30px 26px;border-radius:18px;background:#0A1410;color:#fff;position:relative}
+.p-cita .marca{font-family:var(--t);font-size:52px;line-height:.5;color:var(--pv1,#0B6B37);display:block;margin-bottom:10px}
+.p-cita p{font-size:14px;font-style:italic;line-height:1.5}
+.p-cita .autor{margin-top:14px;font-size:12px;font-weight:700;color:#9FB8A8;font-style:normal}
+.p-social{padding:36px 22px;background:#fff;text-align:center}
+.p-social h4{font-family:var(--t);font-weight:800;font-size:19px;margin-bottom:8px}
+.p-social p{font-size:13px;color:#5C6B64;margin-bottom:18px}
+.p-social .iconos{display:flex;justify-content:center;gap:12px}
+.p-social .iconos span{width:48px;height:48px;border-radius:14px;background:linear-gradient(150deg,var(--pv1,#0B6B37),var(--pv2,#06301A));display:grid;place-items:center;color:#fff;transform:rotate(-4deg)}
+.p-social .iconos span:nth-child(2){transform:rotate(3deg)}
+.p-social .iconos span:nth-child(3){transform:rotate(-2deg)}
+.p-social .iconos svg{width:20px;height:20px}
+@media(max-width:560px){
+  .p-nos{grid-template-columns:1fr}
+  .p-nos .graf{max-width:200px;margin:0 auto}
+  .bento{grid-template-columns:repeat(2,1fr)}
+  .bento .b1{grid-column:span 2}
+  .masonry{grid-template-columns:1fr 1fr}
+}
 
-footer{padding:28px 0;text-align:center;color:var(--gris);font-size:13.5px}
+/* ── CTA FINAL ── */
+.final{position:relative;padding:clamp(70px,10vw,130px) 0;text-align:center;overflow:hidden}
+.final .caja{max-width:700px}
+.final h2{font-size:clamp(32px,4.6vw,52px)}
+.final p{color:var(--gris);font-size:19px;margin:18px 0 32px}
+.final .mini{display:flex;align-items:center;gap:14px;justify-content:center;margin-top:30px;font-size:13.5px;color:var(--gris)}
+.final .mini img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid rgba(124,245,90,.5)}
+
+footer{padding:34px 0;text-align:center;color:var(--gris);font-size:13.5px;position:relative;z-index:2;border-top:1px solid var(--linea)}
 
 @media(max-width:980px){
   .hero .caja{grid-template-columns:1fr}
-  .hero-mascota{order:-1;margin-bottom:8px}
-  .hero-mascota img{width:min(260px,58%)}
+  .escenario{order:-1;margin-bottom:10px}
+  .halo{width:300px;height:300px}
+  .mascota-float img{width:min(260px,62vw)}
   .globo{display:none}
   .taller{grid-template-columns:1fr}
   .panel{position:static}
 }
 @media(max-width:560px){
   .caja{padding:0 18px}
-  #nav .caja{height:64px}
+  #nav .caja{height:66px}
   .logo{font-size:17px}
-  .logo img{height:28px;width:28px}
-  .hero{padding:34px 0 20px}
+  .logo img{height:30px;width:30px}
+  .hero{padding:40px 0 24px}
   .hero p.lead{font-size:16.5px}
   .colores{flex-direction:column}
   .p-menu{display:none}
   .p-stats{grid-template-columns:1fr 1fr 1fr}
-  .btn.gr{width:100%}
+  .btn.gr,.btn.lg{width:100%}
+  .hero-ctas{flex-direction:column}
+  .hero-ctas .btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
 }
 </style>
 </head>
 <body>
+<div class="grano"></div>
 
 <nav id="nav"><div class="caja">
-  <a href="../index.html" class="logo"><img src="../img/promo/mascota-cara.webp" alt=""><span>Bio<span style="color:var(--marca)">Futbol</span></span><span class="badge-pro">PRO</span></a>
+  <a href="../index.html" class="logo"><img src="../img/promo/mascota-cara.webp" alt=""><span>Bio<span style="color:var(--lima)">Futbol</span></span><span class="badge-pro">PRO</span></a>
   <a href="https://wa.me/573505457420?text=Hola%2C%20quiero%20la%20web%20gratis%20de%20BioFutbol%20PRO" class="btn" target="_blank" rel="noopener">Escríbenos</a>
 </div></nav>
 
-<header class="hero"><div class="caja">
-  <div>
-    <span class="kicker"><span class="dot"></span> Regalo de lanzamiento · BioFutbol PRO</span>
-    <h1>Mira <em>en segundos</em> la página web de tu club</h1>
-    <p class="lead">Pon el escudo y el nombre de tu club abajo y la vitrina de la derecha se transforma al instante — así de rápido queda tu página web de verdad.</p>
-    <ul class="beneficios">
-      <li><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>Presencia profesional 24/7, no solo redes sociales</li>
-      <li><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>Un solo link para compartir en WhatsApp e Instagram</li>
-      <li><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>Atrae más papás y deportistas interesados en tu club</li>
-      <li><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>Con tu escudo, tus colores y tu nombre — 100% tuya</li>
-    </ul>
-    <div class="cuenta">🎁 Solo para los primeros <b>10 clubes</b> que se suscriban a BioFutbol PRO</div>
+<header class="hero">
+  <div class="aurora"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
+  <div class="grid-bg"></div>
+  <div class="caja">
+    <div class="reveal">
+      <span class="kicker"><span class="dot"></span> Regalo de lanzamiento · BioFutbol PRO</span>
+      <h1>Mira <span class="grad-txt">en segundos</span> la web de tu club</h1>
+      <p class="lead">Pon el escudo y el nombre de tu club abajo y la vitrina se transforma al instante — con tu marca, tus colores, en vivo.</p>
+      <ul class="beneficios">
+        <li><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>Presencia profesional 24/7, no solo redes sociales</li>
+        <li><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>Un solo link para compartir en WhatsApp e Instagram</li>
+        <li><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>Atrae más papás y deportistas interesados en tu club</li>
+        <li><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>Con tu escudo, tus colores y tu nombre — 100% tuya</li>
+      </ul>
+      <div class="cuenta">🎁 Solo para los primeros <b>10 clubes</b> que se suscriban a PRO</div>
+      <div class="hero-ctas">
+        <a href="#personalizar" class="btn lg">Personalizar mi web ✨</a>
+        <a href="https://wa.me/573505457420" class="btn gh lg" target="_blank" rel="noopener">Escríbenos directo</a>
+      </div>
+    </div>
+    <div class="escenario reveal">
+      <div class="halo"></div>
+      <div class="piso"></div>
+      <div class="mascota-tilt" id="mascotaTilt">
+        <div class="globo g1">¡Hola! Soy <b>Bioagente</b> 👋 Pon tu escudo abajo</div>
+        <div class="mascota-float">
+          <img src="../img/promo/mascota-cuerpo.webp" alt="Bioagente, la mascota de BioFutbol">
+          <div class="ojos"><i></i><i></i></div>
+        </div>
+        <div class="globo g2">Esto toma 10 segundos ⚡</div>
+      </div>
+    </div>
   </div>
-  <div class="hero-mascota">
-    <div class="globo g1">¡Hola! Soy Bioagente 👋 Pon tu escudo abajo y mira la magia</div>
-    <img src="../img/promo/mascota-cuerpo.webp" alt="Bioagente, la mascota de BioFutbol">
-    <div class="globo g2">Esto toma 10 segundos ⚡</div>
-  </div>
-</div></header>
+</header>
 
-<div class="promo">Esta promoción termina el <b>5 de enero</b> — con el lanzamiento de BioFutbol PRO 🚀</div>
+<div class="ticker-wrap"><div class="ticker" id="ticker">
+  <span><i>🎁</i> REGALO DE LANZAMIENTO</span><span><i>⚡</i> TU WEB LISTA EN 10 SEGUNDOS</span><span><i>🚀</i> BIOFUTBOL PRO — 5 DE ENERO</span><span><i>🔟</i> SOLO PARA LOS PRIMEROS 10 CLUBES</span>
+  <span><i>🎁</i> REGALO DE LANZAMIENTO</span><span><i>⚡</i> TU WEB LISTA EN 10 SEGUNDOS</span><span><i>🚀</i> BIOFUTBOL PRO — 5 DE ENERO</span><span><i>🔟</i> SOLO PARA LOS PRIMEROS 10 CLUBES</span>
+</div></div>
 
 <section class="pers" id="personalizar"><div class="caja">
-  <div class="cabeza">
+  <div class="cabeza reveal">
+    <span class="kicker"><span class="dot" style="animation:none;background:var(--lima)"></span> Interactivo</span>
     <h2>Personaliza la vitrina de tu club</h2>
-    <p>Todo lo que cambies aquí se refleja al instante en la pantalla. Nada se guarda hasta que tú lo pidas.</p>
+    <p>Todo lo que cambies se refleja al instante en la pantalla. Nada se guarda hasta que tú lo pidas.</p>
   </div>
   <div class="taller">
-    <div class="panel">
+    <div class="panel reveal">
       <div class="campo-f">
         <label for="inNombre">Nombre del club</label>
         <input type="text" id="inNombre" maxlength="40" placeholder="Ej: Atlético Norte FC" autocomplete="off">
@@ -197,7 +340,7 @@ footer{padding:28px 0;text-align:center;color:var(--gris);font-size:13.5px}
       <div class="campo-f">
         <label>Escudo o logo</label>
         <label class="subida" id="subidaCaja">
-          <span class="prev" id="prevEscudo"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="#4C6156" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 18.5 6v5.5c0 5-3 7.8-6.5 8.8-3.5-1-6.5-3.8-6.5-8.8V6Z"/></svg></span>
+          <span class="prev" id="prevEscudo"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="#7CF55A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 18.5 6v5.5c0 5-3 7.8-6.5 8.8-3.5-1-6.5-3.8-6.5-8.8V6Z"/></svg></span>
           <span><span style="display:block">Sube el escudo de tu club</span><small>PNG o JPG · se arma solo, sin recortar</small></span>
           <input type="file" id="inEscudo" accept="image/*">
         </label>
@@ -205,8 +348,8 @@ footer{padding:28px 0;text-align:center;color:var(--gris);font-size:13.5px}
       <div class="campo-f">
         <label>Colores del club</label>
         <div class="colores">
-          <div class="color-pick"><input type="color" id="inColor1" value="#0B6B37"><span>Principal</span></div>
-          <div class="color-pick"><input type="color" id="inColor2" value="#06301A"><span>Oscuro</span></div>
+          <div class="color-pick" id="pick1"><input type="color" id="inColor1" value="#0B6B37"><span>Principal</span></div>
+          <div class="color-pick" id="pick2"><input type="color" id="inColor2" value="#06301A"><span>Oscuro</span></div>
         </div>
         <div class="magia" id="magiaMsg" hidden><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M3 12h3M18 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg> Colores detectados de tu escudo</div>
       </div>
@@ -215,34 +358,87 @@ footer{padding:28px 0;text-align:center;color:var(--gris);font-size:13.5px}
         <p class="nota-form">Te escribimos por WhatsApp para activarla — sin costo si quedas entre los primeros 10.</p>
       </div>
     </div>
-    <div class="nav-frame">
-      <div class="nav-bar"><span class="d d1"></span><span class="d d2"></span><span class="d d3"></span><span class="url" id="prevUrl">tuclub.biofutbol.app</span></div>
-      <div class="previa">
-        <div class="p-nav">
-          <div class="p-marca"><span class="esc" id="pvEsc"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 18.5 6v5.5c0 5-3 7.8-6.5 8.8-3.5-1-6.5-3.8-6.5-8.8V6Z"/></svg></span><span id="pvNombre">Tu Club FC</span></div>
-          <div class="p-menu"><span>Inicio</span><span>Categorías</span><span>Galería</span><span>Contacto</span></div>
-        </div>
-        <div class="p-hero">
-          <h3 id="pvHeroNombre">Tu Club FC</h3>
-          <p>Formando campeones dentro y fuera de la cancha</p>
-          <div class="acc"><a href="#" class="a1" onclick="return false">Conócenos</a><a href="#" class="a2" onclick="return false">Síguenos</a></div>
-        </div>
-        <div class="p-stats">
-          <div><b>2013</b><span>Fundado en</span></div>
-          <div><b>6</b><span>Categorías</span></div>
-          <div><b>180+</b><span>Deportistas</span></div>
-        </div>
-        <div class="p-sec">
-          <h4>Nuestras categorías</h4>
-          <div class="p-cats"><span>Sub-8</span><span>Sub-10</span><span>Sub-12</span><span>Sub-15</span><span>Sub-17</span><span>Mayores</span></div>
-        </div>
-        <div class="p-foto"><i></i><i></i><i></i></div>
-        <div class="p-foot">
-          <b id="pvFootNombre">Tu Club FC</b>
-          <span>Gestionado con BioFutbol</span>
-          <div class="redes">
-            <span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg></span>
-            <span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2c2.7 0 3 0 4 .05 1 .05 1.7.2 2.3.45a4.6 4.6 0 0 1 1.7 1.1 4.6 4.6 0 0 1 1.1 1.7c.25.6.4 1.3.45 2.3.05 1 .05 1.3.05 4s0 3-.05 4c-.05 1-.2 1.7-.45 2.3a4.6 4.6 0 0 1-1.1 1.7 4.6 4.6 0 0 1-1.7 1.1c-.6.25-1.3.4-2.3.45-1 .05-1.3.05-4 .05s-3 0-4-.05c-1-.05-1.7-.2-2.3-.45a4.6 4.6 0 0 1-1.7-1.1 4.6 4.6 0 0 1-1.1-1.7c-.25-.6-.4-1.3-.45-2.3C2 15 2 14.7 2 12s0-3 .05-4c.05-1 .2-1.7.45-2.3a4.6 4.6 0 0 1 1.1-1.7A4.6 4.6 0 0 1 5.3 2.7c.6-.25 1.3-.4 2.3-.45C8.6 2.2 9 2.2 12 2.2Zm0 1.8c-2.65 0-3 0-4 .05-.86.05-1.33.18-1.64.3-.4.16-.7.35-1 .65-.3.3-.5.6-.65 1-.12.3-.25.78-.3 1.64C4.36 8.65 4.35 9 4.35 12s0 3 .05 4c.05.86.18 1.33.3 1.64.16.4.35.7.65 1 .3.3.6.5 1 .65.3.12.78.25 1.64.3 1 .05 1.3.05 4 .05s3 0 4-.05c.86-.05 1.33-.18 1.64-.3.4-.16.7-.35 1-.65.3-.3.5-.6.65-1 .12-.3.25-.78.3-1.64.05-1 .05-1.3.05-4s0-3-.05-4c-.05-.86-.18-1.33-.3-1.64a2.8 2.8 0 0 0-.65-1 2.8 2.8 0 0 0-1-.65c-.3-.12-.78-.25-1.64-.3-1-.05-1.3-.05-4-.05Zm0 3.8a4.2 4.2 0 1 1 0 8.4 4.2 4.2 0 0 1 0-8.4Zm0 1.8a2.4 2.4 0 1 0 0 4.8 2.4 2.4 0 0 0 0-4.8Zm5.3-2c0 .5-.4.9-.9.9a.9.9 0 1 1 .9-.9Z"/></svg></span>
+    <div class="escena-wrap reveal">
+      <div class="nav-frame" id="navFrame">
+        <div class="nav-bar"><span class="d d1"></span><span class="d d2"></span><span class="d d3"></span><span class="url" id="prevUrl">tuclub.biofutbol.app</span></div>
+        <div class="previa">
+          <div class="p-nav">
+            <div class="p-marca"><span class="esc" id="pvEsc"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 18.5 6v5.5c0 5-3 7.8-6.5 8.8-3.5-1-6.5-3.8-6.5-8.8V6Z"/></svg></span><span id="pvNombre">Tu Club FC</span></div>
+            <div class="p-menu"><span>Inicio</span><span>Categorías</span><span>Galería</span><span>Contacto</span></div>
+          </div>
+          <div class="p-hero">
+            <h3 id="pvHeroNombre">Tu Club FC</h3>
+            <p>Formando campeones dentro y fuera de la cancha</p>
+            <div class="acc"><a href="#" class="a1" onclick="return false">Conócenos</a><a href="#" class="a2" onclick="return false">Síguenos</a></div>
+          </div>
+          <div class="p-flotante">
+            <div><b>2013</b><span>Fundado en</span></div>
+            <div><b>6</b><span>Categorías</span></div>
+            <div><b>180+</b><span>Deportistas</span></div>
+          </div>
+
+          <div class="p-nos">
+            <div class="blob"></div>
+            <div class="txt">
+              <span class="kick">Sobre el club</span>
+              <h4>Formamos campeones dentro y fuera de la cancha</h4>
+              <p>Desde 2013 trabajamos con metodología propia por categorías, cuerpo técnico certificado y acompañamiento a cada familia.</p>
+            </div>
+            <div class="graf"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M6 6l12 12M18 6 6 18"/></svg></div>
+          </div>
+
+          <div class="p-cats2">
+            <div class="cab"><h4>Nuestras categorías</h4><span class="ver">Ver todas →</span></div>
+            <div class="bento">
+              <div class="b1"><b>SUB-8 A SUB-11</b><span>Escuela de formación</span></div>
+              <div class="b2"><b>SUB-12 / SUB-15</b></div>
+              <div class="b3"><b>SUB-17</b></div>
+              <div class="b4"><b>MAYORES</b></div>
+            </div>
+          </div>
+
+          <div class="p-partido">
+            <span class="tag">Próximo partido</span>
+            <div class="vs">
+              <div class="eq"><div class="esc2"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 3.2 18.5 6v5.5c0 5-3 7.8-6.5 8.8-3.5-1-6.5-3.8-6.5-8.8V6Z"/></svg></div><span id="pvEqLocal">Tu Club FC</span></div>
+              <div class="fecha">SÁB<br>3:00pm</div>
+              <div class="eq"><div class="esc2">🛡️</div><span>Rival CF</span></div>
+            </div>
+          </div>
+
+          <div class="p-galeria">
+            <h4>Galería</h4>
+            <div class="masonry"><i></i><i></i><i></i></div>
+          </div>
+
+          <div class="p-patro">
+            <span class="lbl">Con el apoyo de</span>
+            <div class="fila"><span>🥤</span><span>🏪</span><span>🏦</span><span>⚡</span></div>
+          </div>
+
+          <div class="p-cita">
+            <span class="marca">“</span>
+            <p>Mi hijo no solo mejoró en la cancha — aprendió disciplina y trabajo en equipo. El club se siente como una familia.</p>
+            <p class="autor">— Mamá de un deportista Sub-12</p>
+          </div>
+
+          <div class="p-social">
+            <h4>Síguenos</h4>
+            <p>Resultados, fotos y novedades todos los días</p>
+            <div class="iconos">
+              <span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2c2.7 0 3 0 4 .05 1 .05 1.7.2 2.3.45a4.6 4.6 0 0 1 1.7 1.1 4.6 4.6 0 0 1 1.1 1.7c.25.6.4 1.3.45 2.3.05 1 .05 1.3.05 4s0 3-.05 4c-.05 1-.2 1.7-.45 2.3a4.6 4.6 0 0 1-1.1 1.7 4.6 4.6 0 0 1-1.7 1.1c-.6.25-1.3.4-2.3.45-1 .05-1.3.05-4 .05s-3 0-4-.05c-1-.05-1.7-.2-2.3-.45a4.6 4.6 0 0 1-1.7-1.1 4.6 4.6 0 0 1-1.1-1.7c-.25-.6-.4-1.3-.45-2.3C2 15 2 14.7 2 12s0-3 .05-4c.05-1 .2-1.7.45-2.3a4.6 4.6 0 0 1 1.1-1.7A4.6 4.6 0 0 1 5.3 2.7c.6-.25 1.3-.4 2.3-.45C8.6 2.2 9 2.2 12 2.2Zm0 5.8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm5.3-1.8a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z"/></svg></span>
+              <span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg></span>
+              <span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg></span>
+            </div>
+          </div>
+
+          <div class="p-foot">
+            <b id="pvFootNombre">Tu Club FC</b>
+            <span>Gestionado con BioFutbol</span>
+            <div class="redes">
+              <span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg></span>
+              <span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2c2.7 0 3 0 4 .05 1 .05 1.7.2 2.3.45a4.6 4.6 0 0 1 1.7 1.1 4.6 4.6 0 0 1 1.1 1.7c.25.6.4 1.3.45 2.3.05 1 .05 1.3.05 4s0 3-.05 4c-.05 1-.2 1.7-.45 2.3a4.6 4.6 0 0 1-1.1 1.7 4.6 4.6 0 0 1-1.7 1.1c-.6.25-1.3.4-2.3.45-1 .05-1.3.05-4 .05s-3 0-4-.05c-1-.05-1.7-.2-2.3-.45a4.6 4.6 0 0 1-1.7-1.1 4.6 4.6 0 0 1-1.1-1.7c-.25-.6-.4-1.3-.45-2.3C2 15 2 14.7 2 12s0-3 .05-4c.05-1 .2-1.7.45-2.3a4.6 4.6 0 0 1 1.1-1.7A4.6 4.6 0 0 1 5.3 2.7c.6-.25 1.3-.4 2.3-.45C8.6 2.2 9 2.2 12 2.2Zm0 1.8c-2.65 0-3 0-4 .05-.86.05-1.33.18-1.64.3-.4.16-.7.35-1 .65-.3.3-.5.6-.65 1-.12.3-.25.78-.3 1.64C4.36 8.65 4.35 9 4.35 12s0 3 .05 4c.05.86.18 1.33.3 1.64.16.4.35.7.65 1 .3.3.6.5 1 .65.3.12.78.25 1.64.3 1 .05 1.3.05 4 .05s3 0 4-.05c.86-.05 1.33-.18 1.64-.3.4-.16.7-.35 1-.65.3-.3.5-.6.65-1 .12-.3.25-.78.3-1.64.05-1 .05-1.3.05-4s0-3-.05-4c-.05-.86-.18-1.33-.3-1.64a2.8 2.8 0 0 0-.65-1 2.8 2.8 0 0 0-1-.65c-.3-.12-.78-.25-1.64-.3-1-.05-1.3-.05-4-.05Zm0 3.8a4.2 4.2 0 1 1 0 8.4 4.2 4.2 0 0 1 0-8.4Zm0 1.8a2.4 2.4 0 1 0 0 4.8 2.4 2.4 0 0 0 0-4.8Zm5.3-2c0 .5-.4.9-.9.9a.9.9 0 1 1 .9-.9Z"/></svg></span>
+            </div>
           </div>
         </div>
       </div>
@@ -250,12 +446,15 @@ footer{padding:28px 0;text-align:center;color:var(--gris);font-size:13.5px}
   </div>
 </div></section>
 
-<section class="final"><div class="caja">
-  <h2>¿Te gustó cómo se ve?</h2>
-  <p>Escríbenos ahora con el escudo de tu club y te decimos si todavía quedan cupos entre los primeros 10 de la promoción.</p>
-  <a href="https://wa.me/573505457420?text=Hola%2C%20quiero%20la%20web%20gratis%20de%20BioFutbol%20PRO%20para%20mi%20club" class="btn am gr" target="_blank" rel="noopener" id="btnQuieroFinal">🎁 Escríbenos por WhatsApp</a>
-  <div class="mini"><img src="../img/promo/mascota-cara.webp" alt="">Bioagente — el asistente de BioFutbol, siempre por WhatsApp</div>
-</div></section>
+<section class="final">
+  <div class="aurora"><i class="b1" style="left:-120px"></i><i class="b2" style="right:-120px"></i></div>
+  <div class="caja reveal">
+    <h2>¿Te gustó cómo se ve?</h2>
+    <p>Escríbenos ahora con el escudo de tu club y te decimos si todavía quedan cupos entre los primeros 10 de la promoción.</p>
+    <a href="https://wa.me/573505457420?text=Hola%2C%20quiero%20la%20web%20gratis%20de%20BioFutbol%20PRO%20para%20mi%20club" class="btn am lg" target="_blank" rel="noopener" id="btnQuieroFinal">🎁 Escríbenos por WhatsApp</a>
+    <div class="mini"><img src="../img/promo/mascota-cara.webp" alt="">Bioagente — el asistente de BioFutbol, siempre por WhatsApp</div>
+  </div>
+</section>
 
 <footer>© 2026 BioFutbol. Un producto de BioMarketing.</footer>
 
@@ -273,12 +472,16 @@ footer{padding:28px 0;text-align:center;color:var(--gris);font-size:13.5px}
   const pvFootNombre = document.getElementById("pvFootNombre");
   const prevUrl = document.getElementById("prevUrl");
   const magiaMsg = document.getElementById("magiaMsg");
+  const pick1 = document.getElementById("pick1");
+  const pick2 = document.getElementById("pick2");
   const root = document.documentElement;
   let logoDataUrl = null, logoFile = null;
 
   function slug(s) {
     return (s || "tuclub").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "").slice(0, 18) || "tuclub";
   }
+
+  function flash(el) { el.classList.add("flash"); setTimeout(function () { el.classList.remove("flash"); }, 700); }
 
   function aplicarNombre() {
     const v = (inNombre.value || "Tu Club FC").trim() || "Tu Club FC";
@@ -294,8 +497,8 @@ footer{padding:28px 0;text-align:center;color:var(--gris);font-size:13.5px}
     root.style.setProperty("--pv1", c1);
     root.style.setProperty("--pv2", c2);
   }
-  inColor1.addEventListener("input", aplicarColores);
-  inColor2.addEventListener("input", aplicarColores);
+  inColor1.addEventListener("input", function () { aplicarColores(); flash(pick1); });
+  inColor2.addEventListener("input", function () { aplicarColores(); flash(pick2); });
 
   function oscurecer(hex, f) {
     const n = parseInt(hex.slice(1), 16);
@@ -318,7 +521,6 @@ footer{padding:28px 0;text-align:center;color:var(--gris);font-size:13.5px}
       const rr = data[i], gg = data[i + 1], bb = data[i + 2];
       const max = Math.max(rr, gg, bb), min = Math.min(rr, gg, bb);
       const sat = max === 0 ? 0 : (max - min) / max;
-      // se descartan casi-blancos, casi-negros y grises sin color para no promediar a gris
       if (max > 240 && min > 225) continue;
       if (max < 35) continue;
       if (sat < 0.12) continue;
@@ -345,6 +547,7 @@ footer{padding:28px 0;text-align:center;color:var(--gris);font-size:13.5px}
           inColor1.value = dom;
           inColor2.value = oscurecer(dom, 0.45);
           aplicarColores();
+          flash(pick1); flash(pick2);
           magiaMsg.hidden = false;
         }
       };
@@ -383,6 +586,38 @@ footer{padding:28px 0;text-align:center;color:var(--gris);font-size:13.5px}
   aplicarNombre();
   aplicarColores();
   actualizarLinksWa();
+
+  // ── Inclinación 3D de la mascota siguiendo el mouse ──
+  const escenario = document.querySelector(".escenario");
+  const tilt = document.getElementById("mascotaTilt");
+  if (escenario && tilt && matchMedia("(hover:hover)").matches) {
+    escenario.addEventListener("mousemove", function (e) {
+      const r = escenario.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      tilt.style.transform = "perspective(1000px) rotateY(" + (x * 16) + "deg) rotateX(" + (-y * 16) + "deg)";
+    });
+    escenario.addEventListener("mouseleave", function () { tilt.style.transform = ""; });
+  }
+
+  // ── Inclinación 3D sutil del marco de la vista previa ──
+  const escenaWrap = document.querySelector(".escena-wrap");
+  const navFrame = document.getElementById("navFrame");
+  if (escenaWrap && navFrame && matchMedia("(hover:hover)").matches) {
+    escenaWrap.addEventListener("mousemove", function (e) {
+      const r = escenaWrap.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      navFrame.style.transform = "perspective(1600px) rotateY(" + (x * 5) + "deg) rotateX(" + (-y * 5) + "deg)";
+    });
+    escenaWrap.addEventListener("mouseleave", function () { navFrame.style.transform = ""; });
+  }
+
+  // ── Revelado al hacer scroll ──
+  const io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+  }, { threshold: .15 });
+  document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
 })();
 </script>
 </body>
