@@ -83,9 +83,22 @@ h3{font:700 21px/1.25 var(--t);font-stretch:108%;letter-spacing:-.01em}h4{font:7
 .clubes{padding-block:34px;border-bottom:1px solid var(--linea)}.clubes .caja{display:flex;align-items:center;justify-content:space-between;gap:24px 48px;flex-wrap:wrap}.clubes h2{font-size:20px;letter-spacing:-.01em;font-stretch:108%;font-weight:700;max-width:14em;line-height:1.25}
 .clubes ul{display:flex;flex-wrap:wrap;gap:18px 44px;align-items:center}.clubes img{height:78px;width:auto;max-width:120px;object-fit:contain;mix-blend-mode:multiply}
 
-.cambio li{display:grid;grid-template-columns:1.1fr 1.2fr 1.35fr;gap:18px;padding:17px 0;border-top:1px solid var(--linea);align-items:center}.cambio li:last-child{border-bottom:1px solid var(--linea)}
-.cambio s{color:var(--gris);text-decoration:none;display:flex;gap:9px;align-items:flex-start}.cambio s em{font-style:normal;text-decoration-line:line-through;text-decoration-color:#C6392F;text-decoration-thickness:1.5px}.cambio span{display:flex;gap:9px;font-weight:600}.cambio .i{color:#12A150;margin-top:2px}.cambio .i.x{color:#C6392F}
-.cambio .cab{border:0;padding-block:0 10px;font-size:15px}.cambio .cab s{text-decoration:none}.cambio .cab span{color:var(--campo)}
+.cambio{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.cambio li{background:#fff;border:1px solid var(--linea);border-radius:18px;padding:20px;box-shadow:0 10px 28px rgba(6,48,26,.07);transition:transform .2s,box-shadow .2s}
+.cambio li:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(6,48,26,.12)}
+.cambio .cam-h{display:flex;align-items:center;gap:13px;margin-bottom:14px}
+.cambio .cam-ic{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;flex:none;color:#fff}
+.cambio .cam-ic .i{width:22px;height:22px}
+.cambio .cam-ic.c1{background:linear-gradient(145deg,var(--campo2),var(--noche))}
+.cambio .cam-ic.c2{background:linear-gradient(145deg,var(--am),#E8B800);color:var(--noche)}
+.cambio b{font-size:16px;letter-spacing:-.01em}
+.cambio .malo,.cambio .bueno{display:flex;gap:9px;align-items:center;border-radius:11px;padding:10px 13px;font-size:14.5px}
+.cambio .malo{background:#FDEDEB;color:var(--gris);margin-bottom:8px}
+.cambio .malo em{font-style:normal;text-decoration-line:line-through;text-decoration-color:#C6392F;text-decoration-thickness:1.5px}
+.cambio .malo .i{color:#C6392F}
+.cambio .bueno{background:var(--menta);font-weight:700;color:var(--noche)}
+.cambio .bueno .i{color:#12A150}
+.cambio .malo .i,.cambio .bueno .i{width:17px;height:17px;flex:none}
 
 .cobros{position:relative;color:#fff;background:repeating-linear-gradient(90deg,var(--campo) 0 110px,var(--campo2) 110px 220px)}.cobros .cancha{opacity:.13}.cobros .caja{position:relative}
 .tres{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr) minmax(0,1fr);gap:clamp(24px,3.4vw,48px);align-items:center}.cobros .txt p{font-size:19px;margin:18px 0 24px}.cobros .lista .i{color:var(--am)}
@@ -146,7 +159,7 @@ footer{background:var(--noche);color:#fff;padding-block:34px;border-top:1px soli
 @media(max-width:640px){
  body{font-size:16.5px;padding-bottom:74px}.caja,#nav .caja{width:calc(100% - 40px)}.dicho{padding-inline:20px}.cabeza p,.intro p{font-size:18px}
  .acciones .btn{width:100%}.clubes .caja{justify-content:center;text-align:center}.clubes ul{justify-content:space-between;width:100%;gap:12px}.clubes img{height:62px;max-width:76px}
- .cambio li{grid-template-columns:1fr;gap:10px;padding:16px;border:1px solid var(--linea);border-radius:14px;box-shadow:0 2px 10px rgba(6,48,26,.06);margin-bottom:12px}.cambio li:last-child{margin-bottom:0}.cambio .cab{display:none}.cambio b{font-size:16px}.cambio s,.cambio li>span{font-size:15px;border-radius:10px;padding:10px 12px;margin:0}.cambio s{background:#FDEDEB}.cambio li>span{background:var(--menta)}.cambio .i{width:22px;height:22px;border-radius:50%;padding:5px;box-sizing:border-box}.cambio s .i{background:#C6392F;color:#fff}.cambio li>span .i{background:#12A150;color:#fff}
+ .cambio{grid-template-columns:1fr;gap:14px}
  .tres,.citas,.perfiles ul,#priceCardsWrap,.incluye{grid-template-columns:minmax(0,1fr)}.tel{height:440px;width:min(320px,100%);margin-inline:auto}
  .temas{margin-inline:-20px;padding-inline:20px}.escena{height:400px;padding:26px 22px 0}.escena>img{width:min(270px,100%)}#p-redes .escena,#p-vivo .escena{height:auto}.paneles{border-radius:20px}.paneles .txt{padding:26px 22px}
  .perfiles ul{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding-inline:20px;gap:18px;scrollbar-width:none}.perfiles li{flex:0 0 76%;scroll-snap-align:center}.cel{height:380px}
@@ -214,6 +227,12 @@ fbq('track', 'PageView');
   <symbol id="i-si" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="m5 12.500 4.500 4.500L19 7.500"/></symbol>
   <symbol id="i-no" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
   <symbol id="i-mas" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.200"/><path d="M3.500 20c0-3.300 2.500-5.500 5.500-5.500s5.500 2.200 5.500 5.500"/><circle cx="17" cy="8.500" r="2.300"/><path d="M15.500 14.800c2.600.3 4.500 2.300 4.500 5.200"/></g></symbol>
+  <symbol id="i-cash" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.500" y="6" width="19" height="12" rx="2.500"/><circle cx="12" cy="12" r="2.800"/></g></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10.500a6 6 0 0 1 12 0c0 4.500 1.800 5.500 1.800 5.500H4.200S6 15 6 10.500Z"/><path d="M9.800 19.500a2.300 2.300 0 0 0 4.400 0"/></g></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 5.500h16v10.500H10l-4.500 3.800v-3.800H4Z"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.300" stroke-linecap="round" d="M5 20V11M12 20V4M19 20v-6.500"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3.200 18.500 6v5.500c0 5-3 7.800-6.500 8.800-3.500-1-6.500-3.800-6.500-8.800V6Z"/></symbol>
 </svg>
 
 <nav id="nav" aria-label="Principal"><div class="caja">
@@ -238,7 +257,14 @@ fbq('track', 'PageView');
 
 <section class="antes"><div class="caja dos">
   <div class="intro"><h2>Deja el cuaderno en la banca</h2><p>Excel desordenado, mensualidades atrasadas y mensajes perdidos en los grupos. Todo eso pasa a una sola app.</p><figure class="extra" id="painPhoto" hidden><img id="painPhotoImg" alt="Club de fútbol gestionado con BioFutbol"></figure></div>
-  <ul class="cambio"><li class="cab"><b></b><s>Hoy</s><span>Con BioFutbol</span></li><li><b>Registro de socios</b><s><svg class="i x" aria-hidden="true"><use href="#i-no"/></svg><em>En hojas y cuadernos</em></s><span><svg class="i" aria-hidden="true"><use href="#i-si"/></svg>En un solo lugar</span></li><li><b>Mensualidades</b><s><svg class="i x" aria-hidden="true"><use href="#i-no"/></svg><em>A mano, sin saber quién debe</em></s><span><svg class="i" aria-hidden="true"><use href="#i-si"/></svg>Quién pagó y quién debe, al día</span></li><li><b>Recordatorios de pago</b><s><svg class="i x" aria-hidden="true"><use href="#i-no"/></svg><em>Se olvidan o se pierden</em></s><span><svg class="i" aria-hidden="true"><use href="#i-si"/></svg>Salen solos por WhatsApp</span></li><li><b>Avisos a las familias</b><s><svg class="i x" aria-hidden="true"><use href="#i-no"/></svg><em>Entre grupos y llamadas</em></s><span><svg class="i" aria-hidden="true"><use href="#i-si"/></svg>Directos y organizados</span></li><li><b>Reportes del club</b><s><svg class="i x" aria-hidden="true"><use href="#i-no"/></svg><em>Toca armarlos</em></s><span><svg class="i" aria-hidden="true"><use href="#i-si"/></svg>Listos en tiempo real</span></li><li><b>Imagen del club</b><s><svg class="i x" aria-hidden="true"><use href="#i-no"/></svg><em>Poco profesional</em></s><span><svg class="i" aria-hidden="true"><use href="#i-si"/></svg>App con tu escudo y tus colores</span></li></ul>
+  <ul class="cambio">
+  <li><div class="cam-h"><span class="cam-ic c1"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg></span><b>Registro de socios</b></div><p class="malo"><svg class="i" aria-hidden="true"><use href="#i-no"/></svg><em>En hojas y cuadernos</em></p><p class="bueno"><svg class="i" aria-hidden="true"><use href="#i-si"/></svg>En un solo lugar</p></li>
+  <li><div class="cam-h"><span class="cam-ic c2"><svg class="i" aria-hidden="true"><use href="#i-cash"/></svg></span><b>Mensualidades</b></div><p class="malo"><svg class="i" aria-hidden="true"><use href="#i-no"/></svg><em>A mano, sin saber quién debe</em></p><p class="bueno"><svg class="i" aria-hidden="true"><use href="#i-si"/></svg>Quién pagó y quién debe, al día</p></li>
+  <li><div class="cam-h"><span class="cam-ic c1"><svg class="i" aria-hidden="true"><use href="#i-bell"/></svg></span><b>Recordatorios de pago</b></div><p class="malo"><svg class="i" aria-hidden="true"><use href="#i-no"/></svg><em>Se olvidan o se pierden</em></p><p class="bueno"><svg class="i" aria-hidden="true"><use href="#i-si"/></svg>Salen solos por WhatsApp</p></li>
+  <li><div class="cam-h"><span class="cam-ic c2"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg></span><b>Avisos a las familias</b></div><p class="malo"><svg class="i" aria-hidden="true"><use href="#i-no"/></svg><em>Entre grupos y llamadas</em></p><p class="bueno"><svg class="i" aria-hidden="true"><use href="#i-si"/></svg>Directos y organizados</p></li>
+  <li><div class="cam-h"><span class="cam-ic c1"><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg></span><b>Reportes del club</b></div><p class="malo"><svg class="i" aria-hidden="true"><use href="#i-no"/></svg><em>Toca armarlos</em></p><p class="bueno"><svg class="i" aria-hidden="true"><use href="#i-si"/></svg>Listos en tiempo real</p></li>
+  <li><div class="cam-h"><span class="cam-ic c2"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg></span><b>Imagen del club</b></div><p class="malo"><svg class="i" aria-hidden="true"><use href="#i-no"/></svg><em>Poco profesional</em></p><p class="bueno"><svg class="i" aria-hidden="true"><use href="#i-si"/></svg>App con tu escudo y tus colores</p></li>
+  </ul>
 </div></section>
 
 <section class="cobros" id="cobros"><svg class="cancha" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="3"><circle cx="600" cy="600" r="190"/><path d="M0 60a60 60 0 0 0 60-60"/></g></svg><div class="caja">
